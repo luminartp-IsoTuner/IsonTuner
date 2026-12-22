@@ -383,6 +383,13 @@ body.mini .k{order:var(--o);border-radius:10px;box-shadow:0 2px 0 var(--keyb)}
 body.mini .k .nm{font-size:min(7.5cqw,22cqh)}
 body.mini .k small{font-size:11px}
 body.mini .k i{top:5px;left:7px;width:16px;height:4px}
+/* short windows (phone landscape, floating window): volume, sound set and settings stay reachable */
+body.mini:not(.score) .top{flex-wrap:wrap;row-gap:6px}
+body.mini:not(.score) #gear{display:inline-flex;order:10}
+body.mini:not(.score) #full{order:11}
+body.mini:not(.score) #vol2{display:block;flex:1 1 110px;min-width:90px;max-width:260px;accent-color:var(--red);height:40px;margin:0 2px}
+body.mini:not(.score) #pre3{display:block;flex:0 1 auto;min-width:100px;max-width:190px;height:40px;font-size:15px;border:1px solid var(--keyb);border-radius:9px;background:var(--key);color:var(--ink);padding:0 6px}
+body.mini:not(.score) .pad{flex:1 1 auto;height:auto;max-height:260px;min-height:0}
 </style>
 
 <style>
