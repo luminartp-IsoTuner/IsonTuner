@@ -47,6 +47,10 @@ body.mini .k::after{inset:3px;border-radius:7px}
 :root[data-skin=nyxta]{color-scheme:dark;--bg:#0a0607;--bgx:radial-gradient(ellipse at 50% 110%,#3a0d14,transparent 60%),#0a0607;--ink:#f3e2dc;--mute:#a08a86;--key:#170d0f;--keyb:#33191d;--red:#a3192c;--gold:#e05a52;--onink:#fff3ef;--card:#120a0b;--deco:rgb(224 90 82/.4)}
 :root[data-skin=agiografia]{color-scheme:dark;--bg:#1d2117;--bgx:radial-gradient(ellipse at 50% 0%,#3b3a20,transparent 65%),#1d2117;--ink:#f0e6c8;--mute:#a59d80;--key:#272c1f;--keyb:#3a4030;--red:#7d3a1c;--gold:#d4a24a;--card:#22271b;--deco:rgb(212 162 74/.45)}
 :root[data-skin=kerostasio]{color-scheme:light;--bg:#f6efe2;--bgx:radial-gradient(ellipse at 50% 0%,#fff8e8,#efe2c8);--ink:#2c1d10;--mute:#85705a;--key:#fffaf0;--keyb:#e0cfae;--red:#b8761b;--gold:#b8761b;--onink:#fffaf0;--card:#fffaf0;--deco:rgb(184 118 27/.3)}
+:root[data-skin=kerostasio_d]{color-scheme:dark;--bg:#2e261a;--bgx:radial-gradient(ellipse at 50% 0%,#3e3322,#252019 75%);--ink:#f4e7d4;--mute:#a8957c;--key:#24211c;--keyb:#4a3f2c;--red:#b8761b;--gold:#c4822a;--onink:#1e1a14;--card:#2a2620;--deco:rgb(196 130 42/.35)}
+:root[data-skin=marmaro_d]{color-scheme:dark;--bg:#262726;--bgx:linear-gradient(118deg,transparent 38%,rgb(200 205 200/.05) 41%,transparent 45%),linear-gradient(162deg,transparent 58%,rgb(200 205 200/.04) 61%,transparent 64%),linear-gradient(35deg,transparent 70%,rgb(200 205 200/.035) 72%,transparent 75%),#262726;--ink:#e8eee9;--mute:#9aa29d;--key:#202221;--keyb:#3f4441;--red:#2f5e4b;--gold:#b08a36;--onink:#1b1f1d;--card:#222423;--deco:rgb(176 138 54/.3)}
+:root[data-skin=pergamini_d]{color-scheme:dark;--bg:#9c8b66;--bgx:radial-gradient(ellipse at 50% 40%,#6e6147 30%,#dcc697 100%);--ink:#f7e6d4;--mute:#cdb48e;--key:#2c2618;--keyb:#4d4128;--red:#a3241a;--gold:#f07a62;--onink:#2a160e;--card:#2a2417;--deco:rgb(240 122 98/.35)}
+:root[data-skin=pergamini_d] .pre label,:root[data-skin=pergamini_d] .bot>span{color:#3e2e1c}
 </style>
 </head>
 <body>
@@ -1376,7 +1380,7 @@ $('lbopen').onclick=()=>{$('prac').hidden=false;$('met').hidden=true;pendingMix(
 $('mchip').addEventListener('click',()=>{if(!$('met').hidden)$('prac').hidden=true});
 $('pclose').onclick=()=>{$('prac').hidden=true;liveUI();stopPrev();if(REC.player){REC.player.pause();REC.playing=null}if(PR.tuner)$('tmic').click();if(PR.an_on)$('tana').click();if(PR.hum_on)$('hgo').click()};
 
-const SKINS=[['porfyra','Πορφύρα','#7a1626','#e2b65c'],['psifidoto','Ψηφιδωτό','#0f1d4a','#e6c060'],['pergamini','Περγαμηνή','#f1e4c6','#a3241a'],['templo','Τέμπλο','#3e2615','#d9a845'],['marmaro','Μάρμαρο','#f2f1ee','#2f5d4a'],['evenos','Έβενος','#0b0a09','#d8ad55'],['anthrakas','Άνθρακας','#16181b','#c7d0d8'],['nyxta','Νύχτα','#0a0607','#a3192c'],['agiografia','Αγιογραφία','#1d2117','#d4a24a'],['kerostasio','Κεροστάσιο','#f6efe2','#b8761b']];
+const SKINS=[['porfyra','Πορφύρα','#7a1626','#e2b65c'],['psifidoto','Ψηφιδωτό','#0f1d4a','#e6c060'],['pergamini','Περγαμηνή','#f1e4c6','#a3241a'],['templo','Τέμπλο','#3e2615','#d9a845'],['marmaro','Μάρμαρο','#f2f1ee','#2f5d4a'],['evenos','Έβενος','#0b0a09','#d8ad55'],['anthrakas','Άνθρακας','#16181b','#c7d0d8'],['nyxta','Νύχτα','#0a0607','#a3192c'],['agiografia','Αγιογραφία','#1d2117','#d4a24a'],['kerostasio','Κεροστάσιο','#f6efe2','#b8761b'],['kerostasio_d','Κεροστάσιο σκούρο','#2e261a','#c4822a'],['marmaro_d','Μάρμαρο σκούρο','#262726','#2f5e4b'],['pergamini_d','Περγαμηνή σκούρα','#2c2618','#f07a62']];
 function applySkin(){const k=SKINS.some(x=>x[0]===cfg.skin)?cfg.skin:'porfyra';document.documentElement.dataset.skin=k;
   $('skins').innerHTML=SKINS.map(([id,n,a,b])=>`<button data-skin="${id}" aria-pressed="${id===k}"><i style="background:${a}"></i><i style="background:${b}"></i>${n}</button>`).join('')}
 $('skins').onclick=e=>{const b=e.target.closest('[data-skin]');if(!b)return;cfg.skin=b.dataset.skin;save();applySkin()};
