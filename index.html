@@ -268,7 +268,8 @@ body.edit .k{border-style:dashed}
 .humv span{font-size:13px;color:var(--mute)}
 .hum2{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:15px}
 .hum2 b{color:var(--gold);font-size:20px;font-variant-numeric:tabular-nums}
-.hum2 .btn{min-height:36px;margin-left:auto}
+.hum2 .btn{min-height:36px;margin-left:auto;flex:none}
+.hum2{flex-wrap:wrap}
 #hspec{width:100%;height:90px;display:block;margin-top:6px;border-radius:8px;background:var(--key);border:1px solid var(--keyb)}
 .recbar{display:flex;align-items:center;gap:12px;margin-top:8px}
 .ov{margin-top:8px;padding:6px 10px 8px;border:1px solid var(--keyb);border-radius:12px}
@@ -533,7 +534,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li>Στην καρτέλα <b>Ηχογραφήσεις</b> πατάς «● Ηχογράφηση», ψάλλεις και πατάς «■ Σταμάτημα». Η ηχογράφηση αποθηκεύεται στη συσκευή και μένει και αφού κλείσεις την εφαρμογή. Πατάς το όνομα για να το αλλάξεις, ▶ για να την ακούσεις, <b>MP3</b> για να την πάρεις ως αρχείο. Στην offline και στην εγκαταστάσιμη έκδοση υπάρχει και <b>WAV</b>. Με το «Μαζί με το ίσο», το ίσο της εφαρμογής μπαίνει καθαρά μέσα στην ηχογράφηση. Χρειάζεσαι ακουστικά, αλλιώς το μικρόφωνο θα πιάσει το ίσο και από το ηχείο.</li>
       <li><b>Ισοκράτημα πάνω σε ηχογράφηση</b> (στην ίδια καρτέλα): διαλέγεις μια φωνή από τη λίστα ή φορτώνεις αρχείο ήχου και πατάς «▶ Έναρξη». Η φωνή παίζει και εσύ ισοκρατείς ζωντανά με τα πλήκτρα. Το ισοκράτημα ηχογραφείται ψηφιακά, καθαρό, χωρίς μικρόφωνο, και τελειώνει μόνο του μαζί με τη φωνή ή με «■ Τέλος». Μόλις ξεκινήσει, το πάνελ κλείνει για να έχεις όλα τα πλήκτρα, και πάνω τους φαίνεται μια κόκκινη μπάρα με τον χρόνο και το «■ Τέλος». Το ✕ του πάνελ δεν σταματά ποτέ ηχογράφηση. Μετά πατάς «▶ Ακρόαση μίξης» και ακούς φωνή και ίσο μαζί. Όσο ακούς, κουνάς τους slider Φωνή και Ίσο μέχρι να σου αρέσει η ισορροπία, και πατάς «Δημιουργία μίξης». Αν δεν σου αρέσει το ισοκράτημα, το «Απόρριψη» το σβήνει, για να το ξανακάνεις. Στη λίστα μπαίνει νέα ηχογράφηση με τα δύο μαζί, που την παίρνεις ως MP3 ή WAV. Με το κουμπί «Μίξη» στο ισοκράτημα, ξανακάνεις τη μίξη με άλλη ισορροπία.</li>
       <li>Με ακουστικά, το μικρόφωνο δεν μπερδεύεται με το ίσο.</li>
-      <li>Στην καρτέλα <b>Βουητό χώρου</b>, το IsoTuner ακούει απευθείας τον χώρο, χωρίς να ψάλλεις, και δείχνει τη δυνατότερη σταθερή συχνότητα από 40 Hz έως 8 kHz: ένα βουητό, έναν συντονισμό ή ένα feedback. Η «Κορυφή» κρατά τη συχνότητα αφού σταματήσει ο ήχος, για να τη βάλεις στο equalizer της κονσόλας. Από κάτω φαίνονται οι κάτω οκτάβες της, για σύγκριση με όσα ψάλλεις, και οι άλλες κορυφές, αν βουίζουν περισσότερες συχνότητες μαζί.</li>
+      <li>Στην καρτέλα <b>Βουητό χώρου</b>, το IsoTuner ακούει απευθείας τον χώρο, χωρίς να ψάλλεις, και δείχνει τη δυνατότερη σταθερή συχνότητα από 40 Hz έως 8 kHz: ένα βουητό, έναν συντονισμό ή ένα feedback. Η «Κορυφή» κρατά τη συχνότητα αφού σταματήσει ο ήχος, για να τη βάλεις στο equalizer της κονσόλας. Κρατά μόνο τόνο που ακούγεται σταθερά για μισό δευτερόλεπτο τουλάχιστον, και καθαρίζει με το «Μηδενισμός». Από κάτω φαίνονται οι κάτω οκτάβες της, για σύγκριση με όσα ψάλλεις, και οι άλλες κορυφές, αν βουίζουν περισσότερες συχνότητες μαζί.</li>
       <li>Στην Ανάλυση και στο Βουητό η επεξεργασία του μικροφώνου είναι κλειστή, για να ακούγεται ο ήχος όπως είναι. Η συχνότητα είναι ακριβής, αλλά τα μικρόφωνα κινητών δεν είναι μετρητικά, οπότε οι εντάσεις είναι ενδεικτικές.</li>
       <li>Μέσα στην εφαρμογή Claude το μικρόφωνο δεν επιτρέπεται. Άνοιξε το IsoTuner στον browser (Chrome, Safari) ή την offline έκδοση.</li>
     </ul>
@@ -1227,14 +1228,16 @@ const fhz=f=>(f>=1000?String(Math.round(f)):fz(f,1))+' Hz';
 function humTick(){if(!PR.hum_on)return;PR.hraf=requestAnimationFrame(humTick);const now=performance.now();if(now-PR.ht<90)return;PR.ht=now;
   const top=humPeaks();humDraw(top);
   if(top[0]){const p=top[0];$('hf').textContent=fhz(p.f);$('hlv').textContent=`${Math.round(p.pr)} dB πάνω από τον περίγυρο`;
-    if(!PR.hold||p.db+p.pr>PR.hold.db+PR.hold.pr-1&&p.pr>=12){PR.hold=p;$('hold').textContent=fhz(p.f);
+    // hold only a tone that stays put for ~0.5 s (a real hum or feedback, not a passing noise)
+    if(PR.cand&&Math.abs(PR.cand.f-p.f)/p.f<0.015)PR.cand.n++;else PR.cand={f:p.f,n:1};
+    if(PR.cand.n>=5&&p.pr>=12&&(!PR.hold||p.db+p.pr>PR.hold.db+PR.hold.pr-1)){PR.hold=p;$('hold').textContent=fhz(p.f);
       const oc=[];for(let f=p.f/2;f>=55&&oc.length<4;f/=2)oc.push(fz(f,1));$('hoct').textContent=oc.length?'Κάτω οκτάβες: '+oc.join(' · ')+' Hz':''}}
   else{$('hf').textContent='— Hz';$('hlv').textContent='δεν ακούγεται σταθερός τόνος'}
   $('htop').textContent=top.length>1?'Άλλες κορυφές: '+top.slice(1).map(p=>fhz(p.f)).join(' · '):''}
 $('hgo').onclick=async()=>{
   if(PR.hum_on){PR.hum_on=false;cancelAnimationFrame(PR.hraf);$('hgo').textContent='▶ Ακρόαση χώρου';$('hgo').classList.remove('run');micOffIfIdle();return}
   PR.hum_on=true;if(!await micOn(true)){PR.hum_on=false;return}humNode();PR.ht=0;$('hgo').textContent='■ Σταμάτημα';$('hgo').classList.add('run');humTick()};
-$('hreset').onclick=()=>{PR.hold=null;$('hold').textContent='—';$('hoct').textContent=''};
+$('hreset').onclick=()=>{PR.hold=null;PR.cand=null;$('hold').textContent='—';$('hoct').textContent='';const b=$('hreset');b.textContent='Μηδενισμός ✓';setTimeout(()=>b.textContent='Μηδενισμός',1200)};
 function ptab(k){for(const[t,p]of[['ptv','pv'],['pth','ph'],['ptr','pr']]){$(t).setAttribute('aria-selected',t===k);$(p).hidden=t!==k}if(k==='ptr')recLoad()}
 $('ptv').onclick=()=>ptab('ptv');$('pth').onclick=()=>ptab('pth');$('ptr').onclick=()=>ptab('ptr');
 $('tana').onclick=async()=>{

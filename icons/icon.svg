@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#9a2234"/><stop offset="1" stop-color="#5a0f1b"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#c9952f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- ornamental double ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gold)" stroke-width="6" opacity=".9"/>
+  <circle cx="256" cy="256" r="182" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".6"/>
+  <!-- sound arcs -->
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round">
+    <path d="M338 214 q22 42 0 84" stroke-width="12" opacity=".95"/>
+    <path d="M368 190 q36 66 0 132" stroke-width="10" opacity=".7"/>
+    <path d="M174 214 q-22 42 0 84" stroke-width="12" opacity=".95"/>
+    <path d="M144 190 q-36 66 0 132" stroke-width="10" opacity=".7"/>
+  </g>
+  <!-- the ison neume: a calligraphic stroke, heavy at the start and tapering, slightly arched -->
+  <path d="M178 270 C200 236 252 230 300 240 C318 244 330 250 336 258 C320 254 298 252 276 254 C238 258 208 268 190 282 C182 288 172 280 178 270 Z" fill="url(#gold)"/>
+</svg>
