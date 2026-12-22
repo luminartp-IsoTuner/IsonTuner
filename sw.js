@@ -1,10 +1,15 @@
 // IsoTuner service worker. Version changes whenever any file changes.
-const CACHE='isotuner-8bd173d5b4';
+const CACHE='isotuner-5995207873';
 const ASSETS=["./", "fonts/fonts.css", "fonts/gfs-didot-greek-400-normal.woff2", "fonts/gfs-didot-latin-400-normal.woff2", "fonts/noto-sans-greek-400-normal.woff2", "fonts/noto-sans-greek-600-normal.woff2", "fonts/noto-sans-latin-400-normal.woff2", "fonts/noto-sans-latin-600-normal.woff2", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "lib/lame.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "manifest.webmanifest", "sounds/1/a3.mp3", "sounds/1/a4.mp3", "sounds/1/b3.mp3", "sounds/1/c4.mp3", "sounds/1/d4.mp3", "sounds/1/e4.mp3", "sounds/1/f4.mp3", "sounds/1/g3.mp3", "sounds/1/g4.mp3", "sounds/5/b3.mp3", "sounds/5/e4.mp3"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('isotuner-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
-  const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  const r=e.request;
+  // Android share target: park the shared PDFs and open the app, which picks them up
+  if(r.method==='POST'&&new URL(r.url).pathname.endsWith('/share')){
+    e.respondWith((async()=>{try{const fd=await r.formData(),c=await caches.open('itinbox');let i=0;
+      for(const f of fd.getAll('pdf'))if(f&&f.size)await c.put('./inbox/'+Date.now()+'-'+(i++),new Response(f,{headers:{'x-name':encodeURIComponent(f.name||'score.pdf'),'content-type':'application/pdf'}}))}catch(err){}
+      return Response.redirect(new URL('./?shared=1',r.url).href,303)})());return}if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
   const key=r.mode==='navigate'?'index.html':r;
   e.respondWith(caches.open(CACHE).then(async c=>{
     const hit=await c.match(key,{ignoreSearch:true});

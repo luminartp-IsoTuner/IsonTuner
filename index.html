@@ -648,7 +648,8 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li>Στην καρτέλα <b>Βουητό χώρου</b>, το IsoTuner ακούει απευθείας τον χώρο, χωρίς να ψάλλεις, και δείχνει τη δυνατότερη σταθερή συχνότητα από 40 Hz έως 8 kHz: ένα βουητό, έναν συντονισμό ή ένα feedback. Η «Κορυφή» κρατά τη συχνότητα αφού σταματήσει ο ήχος, για να τη βάλεις στο equalizer της κονσόλας. Κρατά μόνο τόνο που ακούγεται σταθερά για μισό δευτερόλεπτο τουλάχιστον, και καθαρίζει με το «Μηδενισμός». Από κάτω φαίνονται οι κάτω οκτάβες της, για σύγκριση με όσα ψάλλεις, και οι άλλες κορυφές, αν βουίζουν περισσότερες συχνότητες μαζί.</li>
       <li>Στην Ανάλυση και στο Βουητό η επεξεργασία του μικροφώνου είναι κλειστή, για να ακούγεται ο ήχος όπως είναι. Η συχνότητα είναι ακριβής, αλλά τα μικρόφωνα κινητών δεν είναι μετρητικά, οπότε οι εντάσεις είναι ενδεικτικές.</li>
       <li>Μέσα στην εφαρμογή Claude το μικρόφωνο δεν επιτρέπεται. Άνοιξε το IsoTuner στον browser (Chrome, Safari) ή την offline έκδοση.</li>
-    </ul>
+          <li><b>Άνοιγμα pdf από άλλη εφαρμογή</b> (μόνο στην εγκατεστημένη εφαρμογή): στο Android πατάς <b>Κοινοποίηση</b> σε ένα pdf και διαλέγεις IsoTuner. Σε υπολογιστή κάνεις δεξί κλικ στο pdf → <b>Άνοιγμα με</b> → IsoTuner. Το βιβλίο μπαίνει στη βιβλιοθήκη και ανοίγει κατευθείαν στην προβολή παρτιτούρας. Αν το έχεις ήδη, ανοίγει το ίδιο χωρίς να αποθηκευτεί δεύτερη φορά.</li>
+</ul>
 
     <h3 id="h-lay">Διάταξη και εμφάνιση</h3>
     <ul>
@@ -1226,11 +1227,24 @@ $('zin').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('zout').onclick=()=>setZoom(
 const enterScore=()=>{cfg.score=true;save();layout()};
 $('scb').onclick=enterScore;$('scb2').onclick=enterScore;
 $('scx').onclick=()=>{keepPos();cfg.score=false;save();layout()};
-$('padd').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let first=null;
-  for(const f of fs){const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function addPdfs(fs){let first=null;
+  for(const f of fs){const name=f.name.replace(/\.pdf$/i,'');
+    // the same book opened again (same name and size) is reused, not stored twice
+    const same=Object.keys(SC.meta).find(k=>SC.meta[k].name===name&&SC.meta[k].size===f.size);if(same){first=first||same;continue}
+    const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     const ok=await sput('p',id,await f.arrayBuffer());if(!ok)continue;
-    const m={name:f.name.replace(/\.pdf$/i,''),size:f.size};await sput('pm',id,m);SC.meta[id]=m;first=first||id}
-  drawLib();if(first){$('lib').close();openDoc(first)}};
+    const m={name,size:f.size};await sput('pm',id,m);SC.meta[id]=m;first=first||id}
+  drawLib();return first}
+$('padd').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const first=await addPdfs(fs);if(first){$('lib').close();openDoc(first)}};
+// a PDF opened from outside the app ("Open with" on a computer, "Share" on Android) goes straight to the score view
+async function openIncoming(fs){fs=fs.filter(f=>f&&f.size&&(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)));if(!fs.length)return;const id=await addPdfs(fs);if(id){try{$('lib').close()}catch(e){}openDoc(id);enterScore()}}
+async function incoming(){
+  if(/[?&]shared=/.test(location.search)&&'caches' in window){const got=[];
+    try{const c=await caches.open('itinbox');for(const r of await c.keys()){const res=await c.match(r);if(res){const b=await res.blob();got.push(new File([b],decodeURIComponent(res.headers.get('x-name')||'score.pdf'),{type:'application/pdf'}))}await c.delete(r)}}catch(e){}
+    try{history.replaceState(null,'',location.pathname)}catch(e){}
+    if(got.length)openIncoming(got)}
+  if('launchQueue' in window)launchQueue.setConsumer(async p=>{const fs=[];for(const h of p.files||[])try{fs.push(await h.getFile())}catch(e){}openIncoming(fs)});
+}
 $('plist').addEventListener('click',e=>{const o=e.target.dataset?.o,d=e.target.dataset?.d;
   if(o){$('lib').close();openDoc(o)}
   if(d){if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Διαγραφή;';return}
@@ -1585,7 +1599,7 @@ function boot(d){
   $('mono').checked=!!cfg.mono;$('vol').value=cfg.vol;$('vol2').value=cfg.vol;for(const k of['ga','zo','base','xf','ts','te'])$(k).value=cfg[k];
   $('mode').value=cfg.mode;$('vizon').checked=cfg.viz!==false;$('wake').checked=!!cfg.wake;$('tapturn').checked=!!cfg.tapturn;$('xt').value=cfg.xt;$('xtv').textContent=(+cfg.xt).toFixed(2).replace('.',',')+' δ';drawTunes();
   for(let p=0;p<3;p++)clearLockedTune(p);save();
-  applySH();applySkin();drawPresets();showCfg();drawKeys();drawLays();drawSlots();paintMet();layout();loadPreset();
+  applySH();applySkin();drawPresets();showCfg();drawKeys();drawLays();drawSlots();paintMet();layout();loadPreset();incoming();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
