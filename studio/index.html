@@ -683,6 +683,11 @@ function wav(b,bits){const n=b.length,ch=b.numberOfChannels,bps=bits/8,data=n*ch
   const cs=[];for(let k=0;k<ch;k++)cs.push(b.getChannelData(k));
   for(let i=0;i<n;i++)for(let k=0;k<ch;k++){let s=clamp(cs[k][i],-1,1);if(bits===16){v.setInt16(o,s<0?s*32768:s*32767,true);o+=2}else{const x=Math.round(s<0?s*8388608:s*8388607);v.setUint8(o,x&255);v.setUint8(o+1,(x>>8)&255);v.setUint8(o+2,(x>>16)&255);o+=3}}
   return new Blob([buf],{type:'audio/wav'})}
+// inside the Claude viewer files are handed over through its downloads capability; in the installed app a normal download
+let DLH;async function saveFile(blob,name){
+  if(DLH===undefined)DLH=window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null;
+  if(DLH){try{await DLH.save({filename:name,data:blob});return 'Έτοιμο: '+name}catch(e){if(e&&e.code==='declined')return 'Ακυρώθηκε.';return 'Δεν έγινε η αποθήκευση εδώ. Άνοιξε το IsoStudio από τη διεύθυνσή του.'}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return 'Έτοιμο: '+name}
 let lameP=null;const lame=()=>lameP||(lameP=new Promise((res,rej)=>{if(window.lamejs)return res();const s=document.createElement('script');s.src='lib/lame.min.js';s.onload=()=>res();s.onerror=()=>{lameP=null;rej()};document.head.appendChild(s)}));
 async function mp3(b,kbps,prog){await lame();const enc=new lamejs.Mp3Encoder(2,b.sampleRate,kbps),L=b.getChannelData(0),R=b.getChannelData(1),N=1152,out=[];const l=new Int16Array(N),r=new Int16Array(N);
   for(let i=0;i<b.length;i+=N){const m=Math.min(N,b.length-i);for(let j=0;j<m;j++){l[j]=clamp(L[i+j],-1,1)*32767;r[j]=clamp(R[i+j],-1,1)*32767}const d=enc.encodeBuffer(m<N?l.subarray(0,m):l,m<N?r.subarray(0,m):r);if(d.length)out.push(new Uint8Array(d));if(i%(N*400)===0){prog(i/b.length);await new Promise(z=>setTimeout(z,0))}}
@@ -691,8 +696,8 @@ $('exgo').onclick=async()=>{const m=$('exm'),f=$('exf').value,sel=$('exr').value
   $('exgo').disabled=true;m.textContent='Μίξη…';try{const b=await render(sel?S.sel:null);let blob,ext;
     if(f.startsWith('wav')){m.textContent='Δημιουργία WAV…';await new Promise(z=>setTimeout(z,20));blob=wav(b,f==='wav24'?24:16);ext='wav'}
     else{blob=await mp3(b,f==='mp3-320'?320:192,p=>m.textContent='Δημιουργία MP3… '+Math.round(p*100)+'%');ext='mp3'}
-    const name=($('exn').value.trim()||S.P.name).replace(/[\\/:*?"<>|#&']+/g,' ').trim()+'.'+ext,a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    m.textContent='Έτοιμο: '+name+' ('+(blob.size/1048576).toFixed(1)+' MB).'}
+    const name=($('exn').value.trim()||S.P.name).replace(/[\\/:*?"<>|#&'%]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)+'.'+ext;
+    m.textContent=await saveFile(blob,name)+' ('+(blob.size/1048576).toFixed(1)+' MB)'}
   catch(e){m.textContent='Η εξαγωγή δεν ολοκληρώθηκε.'+(String(e).includes('lame')?' Δοκίμασε WAV.':'');m.className='msg warn'}$('exgo').disabled=false};
 
 // ---------- start ----------
