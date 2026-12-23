@@ -171,7 +171,9 @@ body.vzon .viz{display:flex}body.mini .viz,body.score .viz{display:none!importan
 .vzn{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;white-space:nowrap}
 .vzn b{font:600 34px/1 "GFS Didot",Georgia,serif;color:var(--gold)}.viz:not(.lit) .vzn b{color:var(--mute)}
 .vzn small{font:13px "Noto Sans",system-ui,sans-serif;color:var(--mute);margin-left:4px}
-#vzh{font-size:15px;color:var(--ink)}#vzm{font-size:13px;color:var(--mute)}#vzl{width:100%}#vzl svg{display:block;margin-top:6px}
+#vzh{font-size:15px;color:var(--ink)}#vzm{font-size:13px;color:var(--mute)}#vzl{width:100%}
+/* shorter screens (tablet in landscape, small phones): a compact panel */
+body.vzc .viz{height:140px}body.vzc .vzs{width:64px;height:138px}body.vzc .vzn b{font-size:28px}body.vzc #vzl svg{margin-top:2px}#vzl svg{display:block;margin-top:6px}
 .pre label{font-size:14px;color:var(--mute);width:58px;flex:none}
 .pre select{flex:1;max-width:280px;min-height:44px;font-size:16px;border:1px solid var(--keyb);border-radius:10px;background:var(--key);padding:0 10px}
 #info{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -1122,7 +1124,7 @@ $('mvol').oninput=e=>{cfg.mvol=+e.target.value;if(mg)mg.gain.setTargetAtTime(cfg
 $('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);taps=taps.slice(-5);
   if(taps.length>1)setBpm(60000*(taps.length-1)/(taps[taps.length-1]-taps[0]))};
 
-function layout(){const sc=!!cfg.score,m=!!cfg.mini||sc||innerHeight<460;document.body.classList.toggle('vzon',cfg.viz!==false&&innerHeight>=700&&innerWidth>=340);document.body.classList.toggle('score',sc);document.body.classList.toggle('mini',m);vizPaint();$('full').classList.toggle('show',!!cfg.mini);if(sc)scoreShow()}
+function layout(){const sc=!!cfg.score,m=!!cfg.mini||sc||innerHeight<460;document.body.classList.toggle('vzon',cfg.viz!==false&&innerWidth>=340&&innerHeight>=(innerWidth>=600?540:700));document.body.classList.toggle('vzc',innerHeight<780);document.body.classList.toggle('score',sc);document.body.classList.toggle('mini',m);vizPaint();$('full').classList.toggle('show',!!cfg.mini);if(sc)scoreShow()}
 let rz;addEventListener('resize',()=>{layout();clearTimeout(rz);rz=setTimeout(()=>{if(cfg.score&&SC.cur)relayout()},200)});
 
 // ---- scores (pdf) ----
