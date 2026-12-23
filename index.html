@@ -90,6 +90,11 @@ body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0}
 .view{position:relative;flex:1;min-height:0;overflow:auto;background:light-dark(#d9d2c4,#3a3433);-webkit-overflow-scrolling:touch}
 .pages{padding:6px;transform-origin:0 0}
 .pg{background:#fff;margin:0 auto 6px;position:relative;box-shadow:0 1px 3px rgb(0 0 0/.25)}
+/* horizontal: one page per screen, side by side */
+.pages.h{display:flex;align-items:center;width:max-content;min-height:100%;padding:6px 0;box-sizing:border-box}
+.pages.h .pg{flex:none;margin:0 6px}
+.view.hm{scroll-snap-type:x mandatory}.view.hm.zz{scroll-snap-type:none}.view.hm .pg{scroll-snap-align:center}
+#pmb{font-size:20px}
 .pg canvas{position:absolute;inset:0;width:100%;height:100%}
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100%;padding:20px;text-align:center;color:var(--mute)}
 body.mini.score .pad{height:var(--sh,104px);padding:2px 6px 4px}
@@ -122,6 +127,7 @@ body.score #full{display:none!important}
   <div class="tbar">
     <div class="tabs" id="tabs" role="tablist" aria-label="Ανοιχτές παρτιτούρες"></div>
     <button class="ib pgb" id="pgb" aria-label="Σελιδοδείκτες και μετάβαση σε σελίδα" title="Σελιδοδείκτες">σελ. <b id="pgn">–</b></button>
+    <button class="ib" id="pmb" aria-label="Κάθετες ή οριζόντιες σελίδες" title="Κάθετα / οριζόντια">⇵</button>
     <button class="ib" id="libb" aria-label="Βιβλιοθήκη παρτιτουρών" title="Βιβλιοθήκη">☰</button>
     <button class="ib" id="zout" aria-label="Σμίκρυνση">⊖</button>
     <button class="ib" id="zin" aria-label="Μεγέθυνση">⊕</button>
@@ -649,6 +655,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li>Μεγέθυνση με τα ⊖ ⊕ ή με δύο δάχτυλα.</li>
       <li>Το κουμπί <b>σελ.</b> δείχνει σε ποια σελίδα είσαι. Αν το πατήσεις, ανοίγουν οι σελιδοδείκτες του βιβλίου: πατάς έναν τίτλο και πας κατευθείαν εκεί, ή γράφεις αριθμό σελίδας. Οι σύνδεσμοι μέσα στις σελίδες λειτουργούν, π.χ. από τα περιεχόμενα στον κανόνα. Οι εξωτερικοί ανοίγουν στον browser.</li>
       <li>Γύρισμα σελίδας: πάτημα στο κάτω μέρος για επόμενη, στο πάνω μέρος για προηγούμενη. Πεντάλ ή τηλεχειριστήριο Bluetooth δουλεύει μόνο του (PageDown/PageUp ή βέλη).</li>
+      <li><b>Κάθετες ή οριζόντιες σελίδες:</b> το κουμπί ⇵ / ⇆ πάνω στην παρτιτούρα (ή Ρυθμίσεις → Αναλόγιο → Σελίδες) αλλάζει τον τρόπο. <b>Κάθετα</b> οι σελίδες είναι η μία κάτω από την άλλη. Κάθε πάτημα κάτω πηγαίνει στην αρχή της επόμενης σελίδας, και αν η σελίδα είναι μεγεθυμένη δείχνει πρώτα το υπόλοιπό της. <b>Οριζόντια</b> βλέπεις μία ολόκληρη σελίδα τη φορά: πάτημα στο δεξί μέρος για την επόμενη, στο αριστερό για την προηγούμενη, ή σύρσιμο με το δάχτυλο. Το πεντάλ δουλεύει και στους δύο τρόπους.</li>
       <li>Στο τάμπλετ οι φθόγγοι μπαίνουν σε μία σειρά κάτω από την παρτιτούρα. Από πάνω τους είναι η μετατόπιση, η ένταση, το σετ, η φωνή και ο μετρονόμος. Με τη λαβή αλλάζεις το ύψος τους.</li>
       <li>Το ✕ σε γυρνά στην κανονική οθόνη, χωρίς να σταματήσει ο ήχος.</li>
     </ul>
@@ -754,6 +761,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <h3>Αναλόγιο</h3>
     <label class="chk"><input type="checkbox" id="wake" checked> Η οθόνη μένει ανοιχτή</label>
     <label class="chk"><input type="checkbox" id="tapturn" checked> Γύρισμα σελίδας με πάτημα</label>
+    <div class="row2" style="margin-top:6px"><span>Σελίδες</span><select id="pmode" aria-label="Κατεύθυνση σελίδων" style="flex:1;min-height:40px;font-size:15px;border:1px solid var(--keyb);border-radius:9px;background:var(--key);padding:0 6px"><option value="v">Κάθετα, η μία κάτω από την άλλη</option><option value="h">Οριζόντια, μία σελίδα τη φορά</option></select></div>
     
 
     <h3>Βρόχος</h3>
@@ -1169,7 +1177,8 @@ function drawLib(){
 }
 function emptyView(msg){$('pages').innerHTML=`<div class="empty" style="height:${$('view').clientHeight-12}px"><p>${msg}</p><button class="btn pri" id="emptyb">Βιβλιοθήκη παρτιτουρών</button></div>`;
   $('emptyb').onclick=openLib}
-function keepPos(){const id=SC.shown,v=$('view');if(!id||!SC.cur)return;POS[id]={f:v.scrollHeight?v.scrollTop/v.scrollHeight:0,z:SC.cur.z};savePos()}
+const HM=()=>cfg.pmode==='h';
+function keepPos(){const id=SC.shown,v=$('view');if(!id||!SC.cur)return;POS[id]={f:v.scrollHeight?v.scrollTop/v.scrollHeight:0,z:SC.cur.z,p:curPage(),m:HM()?'h':'v'};savePos()}
 async function showDoc(id){
   keepPos();if(SC.obs)SC.obs.disconnect();SC.cur=null;SC.shown=id;
   if(!id){emptyView('Πρόσθεσε τα pdf σου από τη βιβλιοθήκη και άνοιξέ τα εδώ, πάνω από τα πλήκτρα.');return}
@@ -1182,15 +1191,17 @@ async function showDoc(id){
       d=SC.docs[id]={pdf,sz}}
     if(SC.shown!==id)return;
     SC.cur={id,d,z:POS[id]?.z||1};build();$('outl').hidden=true;setTimeout(pgInfo,50);
-    const v=$('view');v.scrollTop=(POS[id]?.f||0)*v.scrollHeight;
+    const v=$('view'),q=POS[id]||{};if(HM())toPage(q.p||0,false);else if(q.m==='h'&&q.p!=null)goPage(q.p);else v.scrollTop=(q.f||0)*v.scrollHeight;
   }catch(e){if(SC.shown===id)emptyView('Δεν άνοιξε αυτό το pdf. Δοκίμασε να το προσθέσεις ξανά.')}
 }
 function build(){
-  const c=SC.cur,v=$('view'),W=(v.clientWidth-12)*c.z;
+  const c=SC.cur,v=$('view'),hm=HM(),W=(v.clientWidth-12)*c.z,VW=v.clientWidth-12,VH=v.clientHeight-12;
   if(SC.obs)SC.obs.disconnect();
-  $('pages').innerHTML=c.d.sz.map(([w,h],i)=>`<div class="pg" data-p="${i+1}" style="width:${W}px;height:${W*h/w}px"></div>`).join('');
+  $('pages').classList.toggle('h',hm);v.classList.toggle('hm',hm);v.classList.toggle('zz',hm&&c.z>1.02);
+  $('pages').innerHTML=c.d.sz.map(([w,h],i)=>{let a=W,b=W*h/w;if(hm){const f=Math.min(VW/w,VH/h)*c.z;a=w*f;b=h*f}
+    return `<div class="pg" data-p="${i+1}" style="width:${a}px;height:${b}px"></div>`}).join('');
   SC.obs=new IntersectionObserver(es=>{for(const e of es){const el=e.target;
-    if(e.isIntersecting)renderPg(el);else{el.querySelector('canvas')?.remove();el._r=0}}},{root:v,rootMargin:'800px 0px'});
+    if(e.isIntersecting)renderPg(el);else{el.querySelector('canvas')?.remove();el._r=0}}},{root:v,rootMargin:hm?'0px 1400px':'800px 0px'});
   for(const el of $('pages').children)SC.obs.observe(el);
 }
 async function renderPg(el){
@@ -1218,15 +1229,19 @@ async function resolveDest(dest){const pdf=SC.cur.d.pdf;if(typeof dest==='string
 async function goDest(dest){if(!SC.cur)return;try{const d=await resolveDest(dest);if(d)goPage(d.idx,d.top,d.left)}catch(e){}}
 async function goPage(idx,top,left){const c=SC.cur;if(!c)return;idx=Math.max(0,Math.min(c.d.sz.length-1,idx|0));const el=$('pages').children[idx];if(!el)return;
   let y=el.offsetTop-6;if(top!=null){try{const p=await c.d.pdf.getPage(idx+1),v1=p.getViewport({scale:1});y=el.offsetTop+v1.convertToViewportPoint(left||0,top)[1]/v1.height*el.clientHeight-10}catch(e){}}
-  $('view').scrollTo({top:Math.max(0,y)});setTimeout(()=>{keepPos();pgInfo()},60)}
-function curPage(){const v=$('view'),y=v.scrollTop+v.clientHeight*0.3,ps=$('pages').children;let i=0;for(;i<ps.length;i++)if(ps[i].offsetTop+ps[i].offsetHeight>y)break;return Math.min(i,ps.length-1)}
+  if(HM()){const v=$('view');v.scrollTo({left:el.offsetLeft-(v.clientWidth-el.offsetWidth)/2,top:top!=null?Math.max(0,y):0})}else $('view').scrollTo({top:Math.max(0,y)});setTimeout(()=>{keepPos();pgInfo()},60)}
+function toPage(i,smooth){const v=$('view'),ps=$('pages').children;i=Math.max(0,Math.min(ps.length-1,i));const el=ps[i];if(!el)return;
+  v.scrollTo({left:el.offsetLeft-(v.clientWidth-el.offsetWidth)/2,top:0,behavior:smooth?'smooth':'auto'})}
+function curPage(){const v=$('view'),ps=$('pages').children;
+  if(HM()&&ps.length){const x=v.scrollLeft+v.clientWidth/2;let b=0,bd=1e9;for(let i=0;i<ps.length;i++){const p=ps[i],d=Math.abs(p.offsetLeft+p.offsetWidth/2-x);if(d<bd){bd=d;b=i}}return b}
+  const y=v.scrollTop+v.clientHeight*0.3;let i=0;for(;i<ps.length;i++)if(ps[i].offsetTop+ps[i].offsetHeight>y)break;return Math.min(i,ps.length-1)}
 function pgInfo(){if(!SC.cur){$('pgn').textContent='–';return}$('pgn').textContent=(curPage()+1)+'/'+SC.cur.d.sz.length}
 async function openOutline(){if(!SC.cur)return;const d=SC.cur.d;$('outl').hidden=false;$('pgno').max=d.sz.length;$('pgno').value=curPage()+1;$('pgno').placeholder='1–'+d.sz.length;
   if(!d.outline){$('olist').innerHTML='<div class="none">Φόρτωση…</div>';let o=null;try{o=await d.pdf.getOutline()}catch(e){}
     const items=[];const walk=(arr,dep)=>{for(const it of arr||[]){items.push({t:it.title||'—',dest:it.dest,url:it.url,dep});if(dep<6)walk(it.items,dep+1)}};walk(o,0);d.outline=items}
   const it=d.outline;$('olist').innerHTML=it.length?it.map((x,i)=>`<button data-oi="${i}" style="padding-left:${14+x.dep*18}px${x.dep?'':';font-weight:600'}"></button>`).join(''):'<div class="none">Αυτό το pdf δεν έχει σελιδοδείκτες. Πληκτρολόγησε αριθμό σελίδας για μετάβαση.</div>';
   $('olist').querySelectorAll('[data-oi]').forEach(b=>b.textContent=it[+b.dataset.oi].t)}
-function relayout(){const v=$('view');const f=v.scrollHeight?v.scrollTop/v.scrollHeight:0;build();v.scrollTop=f*v.scrollHeight}
+function relayout(){const v=$('view');if(HM()){const i=curPage();build();toPage(i,false);return}const f=v.scrollHeight?v.scrollTop/v.scrollHeight:0;build();v.scrollTop=f*v.scrollHeight}
 function setZoom(z){if(!SC.cur)return;SC.cur.z=Math.max(0.4,Math.min(4,z));relayout();keepPos()}
 function openDoc(id){
   if(!cfg.tabs.includes(id)){cfg.tabs.push(id);while(cfg.tabs.length>12){const o=cfg.tabs.find(x=>x!==id);cfg.tabs=cfg.tabs.filter(x=>x!==o);closeDocMem(o)}}
@@ -1368,9 +1383,23 @@ $('wake').onchange=e=>{cfg.wake=e.target.checked;save();if(!cfg.wake&&wl){wl.rel
 $('tapturn').onchange=e=>{cfg.tapturn=e.target.checked;save()};
 
 // ---- page turning ----
-function turn(dir){const v=$('view');v.scrollBy({top:dir*v.clientHeight*0.88,behavior:'smooth'})}
-$('view').addEventListener('click',e=>{if(!cfg.tapturn||!SC.cur||e.target.closest('.lk'))return;const r=$('view').getBoundingClientRect(),y=(e.clientY-r.top)/r.height;
-  if(y>0.66)turn(1);else if(y<0.34)turn(-1)});
+// page-aware turning: always lands on a page start, so the order is never lost
+function turn(dir){const v=$('view'),ps=[...$('pages').children];if(!ps.length)return;const vh=v.clientHeight,top=v.scrollTop;
+  if(HM()){const i=curPage(),el=ps[i];
+    if(el.offsetHeight>vh+4){// zoomed page: first show the rest of it
+      if(dir>0&&top+vh<el.offsetTop+el.offsetHeight-4){v.scrollBy({top:vh*0.88,behavior:'smooth'});return}
+      if(dir<0&&top>4){v.scrollBy({top:-vh*0.88,behavior:'smooth'});return}}
+    toPage(i+dir,true);return}
+  let i=ps.findIndex(p=>p.offsetTop+p.offsetHeight>top+8);if(i<0)i=ps.length-1;const p=ps[i],pt=p.offsetTop,pe=pt+p.offsetHeight;let y;
+  const sm=vh*0.15;// a sliver of page left over is not worth a separate tap
+  if(dir>0){if(pe>top+vh+sm)y=Math.min(top+vh*0.88,pe-vh+6);else{const n=ps[i+1];if(!n)return;y=n.offsetTop-6}}
+  else{if(top>pt+sm)y=Math.max(top-vh*0.88,pt-6);else{const r=ps[i-1];if(!r)return;y=r.offsetHeight>vh+sm?r.offsetTop+r.offsetHeight-vh+6:r.offsetTop-6}}
+  v.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+function setPmode(m){cfg.pmode=m==='h'?'h':'v';save();$('pmode').value=cfg.pmode;$('pmb').textContent=HM()?'⇆':'⇵';
+  if(SC.cur){const i=curPage();build();if(HM())toPage(i,false);else goPage(i);setTimeout(()=>{keepPos();pgInfo()},80)}}
+$('pmb').onclick=()=>setPmode(HM()?'v':'h');$('pmode').onchange=e=>setPmode(e.target.value);
+$('view').addEventListener('click',e=>{if(!cfg.tapturn||!SC.cur||e.target.closest('.lk'))return;const r=$('view').getBoundingClientRect();
+  const t=HM()?(e.clientX-r.left)/r.width:(e.clientY-r.top)/r.height;if(t>0.66)turn(1);else if(t<0.34)turn(-1)});
 addEventListener('keydown',e=>{if(!cfg.score||!$('outl').hidden&&e.target===$('pgno')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||$('lib').open||$('set').open)return;
   if(['PageDown','ArrowDown','ArrowRight',' '].includes(e.key)){e.preventDefault();turn(1)}
   else if(['PageUp','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();turn(-1)}});
@@ -1666,7 +1695,7 @@ function boot(d){
   else{const src=cfg.startup||FACTORY;for(const k of START_KEYS)if(src[k]!==undefined)cfg[k]=src[k]}
   fixP();eqFix();
   $('mono').checked=!!cfg.mono;$('vol').value=cfg.vol;$('vol2').value=cfg.vol;for(const k of['ga','zo','base','xf','ts','te'])$(k).value=cfg[k];
-  $('mode').value=cfg.mode;$('vizon').checked=cfg.viz!==false;$('wake').checked=!!cfg.wake;$('tapturn').checked=!!cfg.tapturn;$('xt').value=cfg.xt;$('xtv').textContent=(+cfg.xt).toFixed(2).replace('.',',')+' δ';drawTunes();
+  $('mode').value=cfg.mode;$('vizon').checked=cfg.viz!==false;$('pmode').value=HM()?'h':'v';$('pmb').textContent=HM()?'⇆':'⇵';$('wake').checked=!!cfg.wake;$('tapturn').checked=!!cfg.tapturn;$('xt').value=cfg.xt;$('xtv').textContent=(+cfg.xt).toFixed(2).replace('.',',')+' δ';drawTunes();
   for(let p=0;p<3;p++)clearLockedTune(p);save();
   applySH();applySkin();drawPresets();showCfg();drawKeys();drawLays();drawSlots();paintMet();layout();loadPreset();incoming();
 }
