@@ -1,5 +1,5 @@
 // IsoStudio service worker. Version changes whenever any file changes.
-const CACHE='isostudio-4d3a2d7d99';
+const CACHE='isostudio-4973b855bd';
 const ASSETS=["./", "fonts/fonts.css", "fonts/gfs-didot-greek-400-normal.woff2", "fonts/gfs-didot-latin-400-normal.woff2", "fonts/noto-sans-greek-400-normal.woff2", "fonts/noto-sans-greek-600-normal.woff2", "fonts/noto-sans-latin-400-normal.woff2", "fonts/noto-sans-latin-600-normal.woff2", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "lib/lame.min.js", "manifest.webmanifest"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('isostudio-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

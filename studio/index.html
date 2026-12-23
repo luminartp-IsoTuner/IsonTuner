@@ -57,6 +57,9 @@ button{cursor:pointer}
 .ln canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .addtr{display:flex;height:48px}
 .addtr button{width:var(--thw);border:0;border-right:1px solid var(--line);background:none;color:var(--mute);font-size:13px}
+#rg{position:absolute;top:0;bottom:0;left:var(--thw);width:0;background:rgba(214,165,78,.07);border-left:1px dashed rgba(255,217,138,.7);border-right:1px dashed rgba(255,217,138,.7);pointer-events:none;z-index:2;display:none}
+#rg.on{background:rgba(214,165,78,.13)}
+.rb{background:#2c2418}.rinfo{display:flex;flex-direction:column;font-size:12px;line-height:1.2;min-width:120px;flex:none}.rinfo b{font-weight:600;color:var(--gold)}.rinfo small{color:var(--mute)}
 #ph{position:absolute;top:0;bottom:0;left:var(--thw);width:2px;background:var(--gold);pointer-events:none;box-shadow:0 0 6px var(--gold);z-index:3}
 #ph.rec{background:var(--rec);box-shadow:0 0 6px var(--rec)}
 .empty{position:absolute;left:var(--thw);right:0;top:40%;text-align:center;color:var(--mute);font-size:14px;padding:0 20px;pointer-events:none}
@@ -139,11 +142,24 @@ select,input[type=text],input[type=number]{min-height:40px;border-radius:9px;bor
 <main class="tl" id="tl">
   <div class="rul"><div class="cn" id="vzinfo">0:00</div><canvas id="rulc"></canvas></div>
   <div class="lanes" id="lanes"><div class="lin" id="lin"></div></div>
+  <div id="rg"></div>
   <div id="ph"></div>
   <div class="empty" id="empty">Πάτα ● για ηχογράφηση ή «Εισαγωγή» για να φέρεις αρχεία ήχου.</div>
 </main>
 
+<div class="cb rb" id="rbar" hidden>
+  <span class="rinfo"><b id="rinfo"></b><small id="rtg"></small></span>
+  <button class="ib" id="rloop"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/></svg><span class="lb">Βρόχος</span></button>
+  <button class="ib" id="rcut"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg><span class="lb">Αποκοπή</span></button>
+  <button class="ib" id="rrip"><svg viewBox="0 0 24 24"><path d="M4 12h6M14 12h6M10 8l-3 4 3 4M14 8l3 4-3 4"/></svg><span class="lb">Αποκοπή & κλείσιμο κενού</span></button>
+  <button class="ib" id="rcrop"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2"/></svg><span class="lb">Κράτα μόνο αυτό</span></button>
+  <button class="ib" id="rx" aria-label="Κλείσιμο περιοχής">✕</button>
+</div>
 <div class="cb" id="cbar" hidden>
+  <button class="ib" id="cin2"><svg viewBox="0 0 24 24"><path d="M5 4v16M9 12h10M13 8l-4 4 4 4"/></svg><span class="lb">Αρχή εδώ</span></button>
+  <button class="ib" id="cout"><svg viewBox="0 0 24 24"><path d="M19 4v16M15 12H5M11 8l4 4-4 4"/></svg><span class="lb">Τέλος εδώ</span></button>
+  <button class="ib" id="csil"><svg viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M8 8v8M12 5v14M16 8v8"/></svg><span class="lb">Κόψε σιωπές</span></button>
+  <button class="ib" id="creg"><svg viewBox="0 0 24 24"><path d="M5 4v16M19 4v16M5 4l4 0M5 20h4M19 4h-4M19 20h-4"/></svg><span class="lb">Περιοχή</span></button>
   <button class="ib" id="csplit"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg><span class="lb">Διαίρεση</span></button>
   <button class="ib" id="cdup"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg><span class="lb">Αντίγραφο</span></button>
   <button class="ib" id="cnorm"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg><span class="lb">Κανονικοποίηση</span></button>
@@ -157,6 +173,7 @@ select,input[type=text],input[type=number]{min-height:40px;border-radius:9px;bor
   <button class="ib big" id="recb" aria-label="Ηχογράφηση"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg></button>
   <div class="time" id="time">0:00.0</div>
   <span class="mlb" id="mlb">OUT</span><div class="meter" id="meter"><i id="mi"></i><b id="mp"></b></div>
+  <button class="ib" id="loopb" aria-label="Βρόχος" title="Βρόχος"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/></svg></button>
   <button class="ib" id="metb" aria-label="Μετρονόμος" title="Μετρονόμος"><svg viewBox="0 0 24 24"><path d="M9 3h6l3 18H6z"/><path d="M12 15l5-9"/></svg></button>
 </footer>
 
@@ -260,6 +277,8 @@ select,input[type=text],input[type=number]{min-height:40px;border-radius:9px;bor
     <p><b>Ηχογράφηση:</b> πάτα ● στο κανάλι (κουμπί R) όπου θέλεις να γράψεις και μετά ● κάτω. Αν δεν έχεις οπλίσει κανάλι, φτιάχνεται νέο. Τα άλλα κανάλια παίζουν όσο ηχογραφείς, για να ψάλλεις πάνω τους. Με ■ σταματά.</p>
     <p><b>Επεξεργασία:</b> πάτα ένα κομμάτι για να το επιλέξεις. Σύρε το για να το μετακινήσεις (και σε άλλο κανάλι). Σύρε τις άκρες του για να το κόψεις, τα μικρά τετράγωνα πάνω για fade in / fade out. «Διαίρεση» κόβει στο σημείο της γραμμής αναπαραγωγής. Σύρε το κενό για να κινηθείς, με δύο δάχτυλα μεγεθύνεις.</p>
     <p><b>Μίξη:</b> στο ⚙ κάθε καναλιού: ένταση, στερεοφωνία, EQ, compressor, και πόσο reverb/delay παίρνει. Στο Master: ο χώρος του ναού, το delay, και τα τελικά EQ, compressor και maximizer.</p>
+    <p><b>Περιοχή και βρόχος:</b> κράτα πατημένο το δάχτυλο στον χάρακα του χρόνου (πάνω) και σύρε: φτιάχνεται μια περιοχή με αριστερή και δεξιά μπάρα (με ποντίκι: Shift και σύρσιμο). Σύρε τις μπάρες για να αλλάξεις τα όρια ή το μέσο για να τη μετακινήσεις. Το ⟲ την παίζει ξανά και ξανά. Με την περιοχή κόβεις και λάθη: «Αποκοπή» σβήνει το κομμάτι της, «Αποκοπή & κλείσιμο κενού» το σβήνει και φέρνει τα επόμενα πίσω, «Κράτα μόνο αυτό» κρατά μόνο την περιοχή. Ισχύει για το κανάλι που έχεις επιλέξει, ή για όλα αν δεν έχεις επιλέξει κανένα.</p>
+    <p><b>Κόψιμο κομματιού:</b> «Αρχή εδώ» και «Τέλος εδώ» κόβουν το επιλεγμένο κομμάτι στη γραμμή αναπαραγωγής. «Κόψε σιωπές» βγάζει μόνο του τα κενά στην αρχή και στο τέλος. «Περιοχή» βάζει τις μπάρες στα όρια του κομματιού.</p>
     <p><b>M</b> σιγή καναλιού, <b>S</b> μόνο αυτό το κανάλι, <b>R</b> ηχογράφηση σε αυτό.</p>
     <h3>Σχετικά</h3>
     <p>Το IsoStudio δημιουργήθηκε για την ηχογράφηση και μίξη ψαλμωδιών από τον Πρωτοψάλτη του ιερού ναού Κοιμήσεως της Θεοτόκου Πηγαδίων Ξάνθης κ. Χρήστο Πέτσινα. Διανέμεται δωρεάν. Ξάνθη, Δεκέμβριος 2026.</p>
@@ -305,7 +324,7 @@ let toastT;function toast(t,ms=2600){const e=$('toast');e.textContent=t;e.hidden
 function mkTrack(i,name){return{id:uid(),name:name||('Κανάλι '+(i+1)),color:COLORS[i%COLORS.length],vol:0,pan:0,mute:false,solo:false,arm:false,
   eq:{on:false,g:[0,0,0,0,0,0,0,0,0,0]},comp:{on:false,th:-24,ra:3,at:8,re:150,mk:4},rev:25,dly:0,clips:[]}}
 function defMaster(){return{rev:{p:2,decay:2.7,pre:22,tone:50,ret:-8},dly:{t:380,fb:25,tone:50,ret:-14},eq:{on:false,g:[0,0,0,0,0,0,0,0,0,0]},comp:{on:false,th:-14,ra:1.8,at:25,re:250,mk:1.5},max:{on:true,g:0,c:-1}}}
-function newProj(name){return{id:'p'+uid(),name:name||'Νέο έργο',created:Date.now(),updated:Date.now(),tracks:[mkTrack(0)],master:defMaster(),view:{pps:60,vx:0}}}
+function newProj(name){return{id:'p'+uid(),name:name||'Νέο έργο',created:Date.now(),updated:Date.now(),tracks:[mkTrack(0)],master:defMaster(),loop:{on:false,show:false,a:0,b:0},view:{pps:60,vx:0}}}
 const T=id=>S.P.tracks.find(t=>t.id===id);
 const findClip=id=>{for(const t of S.P.tracks){const c=t.clips.find(c=>c.id===id);if(c)return[t,c]}return[null,null]};
 function projEnd(){let e=0;for(const t of S.P.tracks)for(const c of t.clips)e=Math.max(e,c.start+c.len);return e}
@@ -354,25 +373,36 @@ function applyTracks(){if(!S.g)return;const any=S.P.tracks.some(t=>t.solo);for(c
 function applyMaster(regen){if(!S.g)return;const M=S.P.master;S.g.meq.set(M.eq);S.g.mcomp.set(M.comp);S.g.setMax(M.max);S.g.setRev(M.rev,regen);S.g.setDly(M.dly)}
 
 // schedule clips of the project on graph g, starting from project time `from` at context time t0
-function schedule(c,g,P,from,t0,list,only){for(const t of P.tracks){const n=g.tr[t.id];if(!n)continue;
-  for(const cl of t.clips){if(only&&cl.id!==only)continue;const b=S.bufs[cl.a];if(!b)continue;const end=cl.start+cl.len;if(end<=from)continue;
+function schedule(c,g,P,from,t0,list,only,until=Infinity){for(const t of P.tracks){const n=g.tr[t.id];if(!n)continue;
+  for(const cl of t.clips){if(only&&cl.id!==only)continue;const b=S.bufs[cl.a];if(!b)continue;const rEnd=cl.start+cl.len,end=Math.min(rEnd,until);if(end<=from)continue;
     const st=Math.max(cl.start,from),when=t0+(st-from),off=cl.off+(st-cl.start),dur=end-st;if(dur<=0.002)continue;
     const s=c.createBufferSource();s.buffer=b;const gn=c.createGain(),base=dB(cl.gain||0);
-    const env=x=>{let v=base;if(cl.fi>0&&x<cl.start+cl.fi)v*=clamp((x-cl.start)/cl.fi,0,1);if(cl.fo>0&&x>end-cl.fo)v*=clamp((end-x)/cl.fo,0,1);return v};
-    gn.gain.setValueAtTime(env(st),when);
-    if(cl.fi>0&&st<cl.start+cl.fi)gn.gain.linearRampToValueAtTime(env(cl.start+cl.fi),when+(cl.start+cl.fi-st));
-    if(cl.fo>0){const fs=end-cl.fo;if(fs>st)gn.gain.setValueAtTime(base,when+(fs-st));gn.gain.linearRampToValueAtTime(0,when+dur)}
-    s.connect(gn);gn.connect(n.in);try{s.start(when,Math.max(0,off),dur)}catch(e){}list.push(s)}}}
+    const env=x=>{let v=base;if(cl.fi>0&&x<cl.start+cl.fi)v*=clamp((x-cl.start)/cl.fi,0,1);if(cl.fo>0&&x>rEnd-cl.fo)v*=clamp((rEnd-x)/cl.fo,0,1);return v};
+    const cut=end<rEnd,needs=cut||(cl.fi>0&&st<cl.start+cl.fi)||(cl.fo>0&&end>rEnd-cl.fo);
+    if(!needs)gn.gain.value=base;
+    else{// the envelope as a curve: fades, plus a short fade where the loop cuts the clip
+      const N=Math.max(3,Math.min(40000,Math.ceil(dur*400))),cv=new Float32Array(N);for(let k=0;k<N;k++)cv[k]=env(st+k/(N-1)*dur);
+      if(cut){const m=Math.max(1,Math.round(0.006/dur*(N-1)));for(let k=0;k<=m;k++)cv[N-1-k]*=k/m}
+      try{gn.gain.setValueCurveAtTime(cv,when,dur)}catch(e){gn.gain.value=base}}
+    s.connect(gn);gn.connect(n.in);try{s.start(when,Math.max(0,off),dur)}catch(e){}s._end=when+dur;list.push(s)}}}
 
 // ---------- transport ----------
 let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){wl.release();wl=null}}catch(e){}}
-function play(from){const c=ac(),g=liveGraph();stopSrc();S.from=from??S.pos;S.t0=c.currentTime+0.06;schedule(c,g,S.P,S.from,S.t0,S.srcs);S.playing=true;if(cfg.met)metStart(S.t0,S.from);paintTp();wake(true);loop()}
-function stopSrc(){for(const s of S.srcs)try{s.stop()}catch(e){}S.srcs=[];metStop()}
+const LP=()=>{const L=S.P.loop;return L&&L.on&&L.b-L.a>0.05?L:null};
+function play(from){const c=ac(),g=liveGraph();stopSrc();from=from??S.pos;const L=LP();if(L&&from>=L.b-0.01)from=L.a;
+  S.from=from;S.t0=c.currentTime+0.06;schedule(c,g,S.P,S.from,S.t0,S.srcs,null,L?L.b:Infinity);S.playing=true;if(cfg.met)metStart(S.t0,S.from);
+  if(L){S.lpT=S.t0+(L.b-from);S.lpQ=null;S.lpI=setInterval(loopTick,40)}paintTp();wake(true);loop()}
+// loop: queue the next pass shortly before the right bar, then switch the clock over at the seam
+function loopTick(){const L=LP(),c=S.ctx;if(!S.playing||S.rec||!L){clearInterval(S.lpI);return}
+  if(!S.lpQ&&S.lpT-c.currentTime<0.45){schedule(c,S.g,S.P,L.a,S.lpT,S.srcs,null,L.b);S.lpQ={t0:S.lpT,from:L.a}}
+  if(S.lpQ&&c.currentTime>=S.lpQ.t0){S.t0=S.lpQ.t0;S.from=S.lpQ.from;S.lpT=S.t0+(L.b-L.a);S.lpQ=null;if(cfg.met)metStart(S.t0,S.from);
+    S.srcs=S.srcs.filter(x=>!(x._end<c.currentTime-0.5))}}
+function stopSrc(){for(const s of S.srcs)try{s.stop()}catch(e){}S.srcs=[];metStop();clearInterval(S.lpI);S.lpQ=null}
 function stop(){if(S.rec){recStop();return}if(!S.playing)return;S.pos=curPos();stopSrc();S.playing=false;paintTp();wake(false);drawPH()}
-function curPos(){return S.playing?Math.max(0,S.from+(S.ctx.currentTime-S.t0)):S.pos}
+function curPos(){if(!S.playing)return S.pos;let p=Math.max(0,S.from+(S.ctx.currentTime-S.t0));const L=!S.rec&&LP();if(L&&p>=L.b)p=L.a+(p-L.b);return p}
 function restartIfPlaying(){if(S.playing&&!S.rec){const p=curPos();play(p)}}
 let raf=0;function loop(){cancelAnimationFrame(raf);const f=()=>{if(S.playing||S.rec||S.mic){if(S.playing){const p=curPos();
-      if(!S.rec&&p>projEnd()+1.5){const f0=S.from;stop();S.pos=f0;drawPH()}
+      if(!S.rec&&!LP()&&p>projEnd()+1.5){const f0=S.from;stop();S.pos=f0;drawPH()}
       $('time').textContent=fmt(p);const W=laneW();if((p-S.vx)*S.pps>W*0.92){S.vx=p-W*0.15/S.pps;drawAll()}
       if(S.rec)recPaint()}
     meter();drawPH();raf=requestAnimationFrame(f)}else meter(true)};raf=requestAnimationFrame(f)}
@@ -476,10 +506,10 @@ function paintUndo(){$('undob').disabled=!S.undo.length;$('redob').disabled=!S.r
 let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(saveNow,500)}
 function saveNow(){if(!S.P)return;S.P.updated=Date.now();S.P.view={pps:S.pps,vx:S.vx};sput('p',S.P.id,JSON.parse(JSON.stringify(S.P)));cfg.last=S.P.id;saveCfg()}
 async function openProj(P){stop();S.P=P;S.g=null;S.sel=null;S.selT=null;S.undo=[];S.redo=[];S.pps=P.view?.pps||60;S.vx=P.view?.vx||0;S.pos=0;
-  if(!P.master.rev)P.master=defMaster();
+  if(!P.master.rev)P.master=defMaster();if(!P.loop)P.loop={on:false,show:false,a:0,b:0};
   const ids=new Set();P.tracks.forEach(t=>t.clips.forEach(c=>ids.add(c.a)));await Promise.all([...ids].map(loadAudio));
   for(const t of P.tracks)t.clips=t.clips.filter(c=>S.bufs[c.a]);
-  $('pname').textContent=P.name;$('exn').value=P.name;cfg.last=P.id;saveCfg();drawTracks();drawAll();paintClipBar();paintUndo();$('time').textContent=fmt(0);
+  $('pname').textContent=P.name;$('exn').value=P.name;cfg.last=P.id;saveCfg();drawTracks();drawAll();paintClipBar();paintUndo();paintRegion();$('time').textContent=fmt(0);
   // tidy: drop audio of this project that no clip uses any more
   setTimeout(async()=>{if(S.P!==P||S.rec)return;const used=new Set();const add=tr=>tr.forEach(t=>t.clips.forEach(c=>used.add(c.a)));add(P.tracks);for(const j of[...S.undo,...S.redo])try{add(JSON.parse(j))}catch(e){}
     const ks=await skeys('a');for(const k of ks)if(String(k).startsWith(P.id+':')&&!used.has(k)&&!S.bufs[k])sdel('a',k)},4000)}
@@ -511,7 +541,12 @@ function drawRuler(){const cv=$('rulc'),[x,w,h]=canv(cv);x.clearRect(0,0,w,h);co
   x.fillStyle='#a8937c';x.strokeStyle='#5a4245';x.font='11px Noto Sans,sans-serif';x.textBaseline='middle';const t0=Math.floor(S.vx/st)*st;
   for(let t=t0;t<S.vx+w/S.pps+st;t+=st){const px=Math.round((t-S.vx)*S.pps)+.5;if(px<-40)continue;x.beginPath();x.moveTo(px,h-9);x.lineTo(px,h);x.stroke();
     const m=Math.floor(t/60),s=t-m*60,lab=st<1?m+':'+(s<10?'0':'')+s.toFixed(1):m+':'+(s<10?'0':'')+Math.round(s);x.fillText(lab,px+3,h/2-2);
-    for(let k=1;k<5;k++){const q=Math.round(px+k*st*S.pps/5)+.5;x.beginPath();x.moveTo(q,h-4);x.lineTo(q,h);x.stroke()}}}
+    for(let k=1;k<5;k++){const q=Math.round(px+k*st*S.pps/5)+.5;x.beginPath();x.moveTo(q,h-4);x.lineTo(q,h);x.stroke()}}
+  const L=S.P.loop;if(L&&L.show){const ax=(L.a-S.vx)*S.pps,bx=(L.b-S.vx)*S.pps;x.fillStyle=L.on?'rgba(214,165,78,.45)':'rgba(214,165,78,.22)';x.fillRect(ax,0,bx-ax,h);
+    x.fillStyle='#ffd98a';for(const q of[ax,bx]){x.fillRect(q-2,0,4,h);x.beginPath();x.moveTo(q-7,0);x.lineTo(q+7,0);x.lineTo(q,9);x.closePath();x.fill()}}
+  paintRgOverlay()}
+function paintRgOverlay(){const L=S.P.loop,o=$('rg');if(!L||!L.show){o.style.display='none';return}const ax=(L.a-S.vx)*S.pps,bx=(L.b-S.vx)*S.pps,W=laneW(),l=clamp(ax,-2,W+2),r=clamp(bx,-2,W+2);
+  o.style.display=r-l>0?'block':'none';o.style.transform=`translateX(${l}px)`;o.style.width=(r-l)+'px';o.classList.toggle('on',!!L.on)}
 function drawLane(t){if(!t)return;const row=$('lin').querySelector(`.tr[data-id="${t.id}"]`);if(!row)return;const cv=row.querySelector('canvas'),[x,w,h]=canv(cv);x.clearRect(0,0,w,h);
   // seconds grid
   const st=[0.5,1,2,5,10,30,60].find(s=>s*S.pps>=70)||60;x.strokeStyle='rgba(255,255,255,.05)';for(let tt=Math.floor(S.vx/st)*st;(tt-S.vx)*S.pps<w;tt+=st){const px=Math.round((tt-S.vx)*S.pps)+.5;x.beginPath();x.moveTo(px,0);x.lineTo(px,h);x.stroke()}
@@ -578,11 +613,24 @@ function clampScroll(){if(!S.P)return;const L=$('lanes'),I=$('lin'),max=Math.max
  lanes.addEventListener('pointerup',up);lanes.addEventListener('pointercancel',up);
  lanes.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const lr=lanes.getBoundingClientRect();setZoom(S.pps*Math.exp(-e.deltaY*0.002),e.clientX-lr.left-lanePad())}else if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){S.vx=Math.max(0,S.vx+(e.deltaX||e.deltaY)/S.pps);redraw()}else{S.vy=(S.vy||0)+e.deltaY;clampScroll()}},{passive:false});
  // ruler: tap to move the playhead, drag to scroll
- const ru=$('rulc');let rs=null;ru.addEventListener('pointerdown',e=>{ru.setPointerCapture(e.pointerId);rs={x0:e.clientX,vx:S.vx,moved:false}});
- ru.addEventListener('pointermove',e=>{if(!rs)return;const dx=e.clientX-rs.x0;if(!rs.moved&&Math.abs(dx)<6)return;rs.moved=true;S.vx=Math.max(0,rs.vx-dx/S.pps);redraw()});
- ru.addEventListener('pointerup',e=>{if(rs&&!rs.moved){const r=ru.getBoundingClientRect(),p=Math.max(0,S.vx+(e.clientX-r.left)/S.pps);if(S.playing&&!S.rec)play(p);else{S.pos=p;drawPH()}}rs=null;saveSoon()});}
+ const ru=$('rulc');let rs=null;const rt=e=>{const r=ru.getBoundingClientRect();return Math.max(0,S.vx+(e.clientX-r.left)/S.pps)};
+ ru.addEventListener('pointerdown',e=>{ru.setPointerCapture(e.pointerId);const L=S.P.loop,r=ru.getBoundingClientRect(),x=e.clientX-r.left;rs={x0:e.clientX,vx:S.vx,moved:false,m:'pan',t0:rt(e),a:L.a,b:L.b};
+   if(L.show){const ax=(L.a-S.vx)*S.pps,bx=(L.b-S.vx)*S.pps;if(Math.abs(x-ax)<16)rs.m='ra';else if(Math.abs(x-bx)<16)rs.m='rb';else if(x>ax&&x<bx)rs.m='rm'}
+   if(e.shiftKey){rs.m='rnew'}else if(rs.m==='pan'||rs.m==='rm')rs.lp=setTimeout(()=>{if(rs&&!rs.moved){rs.m='rnew';try{navigator.vibrate?.(15)}catch(_){}}},450)});
+ ru.addEventListener('pointermove',e=>{if(!rs)return;const dx=e.clientX-rs.x0;if(!rs.moved&&Math.abs(dx)<6)return;if(!rs.moved){rs.moved=true;clearTimeout(rs.lp)}
+   const L=S.P.loop,t=rt(e);
+   if(rs.m==='ra'){L.a=clamp(t,0,L.b-0.05)}else if(rs.m==='rb'){L.b=Math.max(L.a+0.05,t)}
+   else if(rs.m==='rm'){const d=Math.max(-rs.a,dx/S.pps);L.a=rs.a+d;L.b=rs.b+d}
+   else if(rs.m==='rnew'){L.a=Math.min(rs.t0,t);L.b=Math.max(rs.t0,t);L.show=true}
+   else{S.vx=Math.max(0,rs.vx-dx/S.pps)}
+   if(rs.m!=='pan')paintRegion();redraw()});
+ ru.addEventListener('pointerup',e=>{if(!rs)return;clearTimeout(rs.lp);const m=rs.m;
+   if(!rs.moved&&m!=='rnew'&&m!=='ra'&&m!=='rb'){const p=rt(e);if(S.playing&&!S.rec)play(p);else{S.pos=p;drawPH()}}
+   else if(m!=='pan'){const L=S.P.loop;if(L.b-L.a<0.05){L.show=false;L.on=false}paintRegion();redraw();if(L.on)restartIfPlaying()}
+   rs=null;saveSoon()});
+ ru.addEventListener('pointercancel',()=>{if(rs)clearTimeout(rs.lp);rs=null});}
 const lanePad=()=>parseInt(getComputedStyle(document.documentElement).getPropertyValue('--thw'))||124;
-function markSel(){$('lin').querySelectorAll('.tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===S.selT))}
+function markSel(){$('lin').querySelectorAll('.tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===S.selT));if(S.P.loop?.show)paintRegion()}
 
 // track header buttons
 $('lin').addEventListener('click',e=>{const th=e.target.closest('.th');if(!th||Date.now()-(S._noclick||0)<350)return;const row=th.closest('.tr'),t=T(row.dataset.id),b=e.target.closest('button');S.selT=t.id;markSel();
@@ -600,8 +648,41 @@ $('cdup').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;snap();const n={
 $('cdel').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;snap();t.clips=t.clips.filter(x=>x!==c);S.sel=null;paintClipBar();saveSoon();drawAll();restartIfPlaying()};
 $('cgain').oninput=e=>{const [t,c]=findClip(S.sel);if(!c)return;if(!S._gsnap){snap();S._gsnap=1}c.gain=+e.target.value;$('cgv').textContent=fdB(c.gain);drawLane(t)};
 $('cgain').onchange=()=>{S._gsnap=0;saveSoon();restartIfPlaying()};
+$('cin2').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;const p=curPos();if(p<=c.start+0.01||p>=c.start+c.len-0.02){toast('Βάλε τη γραμμή αναπαραγωγής μέσα στο κομμάτι, εκεί που θέλεις να αρχίζει.');return}
+  snap();const d=p-c.start;c.start=p;c.off+=d;c.len-=d;c.fi=Math.min(c.fi,c.len);c.fo=Math.min(c.fo,c.len-c.fi);saveSoon();drawLane(t);restartIfPlaying()};
+$('cout').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;const p=curPos();if(p<=c.start+0.02||p>=c.start+c.len-0.01){toast('Βάλε τη γραμμή αναπαραγωγής μέσα στο κομμάτι, εκεί που θέλεις να τελειώνει.');return}
+  snap();c.len=p-c.start;c.fo=Math.min(c.fo,c.len);c.fi=Math.min(c.fi,c.len-c.fo);saveSoon();drawLane(t);restartIfPlaying()};
+// trim the silence at both ends: finds where the voice starts and stops, keeps a little air around it
+$('csil').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;const b=S.bufs[c.a],sr=b.sampleRate,s0=Math.floor(c.off*sr),s1=Math.min(b.length,Math.floor((c.off+c.len)*sr)),W=Math.round(sr*0.01);
+  const chs=[];for(let k=0;k<b.numberOfChannels;k++)chs.push(b.getChannelData(k));const rms=[];let pk=0;
+  for(let i=s0;i<s1;i+=W){let q=0,n=0;for(const d of chs)for(let j=i;j<Math.min(s1,i+W);j++){q+=d[j]*d[j];n++}const r=Math.sqrt(q/Math.max(1,n));rms.push(r);if(r>pk)pk=r}
+  if(!pk){toast('Το κομμάτι είναι σιωπή.');return}const thr=Math.max(pk*dB(-38),dB(-62));let i0=rms.findIndex(r=>r>thr),i1=rms.length-1;while(i1>0&&rms[i1]<=thr)i1--;
+  if(i0<0)return;let ns=c.start+Math.max(0,i0*0.01-0.08),ne=c.start+Math.min(c.len,(i1+1)*0.01+0.15);if(ns<=c.start+0.02&&ne>=c.start+c.len-0.02){toast('Δεν βρέθηκαν κενά στις άκρες.');return}
+  snap();const oe=c.start+c.len,d=ns-c.start;c.start=ns;c.off+=d;c.len=ne-ns;c.fi=0.02;c.fo=0.05;saveSoon();drawLane(t);paintClipBar();restartIfPlaying();
+  toast('Κόπηκαν '+d.toFixed(1).replace('.',',')+' s στην αρχή και '+(oe-ne).toFixed(1).replace('.',',')+' s στο τέλος.')};
+$('creg').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;const L=S.P.loop;L.a=c.start;L.b=c.start+c.len;L.show=true;paintRegion();drawRuler();saveSoon();if(L.on)restartIfPlaying()};
 $('cnorm').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;const b=S.bufs[c.a],sr=b.sampleRate,s0=Math.floor(c.off*sr),s1=Math.min(b.length,Math.floor((c.off+c.len)*sr));let pk=0;
   for(let k=0;k<b.numberOfChannels;k++){const d=b.getChannelData(k);for(let i=s0;i<s1;i++){const a=Math.abs(d[i]);if(a>pk)pk=a}}if(!pk)return;snap();c.gain=Math.round(clamp(toDB(0.89/pk),-24,24)*10)/10;paintClipBar();saveSoon();drawLane(t);toast('Κανονικοποίηση: '+fdB(c.gain));restartIfPlaying()};
+
+// ---------- region (left / right bars): loop and cutting ----------
+function paintRegion(){const L=S.P.loop;$('rbar').hidden=!L.show;$('loopb').classList.toggle('on',!!L.on);$('rloop').classList.toggle('on',!!L.on);
+  if(L.show){const tg=S.selT&&T(S.selT);$('rinfo').textContent=fmt(L.a)+' – '+fmt(L.b)+' ('+(L.b-L.a).toFixed(1)+' s)';$('rtg').textContent=tg?'στο «'+tg.name+'»':'σε όλα τα κανάλια'}paintRgOverlay()}
+function setLoop(on){const L=S.P.loop;if(on&&!(L.show&&L.b-L.a>0.05)){const [,c]=S.sel?findClip(S.sel):[null,null];if(c){L.a=c.start;L.b=c.start+c.len}else{L.a=S.pos;L.b=S.pos+Math.max(2,Math.min(8,laneW()/S.pps/3))}}
+  L.on=on;if(on)L.show=true;paintRegion();drawRuler();saveSoon();if(S.playing&&!S.rec)play(curPos())}
+function regionTracks(){const t=S.selT&&T(S.selT);return t?[t]:S.P.tracks}
+// remove [a,b] from the clips; ripple pulls later clips back so no gap is left
+function cutRange(a,b,ripple,keep){snap();const d=b-a;for(const t of regionTracks()){const out=[];
+  for(const c of t.clips){const s=c.start,e=c.start+c.len;
+    if(keep){if(e<=a||s>=b)continue;const ns=Math.max(s,a),ne=Math.min(e,b);out.push({...c,start:ns,off:c.off+(ns-s),len:ne-ns,fi:ns>s?0.005:c.fi,fo:ne<e?0.005:c.fo});continue}
+    if(e<=a){out.push(c);continue}if(s>=b){out.push(ripple?{...c,start:c.start-d}:c);continue}
+    if(s<a)out.push({...c,len:a-s,fo:Math.min(0.01,a-s)});
+    if(e>b)out.push({...c,id:s<a?uid():c.id,start:ripple?a:b,off:c.off+(b-s),len:e-b,fi:Math.min(0.01,e-b)})}
+  t.clips=out}
+  if(S.sel&&!findClip(S.sel)[1])S.sel=null;const L=S.P.loop;if(ripple){L.b=L.a;L.show=false;L.on=false}
+  saveSoon();paintRegion();paintClipBar();drawAll();restartIfPlaying()}
+$('loopb').onclick=()=>setLoop(!S.P.loop.on);$('rloop').onclick=()=>setLoop(!S.P.loop.on);
+$('rcut').onclick=()=>{const L=S.P.loop;cutRange(L.a,L.b,false)};$('rrip').onclick=()=>{const L=S.P.loop;cutRange(L.a,L.b,true)};$('rcrop').onclick=()=>{const L=S.P.loop;cutRange(L.a,L.b,false,true)};
+$('rx').onclick=()=>{const L=S.P.loop;const was=L.on;L.show=false;L.on=false;paintRegion();drawRuler();saveSoon();if(was&&S.playing&&!S.rec)play(curPos())};
 
 // ---------- transport buttons ----------
 $('playb').onclick=()=>{if(S.rec){recStop();return}if(S.playing)stop();else play()};
@@ -614,7 +695,7 @@ addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeEl
   if(e.code==='Space'){e.preventDefault();$('playb').click()}else if(e.key==='r'||e.key==='R'){$('recb').click()}
   else if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();$('cdel').click()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
-  else if(e.key==='s'&&!e.ctrlKey){$('csplit').click()}else if(e.key==='Home'){$('homeb').click()}});
+  else if(e.key==='s'&&!e.ctrlKey){$('csplit').click()}else if(e.key==='l'||e.key==='L'){$('loopb').click()}else if(e.key==='Home'){$('homeb').click()}});
 
 // ---------- panels ----------
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
