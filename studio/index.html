@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>IsoStudio</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#21171a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IsoStudio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<style>
+:root{color-scheme:dark;--bg:#191113;--bg2:#21171a;--panel:#2a1e21;--key:#2f2225;--line:#4a3437;--ink:#f3e6d3;--mute:#a8937c;--gold:#d6a54e;--red:#8e1d2c;--rec:#e2394a;--lane:#1d1417;--thw:124px;--lh:86px;
+  font:15px/1.35 "Noto Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.serif{font-family:"GFS Didot",Georgia,serif}
+.ib{flex:none;min-width:42px;height:42px;padding:0 9px;border-radius:11px;border:1px solid var(--line);background:var(--key);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;white-space:nowrap}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib:active{filter:brightness(1.25)}
+.ib.on{background:var(--gold);color:#1d1406;border-color:var(--gold)}
+.ib[disabled]{opacity:.4}
+.ib .lb{display:none}
+@media (min-width:900px){.ib .lb{display:inline}}
+/* top bar */
+.top{display:flex;align-items:center;gap:6px;padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--bg2);overflow-x:auto;scrollbar-width:none;flex:none}
+.top::-webkit-scrollbar{display:none}
+.logo{display:flex;align-items:center;gap:8px;flex:none;max-width:44vw;border:0;background:none;padding:0 4px}
+.logo b{font:600 19px "GFS Didot",Georgia,serif;color:var(--gold)}
+.logo span{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp{flex:1}
+/* timeline */
+.tl{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.rul{display:flex;height:28px;flex:none;border-bottom:1px solid var(--line);background:var(--bg2)}
+.rul .cn{width:var(--thw);flex:none;display:flex;align-items:center;padding:0 8px;font-size:12px;color:var(--mute);border-right:1px solid var(--line)}
+#rulc{flex:1;min-width:0;height:28px;display:block;touch-action:none}
+.lanes{flex:1;min-height:0;overflow:hidden;position:relative}
+.lin{position:absolute;left:0;right:0;top:0}
+.tr{display:flex;height:var(--lh);border-bottom:1px solid var(--line)}
+.th{width:var(--thw);flex:none;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px 6px 6px 10px;background:var(--panel);border-right:1px solid var(--line);position:relative}
+.th::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.tr.sel .th{background:#3a2a2c}
+.tn{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:none;padding:0;text-align:left}
+.tb{display:flex;gap:4px}
+.tb button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--key);font-size:12px;font-weight:600;padding:0}
+.tb button.r.on{background:var(--rec);border-color:var(--rec);color:#fff}
+.tb button.m.on{background:#5d6b7a;border-color:#5d6b7a;color:#fff}
+.tb button.s.on{background:var(--gold);border-color:var(--gold);color:#1d1406}
+.ln{flex:1;min-width:0;position:relative;background:var(--lane)}
+.ln canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.addtr{display:flex;height:48px}
+.addtr button{width:var(--thw);border:0;border-right:1px solid var(--line);background:none;color:var(--mute);font-size:13px}
+#ph{position:absolute;top:0;bottom:0;left:var(--thw);width:2px;background:var(--gold);pointer-events:none;box-shadow:0 0 6px var(--gold);z-index:3}
+#ph.rec{background:var(--rec);box-shadow:0 0 6px var(--rec)}
+.empty{position:absolute;left:var(--thw);right:0;top:40%;text-align:center;color:var(--mute);font-size:14px;padding:0 20px;pointer-events:none}
+/* clip bar */
+.cb{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#2f2124;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+.cb[hidden]{display:none}
+.cb .ib{height:38px;font-size:13px}
+.cb .ib .lb{display:inline}
+.cb input[type=range]{width:120px;accent-color:var(--gold)}
+.cb .gv{font-size:12px;color:var(--mute);min-width:52px}
+/* transport */
+.tp{display:flex;align-items:center;gap:8px;padding:6px 8px;padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2);flex:none}
+.tp .big{min-width:52px;height:46px;border-radius:13px}
+#recb svg{fill:var(--rec);stroke:none}
+#recb.on{background:var(--rec);border-color:var(--rec)}
+#recb.on svg{fill:#fff}
+#playb.on{background:var(--gold);color:#1d1406;border-color:var(--gold)}
+.time{font:600 20px/1 "Noto Sans",monospace;font-variant-numeric:tabular-nums;min-width:86px;text-align:center}
+.meter{flex:1;min-width:40px;max-width:260px;height:14px;border-radius:7px;background:#120c0d;border:1px solid var(--line);position:relative;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4f9b5a 0 70%,#d6a54e 70% 88%,#e2394a 88%);transition:width .05s}
+.meter b{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0;opacity:.8}
+.mlb{font-size:11px;color:var(--mute);width:34px;text-align:right}
+/* dialogs */
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:0;width:min(560px,96vw);max-height:92dvh;box-shadow:0 20px 60px rgb(0 0 0/.6)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
+.dh h2{margin:0;flex:1;font:400 22px "GFS Didot",Georgia,serif}
+.db{padding:10px 14px 16px;overflow:auto;max-height:calc(92dvh - 70px)}
+.db h3{margin:16px 0 6px;font-size:15px;color:var(--gold);display:flex;align-items:center;gap:10px}
+.db h3:first-child{margin-top:4px}
+.db p{margin:4px 0 8px;font-size:13px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.row>label:first-child,.row>span:first-child{width:118px;flex:none;font-size:14px}
+.row input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}
+.row .v{width:64px;text-align:right;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+select,input[type=text],input[type=number]{min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--key);padding:0 8px;font-size:15px}
+.row select{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);font-weight:400}
+.sw input{width:20px;height:20px;accent-color:var(--gold)}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--key);font-size:14px}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#1d1406;font-weight:600}
+.btn.dng{border-color:#a3323d;color:#ffb3ba}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.eq{display:flex;gap:4px;justify-content:space-between;align-items:stretch;height:170px;margin:4px 0}
+.eq div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.eq input{writing-mode:vertical-lr;direction:rtl;flex:1;width:26px;accent-color:var(--gold)}
+.eq span{font-size:10px;color:var(--mute)}
+.eq b{font-size:10px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.gr{height:8px;border-radius:4px;background:#120c0d;border:1px solid var(--line);position:relative;overflow:hidden;flex:1}
+.gr i{position:absolute;right:0;top:0;bottom:0;width:0;background:var(--gold)}
+.plist .pr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.plist .pr .nm{flex:1;min-width:0}
+.plist .pr .nm small{display:block;color:var(--mute);font-size:12px}
+.plist .pr.cur .nm{color:var(--gold)}
+.msg{min-height:1.2em;font-size:13px;color:var(--mute);margin:6px 0}
+.warn{color:#ffb3ba}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#3a2a2c;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgb(0 0 0/.5)}
+.toast[hidden]{display:none}
+.cin{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:40;font:600 120px "GFS Didot",serif;color:var(--rec);text-shadow:0 0 30px rgb(0 0 0/.8)}
+.cin[hidden]{display:none}
+@media (max-width:560px){#zinb,#zoutb{display:none}.top{gap:4px}.top .ib{min-width:38px;padding:0 6px}.logo{max-width:32vw}.logo b{font-size:17px}:root{--thw:96px;--lh:80px}.th{padding-left:9px}.tb button{width:23px;height:24px;font-size:11px}.time{font-size:17px;min-width:70px}.tp{gap:6px}.tp .big{min-width:46px}}
+@media (max-height:420px){:root{--lh:70px}.top{padding-top:4px;padding-bottom:4px}.ib{height:38px;min-width:38px}.tp .big{height:40px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="logo" id="projb" aria-label="Έργα"><b>IsoStudio</b><span id="pname">—</span></button>
+  <span class="sp"></span>
+  <button class="ib" id="undob" aria-label="Αναίρεση" title="Αναίρεση"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+  <button class="ib" id="redob" aria-label="Επανάληψη" title="Επανάληψη"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3"/></svg></button>
+  <button class="ib" id="zoutb" aria-label="Σμίκρυνση" title="Σμίκρυνση"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M16.5 16.5L21 21"/></svg></button>
+  <button class="ib" id="zinb" aria-label="Μεγέθυνση" title="Μεγέθυνση"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M16.5 16.5L21 21"/></svg></button>
+  <button class="ib" id="impb" aria-label="Εισαγωγή ήχου" title="Εισαγωγή ήχου"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span class="lb">Εισαγωγή</span></button>
+  <button class="ib" id="mastb" aria-label="Master: εφέ και reverb" title="Master"><svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16"/><rect x="3" y="13" width="4" height="3" rx="1"/><rect x="10" y="7" width="4" height="3" rx="1"/><rect x="17" y="11" width="4" height="3" rx="1"/></svg><span class="lb">Master</span></button>
+  <button class="ib" id="expb" aria-label="Εξαγωγή" title="Εξαγωγή"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/></svg><span class="lb">Εξαγωγή</span></button>
+  <button class="ib" id="setb" aria-label="Ρυθμίσεις" title="Ρυθμίσεις"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+  <input type="file" id="impf" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm" multiple hidden>
+</header>
+
+<main class="tl" id="tl">
+  <div class="rul"><div class="cn" id="vzinfo">0:00</div><canvas id="rulc"></canvas></div>
+  <div class="lanes" id="lanes"><div class="lin" id="lin"></div></div>
+  <div id="ph"></div>
+  <div class="empty" id="empty">Πάτα ● για ηχογράφηση ή «Εισαγωγή» για να φέρεις αρχεία ήχου.</div>
+</main>
+
+<div class="cb" id="cbar" hidden>
+  <button class="ib" id="csplit"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg><span class="lb">Διαίρεση</span></button>
+  <button class="ib" id="cdup"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg><span class="lb">Αντίγραφο</span></button>
+  <button class="ib" id="cnorm"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg><span class="lb">Κανονικοποίηση</span></button>
+  <span class="gv" id="cgv">0 dB</span><input type="range" id="cgain" min="-24" max="12" step="0.5" value="0" aria-label="Ένταση κομματιού">
+  <button class="ib" id="cdel"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="lb">Διαγραφή</span></button>
+</div>
+
+<footer class="tp">
+  <button class="ib big" id="homeb" aria-label="Στην αρχή"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 6l-9 6 9 6z"/></svg></button>
+  <button class="ib big" id="playb" aria-label="Αναπαραγωγή"><svg viewBox="0 0 24 24" id="playic"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+  <button class="ib big" id="recb" aria-label="Ηχογράφηση"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg></button>
+  <div class="time" id="time">0:00.0</div>
+  <span class="mlb" id="mlb">OUT</span><div class="meter" id="meter"><i id="mi"></i><b id="mp"></b></div>
+  <button class="ib" id="metb" aria-label="Μετρονόμος" title="Μετρονόμος"><svg viewBox="0 0 24 24"><path d="M9 3h6l3 18H6z"/><path d="M12 15l5-9"/></svg></button>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<div class="cin" id="cin" hidden></div>
+
+<!-- track settings -->
+<dialog id="trd">
+  <div class="dh"><h2 id="trt">Κανάλι</h2><button class="ib" data-close aria-label="Κλείσιμο">✕</button></div>
+  <div class="db">
+    <div class="row"><label for="trn">Όνομα</label><input type="text" id="trn" maxlength="30" style="flex:1;min-width:0"></div>
+    <div class="row"><label for="trv">Ένταση</label><input type="range" id="trv" min="-48" max="12" step="0.5"><span class="v" id="trvv"></span></div>
+    <div class="row"><label for="trp">Στερεοφωνία</label><input type="range" id="trp" min="-100" max="100" step="1"><span class="v" id="trpv"></span></div>
+    <h3>Ισοσταθμιστής (EQ) <label class="sw"><input type="checkbox" id="treqon"> ενεργός</label></h3>
+    <div class="row"><span>Έτοιμο</span><select id="treqp"></select></div>
+    <div class="eq" id="treq"></div>
+    <h3>Συμπιεστής (compressor) <label class="sw"><input type="checkbox" id="trcon"> ενεργός</label></h3>
+    <div class="row"><span>Έτοιμο</span><select id="trcp"></select></div>
+    <div id="trc"></div>
+    <div class="row"><span>Μείωση</span><div class="gr"><i id="trgr"></i></div><span class="v" id="trgrv">0 dB</span></div>
+    <h3>Αποστολές</h3>
+    <div class="row"><label for="trr">Reverb ναού</label><input type="range" id="trr" min="0" max="100" step="1"><span class="v" id="trrv"></span></div>
+    <div class="row"><label for="trd2">Delay</label><input type="range" id="trd2" min="0" max="100" step="1"><span class="v" id="trd2v"></span></div>
+    <div class="btns"><button class="btn" id="trup">▲ Πάνω</button><button class="btn" id="trdn">▼ Κάτω</button><button class="btn dng" id="trdel">Διαγραφή καναλιού</button></div>
+  </div>
+</dialog>
+
+<!-- master -->
+<dialog id="msd">
+  <div class="dh"><h2>Master</h2><button class="ib" data-close aria-label="Κλείσιμο">✕</button></div>
+  <div class="db">
+    <h3>Reverb ναού</h3>
+    <p>Ο χώρος όπου «ακούγεται» η ψαλμωδία. Πόσο reverb παίρνει κάθε κανάλι ρυθμίζεται στο ⚙ του καναλιού.</p>
+    <div class="row"><span>Χώρος</span><select id="rvp"></select></div>
+    <div class="row"><label for="rvd">Ουρά</label><input type="range" id="rvd" min="0.5" max="10" step="0.1"><span class="v" id="rvdv"></span></div>
+    <div class="row"><label for="rvpre">Pre-delay</label><input type="range" id="rvpre" min="0" max="150" step="1"><span class="v" id="rvprev"></span></div>
+    <div class="row"><label for="rvt">Φωτεινότητα</label><input type="range" id="rvt" min="0" max="100" step="1"><span class="v" id="rvtv"></span></div>
+    <div class="row"><label for="rvr">Επιστροφή</label><input type="range" id="rvr" min="-40" max="0" step="0.5"><span class="v" id="rvrv"></span></div>
+    <h3>Delay</h3>
+    <div class="row"><label for="dlt">Χρόνος</label><input type="range" id="dlt" min="40" max="1500" step="5"><span class="v" id="dltv"></span></div>
+    <div class="row"><label for="dlf">Επαναλήψεις</label><input type="range" id="dlf" min="0" max="90" step="1"><span class="v" id="dlfv"></span></div>
+    <div class="row"><label for="dltn">Τόνος</label><input type="range" id="dltn" min="0" max="100" step="1"><span class="v" id="dltnv"></span></div>
+    <div class="row"><label for="dlr">Επιστροφή</label><input type="range" id="dlr" min="-40" max="0" step="0.5"><span class="v" id="dlrv"></span></div>
+    <h3>Ισοσταθμιστής (EQ) <label class="sw"><input type="checkbox" id="mseqon"> ενεργός</label></h3>
+    <div class="row"><span>Έτοιμο</span><select id="mseqp"></select></div>
+    <div class="eq" id="mseq"></div>
+    <h3>Συμπιεστής <label class="sw"><input type="checkbox" id="mscon"> ενεργός</label></h3>
+    <div class="row"><span>Έτοιμο</span><select id="mscp"></select></div>
+    <div id="msc"></div>
+    <div class="row"><span>Μείωση</span><div class="gr"><i id="msgr"></i></div><span class="v" id="msgrv">0 dB</span></div>
+    <h3>Maximizer / Limiter <label class="sw"><input type="checkbox" id="mxon"> ενεργός</label></h3>
+    <p>Ανεβάζει την τελική ένταση χωρίς να «σπάει» ο ήχος. Το ταβάνι είναι το ανώτατο όριο.</p>
+    <div class="row"><label for="mxg">Ενίσχυση</label><input type="range" id="mxg" min="0" max="18" step="0.5"><span class="v" id="mxgv"></span></div>
+    <div class="row"><label for="mxc">Ταβάνι</label><input type="range" id="mxc" min="-6" max="-0.1" step="0.1"><span class="v" id="mxcv"></span></div>
+  </div>
+</dialog>
+
+<!-- export -->
+<dialog id="exd">
+  <div class="dh"><h2>Εξαγωγή</h2><button class="ib" data-close aria-label="Κλείσιμο">✕</button></div>
+  <div class="db">
+    <p>Η τελική μίξη, με όλα τα εφέ, σε ένα αρχείο ήχου.</p>
+    <div class="row"><span>Μορφή</span><select id="exf"><option value="wav24">WAV 24-bit (καλύτερη ποιότητα)</option><option value="wav16">WAV 16-bit (ποιότητα CD)</option><option value="mp3-320">MP3 320 kbps</option><option value="mp3-192">MP3 192 kbps</option></select></div>
+    <div class="row"><span>Τμήμα</span><select id="exr"><option value="all">Όλο το έργο</option><option value="sel">Μόνο το επιλεγμένο κομμάτι (με τα εφέ του καναλιού)</option></select></div>
+    <div class="row"><label for="exn">Όνομα</label><input type="text" id="exn" maxlength="60" style="flex:1;min-width:0"></div>
+    <div class="msg" id="exm"></div>
+    <div class="btns"><button class="btn pri" id="exgo">Εξαγωγή</button></div>
+  </div>
+</dialog>
+
+<!-- projects -->
+<dialog id="prd">
+  <div class="dh"><h2>Έργα</h2><button class="ib" data-close aria-label="Κλείσιμο">✕</button></div>
+  <div class="db">
+    <div class="row"><input type="text" id="newn" placeholder="Όνομα νέου έργου" maxlength="40" style="flex:1;min-width:0"><button class="btn pri" id="newb">Νέο έργο</button></div>
+    <div class="msg" id="prm"></div>
+    <div class="plist" id="plist"></div>
+  </div>
+</dialog>
+
+<!-- settings -->
+<dialog id="sed">
+  <div class="dh"><h2>Ρυθμίσεις</h2><button class="ib" data-close aria-label="Κλείσιμο">✕</button></div>
+  <div class="db">
+    <h3>Μικρόφωνο</h3>
+    <div class="row"><span>Είσοδος</span><select id="sdev"><option value="">Προεπιλογή συσκευής</option></select></div>
+    <div class="row"><span>Κανάλια</span><select id="sch"><option value="1">Μονοφωνικό (ένα μικρόφωνο)</option><option value="2">Στερεοφωνικό</option></select></div>
+    <p>Για USB μικρόφωνο: σύνδεσέ το, πάτα ● μία φορά για να δοθεί άδεια, και μετά διάλεξέ το εδώ.</p>
+    <div class="row"><label class="sw" style="width:auto"><input type="checkbox" id="smon"> Ακούω το μικρόφωνο ενώ ηχογραφώ</label></div>
+    <p>Μόνο με ακουστικά, αλλιώς θα σφυρίξει.</p>
+    <h3>Καθυστέρηση ηχογράφησης</h3>
+    <p>Όταν ηχογραφείς πάνω σε άλλο κανάλι, η συσκευή έχει μια μικρή καθυστέρηση. Η μέτρηση τη βρίσκει μόνη της: χωρίς ακουστικά, σε ήσυχο χώρο, με την ένταση σε κανονικό επίπεδο.</p>
+    <div class="row"><label for="slat">Καθυστέρηση</label><input type="range" id="slat" min="0" max="500" step="1"><span class="v" id="slatv"></span></div>
+    <div class="btns"><button class="btn pri" id="scal">Αυτόματη μέτρηση</button><button class="btn" id="slatr">Εκτίμηση συσκευής</button></div>
+    <div class="msg" id="scalm"></div>
+    <h3>Μετρονόμος</h3>
+    <div class="row"><label for="sbpm">Χτύποι/λεπτό</label><input type="range" id="sbpm" min="30" max="240" step="1"><span class="v" id="sbpmv"></span></div>
+    <div class="row"><span>Μέτρο</span><select id="sbt"><option value="2">2 χτύποι</option><option value="3">3 χτύποι</option><option value="4">4 χτύποι</option></select></div>
+    <div class="row"><span>Μέτρημα</span><select id="scin"><option value="0">Χωρίς μέτρημα πριν την ηχογράφηση</option><option value="1">1 μέτρο πριν την ηχογράφηση</option><option value="2">2 μέτρα πριν την ηχογράφηση</option></select></div>
+    <h3>Οδηγίες</h3>
+    <p><b>Ηχογράφηση:</b> πάτα ● στο κανάλι (κουμπί R) όπου θέλεις να γράψεις και μετά ● κάτω. Αν δεν έχεις οπλίσει κανάλι, φτιάχνεται νέο. Τα άλλα κανάλια παίζουν όσο ηχογραφείς, για να ψάλλεις πάνω τους. Με ■ σταματά.</p>
+    <p><b>Επεξεργασία:</b> πάτα ένα κομμάτι για να το επιλέξεις. Σύρε το για να το μετακινήσεις (και σε άλλο κανάλι). Σύρε τις άκρες του για να το κόψεις, τα μικρά τετράγωνα πάνω για fade in / fade out. «Διαίρεση» κόβει στο σημείο της γραμμής αναπαραγωγής. Σύρε το κενό για να κινηθείς, με δύο δάχτυλα μεγεθύνεις.</p>
+    <p><b>Μίξη:</b> στο ⚙ κάθε καναλιού: ένταση, στερεοφωνία, EQ, compressor, και πόσο reverb/delay παίρνει. Στο Master: ο χώρος του ναού, το delay, και τα τελικά EQ, compressor και maximizer.</p>
+    <p><b>M</b> σιγή καναλιού, <b>S</b> μόνο αυτό το κανάλι, <b>R</b> ηχογράφηση σε αυτό.</p>
+    <h3>Σχετικά</h3>
+    <p>Το IsoStudio δημιουργήθηκε για την ηχογράφηση και μίξη ψαλμωδιών από τον Πρωτοψάλτη του ιερού ναού Κοιμήσεως της Θεοτόκου Πηγαδίων Ξάνθης κ. Χρήστο Πέτσινα. Διανέμεται δωρεάν. Ξάνθη, Δεκέμβριος 2026.</p>
+    <p>Τα έργα και οι ηχογραφήσεις μένουν μόνο σε αυτή τη συσκευή.</p>
+  </div>
+</dialog>
+
+<script>
+{'use strict';
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const dB=x=>Math.pow(10,x/20),toDB=x=>20*Math.log10(Math.max(x,1e-9));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+const fdB=x=>(x>0?'+':'')+(Math.round(x*10)/10)+' dB';
+const COLORS=['#d6a54e','#c2594f','#5f9e8f','#7a8fc8','#b07ac0','#8fae5a','#d08a4a','#6aa7c2'];
+const EQF=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const EQL=['31','62','125','250','500','1k','2k','4k','8k','16k'];
+const EQP=[['Επίπεδο',[0,0,0,0,0,0,0,0,0,0]],['Καθαρή φωνή',[-8,-4,-1,-2,0,0,1.5,2.5,2,1]],['Ζεστή φωνή',[-6,-2,2,1.5,0,0,0.5,1,0,-1]],['Λιγότερο «μπούκωμα»',[-6,-2,-1,-3.5,-2,0,0.5,1,0.5,0]],['Μικρόφωνο κινητού',[-12,-8,-2,-1,0,1,2,1.5,-1,-3]],['Παρουσία',[-4,-2,0,-1,0,1,2.5,3,2,1.5]]];
+const CMP=[['Ήπιος',{th:-18,ra:2,at:15,re:200,mk:2}],['Φωνή',{th:-24,ra:3,at:8,re:150,mk:4}],['Σταθερή φωνή',{th:-28,ra:4.5,at:5,re:120,mk:6}],['Τελική μίξη',{th:-14,ra:1.8,at:25,re:250,mk:1.5}]];
+const RVP=[['Μικρό εκκλησάκι',{decay:1.3,pre:10,tone:55,er:.6,size:.3}],['Πέτρινο παρεκκλήσι',{decay:1.9,pre:14,tone:62,er:.7,size:.38}],['Ενοριακός ναός',{decay:2.7,pre:22,tone:50,er:.5,size:.55}],['Μεγάλος ναός με τρούλο',{decay:4.3,pre:34,tone:45,er:.45,size:.8}],['Πολύ μεγάλος ναός',{decay:6.6,pre:48,tone:40,er:.4,size:1}],['Πλάκα (στούντιο)',{decay:2,pre:0,tone:70,er:0,size:.5}]];
+
+// ---------- settings ----------
+const CFG_KEY='isostudio-cfg';
+let cfg={lat:null,mon:false,ch:1,dev:'',met:false,bpm:72,beats:4,cin:1,last:null};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFG_KEY)||'{}'))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}};
+
+// ---------- storage (IndexedDB) ----------
+let DBP=null,MEM={p:new Map(),a:new Map()},noDB=false;
+function db(){if(!DBP)DBP=new Promise((res,rej)=>{try{const q=indexedDB.open('isostudio',1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('p');d.createObjectStore('a')};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}).catch(e=>{noDB=true;return null});return DBP}
+async function sput(st,k,v){const d=await db();if(!d){MEM[st].set(k,v);return false}
+  return new Promise(res=>{try{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>{MEM[st].set(k,v);toast('Ο χώρος αποθήκευσης της συσκευής γέμισε. Η τελευταία αλλαγή κρατιέται μόνο μέχρι να κλείσεις την εφαρμογή.',5000);res(false)}}catch(e){MEM[st].set(k,v);res(false)}})}
+async function sget(st,k){const d=await db();if(!d)return MEM[st].get(k);return new Promise(res=>{try{const q=d.transaction(st,'readonly').objectStore(st).get(k);q.onsuccess=()=>res(q.result??MEM[st].get(k));q.onerror=()=>res(MEM[st].get(k))}catch(e){res(MEM[st].get(k))}})}
+async function sdel(st,k){MEM[st].delete(k);const d=await db();if(!d)return;try{d.transaction(st,'readwrite').objectStore(st).delete(k)}catch(e){}}
+async function sall(st){try{const d=await db();if(!d)return[...MEM[st].entries()];return await new Promise((res,rej)=>{const t=d.transaction(st,'readonly'),s=t.objectStore(st),k=s.getAllKeys(),v=s.getAll();t.oncomplete=()=>res(k.result.map((x,i)=>[x,v.result[i]]));t.onerror=()=>rej(t.error)})}catch(e){return[...MEM[st].entries()]}}
+async function skeys(st){try{const d=await db();if(!d)return[...MEM[st].keys()];return await new Promise((res,rej)=>{const t=d.transaction(st,'readonly'),q=t.objectStore(st).getAllKeys();t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)})}catch(e){return[...MEM[st].keys()]}}
+
+// ---------- state ----------
+const S={ctx:null,P:null,bufs:{},peaks:{},pps:60,vx:0,sel:null,selT:null,pos:0,playing:false,rec:null,undo:[],redo:[],g:null,srcs:[],t0:0,from:0,irKey:'',mic:null};
+let toastT;function toast(t,ms=2600){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,ms)}
+
+function mkTrack(i,name){return{id:uid(),name:name||('Κανάλι '+(i+1)),color:COLORS[i%COLORS.length],vol:0,pan:0,mute:false,solo:false,arm:false,
+  eq:{on:false,g:[0,0,0,0,0,0,0,0,0,0]},comp:{on:false,th:-24,ra:3,at:8,re:150,mk:4},rev:25,dly:0,clips:[]}}
+function defMaster(){return{rev:{p:2,decay:2.7,pre:22,tone:50,ret:-8},dly:{t:380,fb:25,tone:50,ret:-14},eq:{on:false,g:[0,0,0,0,0,0,0,0,0,0]},comp:{on:false,th:-14,ra:1.8,at:25,re:250,mk:1.5},max:{on:true,g:0,c:-1}}}
+function newProj(name){return{id:'p'+uid(),name:name||'Νέο έργο',created:Date.now(),updated:Date.now(),tracks:[mkTrack(0)],master:defMaster(),view:{pps:60,vx:0}}}
+const T=id=>S.P.tracks.find(t=>t.id===id);
+const findClip=id=>{for(const t of S.P.tracks){const c=t.clips.find(c=>c.id===id);if(c)return[t,c]}return[null,null]};
+function projEnd(){let e=0;for(const t of S.P.tracks)for(const c of t.clips)e=Math.max(e,c.start+c.len);return e}
+
+// ---------- audio context ----------
+function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;S.ctx=new C({latencyHint:'interactive'})}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
+
+// ---------- reverb impulse (a church, generated) ----------
+function genIR(sr,o){const len=Math.floor(Math.min(o.decay*1.25+0.15,12)*sr),ir=[new Float32Array(len),new Float32Array(len)];
+  const rtL=o.decay*1.15,rtM=o.decay,rtH=o.decay*(0.3+0.5*o.tone/100),bu=0.012+o.size*0.05;
+  const aL=Math.exp(-2*Math.PI*350/sr),aH=Math.exp(-2*Math.PI*3800/sr);let seed=12345;
+  const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x3fffffff-1};
+  for(let ch=0;ch<2;ch++){const d=ir[ch];let lp=0,lp2=0;
+    const kL=-6.9078/(rtL*sr),kM=-6.9078/(rtM*sr),kH=-6.9078/(rtH*sr);
+    for(let i=0;i<len;i++){const n=rnd();lp=lp*aL+n*(1-aL);lp2=lp2*aH+n*(1-aH);const lo=lp,hi=n-lp2,mid=n-lo-hi;
+      const t=i/sr,b=1-Math.exp(-t/bu);d[i]=(lo*Math.exp(kL*i)+mid*Math.exp(kM*i)+hi*Math.exp(kH*i))*b}
+    // early reflections from walls, floor and dome
+    if(o.er>0){seed=777+ch*31;for(let k=0;k<14;k++){const t=0.006+Math.pow((k+1)/14,1.3)*(0.02+0.09*o.size),i=Math.floor(t*sr);if(i<len)d[i]+=o.er*(0.9-k*0.05)*(rnd()>0?1:-1)*0.6}}}
+  return ir}
+
+// ---------- graph ----------
+function mkEQ(c,e){const f=EQF.map((fr,i)=>{const b=c.createBiquadFilter();b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';b.frequency.value=fr;b.Q.value=1.3;b.gain.value=e.on?e.g[i]:0;return b});
+  for(let i=0;i<9;i++)f[i].connect(f[i+1]);return{in:f[0],out:f[9],f,set(e){f.forEach((b,i)=>b.gain.value=e.on?e.g[i]:0)}}}
+function mkComp(c,o){const k=c.createDynamicsCompressor(),m=c.createGain();k.connect(m);const set=o=>{if(o.on){k.threshold.value=o.th;k.ratio.value=o.ra;k.attack.value=o.at/1000;k.release.value=o.re/1000;k.knee.value=6;m.gain.value=dB(o.mk)}else{k.threshold.value=0;k.ratio.value=1;k.knee.value=0;m.gain.value=1}};set(o);return{in:k,out:m,k,set}}
+function clipCurve(ceil){const n=4096,cv=new Float32Array(n),c=dB(ceil),k=0.82*c;for(let i=0;i<n;i++){const x=i/(n-1)*2-1,a=Math.abs(x);cv[i]=Math.sign(x)*(a<=k?a:k+(c-k)*Math.tanh((a-k)/(c-k)))}return cv}
+function buildGraph(c,P,live){const g={c,tr:{}};const M=P.master;
+  g.mIn=c.createGain();g.meq=mkEQ(c,M.eq);g.mcomp=mkComp(c,M.comp);g.mx=c.createGain();g.lim=c.createDynamicsCompressor();g.clip=c.createWaveShaper();g.clip.oversample='4x';g.out=c.createGain();
+  g.mIn.connect(g.meq.in);g.meq.out.connect(g.mcomp.in);g.mcomp.out.connect(g.mx);g.mx.connect(g.lim);g.lim.connect(g.clip);g.clip.connect(g.out);
+  g.setMax=m=>{g.mx.gain.value=m.on?dB(m.g):1;g.lim.threshold.value=m.on?m.c-1.5:-0.5;g.lim.knee.value=0;g.lim.ratio.value=20;g.lim.attack.value=0.002;g.lim.release.value=0.12;g.clip.curve=clipCurve(m.on?m.c:-0.05)};g.setMax(M.max);
+  if(live){g.an=c.createAnalyser();g.an.fftSize=2048;g.out.connect(g.an)}g.out.connect(c.destination);
+  // reverb bus
+  g.rIn=c.createGain();g.rPre=c.createDelay(0.5);g.conv=c.createConvolver();g.rRet=c.createGain();g.rIn.connect(g.rPre);g.rPre.connect(g.conv);g.conv.connect(g.rRet);g.rRet.connect(g.mIn);
+  g.setRev=(r,regen)=>{g.rPre.delayTime.value=r.pre/1000;g.rRet.gain.value=dB(r.ret);const key=[c.sampleRate,r.p,r.decay,r.tone].join();if(regen!==false&&(g.irKey!==key)){g.irKey=key;const pr=RVP[r.p]?.[1]||RVP[2][1],ir=genIR(c.sampleRate,{decay:r.decay,tone:r.tone,er:pr.er,size:pr.size});const b=c.createBuffer(2,ir[0].length,c.sampleRate);b.copyToChannel(ir[0],0);b.copyToChannel(ir[1],1);g.conv.buffer=b}};g.setRev(M.rev);
+  // delay bus
+  g.dIn=c.createGain();g.dl=c.createDelay(2);g.dfb=c.createGain();g.dtn=c.createBiquadFilter();g.dtn.type='lowpass';g.dRet=c.createGain();
+  g.dIn.connect(g.dl);g.dl.connect(g.dtn);g.dtn.connect(g.dfb);g.dfb.connect(g.dl);g.dtn.connect(g.dRet);g.dRet.connect(g.mIn);
+  g.setDly=d=>{g.dl.delayTime.value=d.t/1000;g.dfb.gain.value=d.fb/100;g.dtn.frequency.value=800*Math.pow(16,d.tone/100);g.dRet.gain.value=dB(d.ret)};g.setDly(M.dly);
+  const anySolo=P.tracks.some(t=>t.solo);
+  for(const t of P.tracks){const n={};n.in=c.createGain();n.eq=mkEQ(c,t.eq);n.comp=mkComp(c,t.comp);n.fad=c.createGain();n.pan=c.createStereoPanner();n.rs=c.createGain();n.ds=c.createGain();
+    n.in.connect(n.eq.in);n.eq.out.connect(n.comp.in);n.comp.out.connect(n.fad);n.fad.connect(n.pan);n.pan.connect(g.mIn);n.fad.connect(n.rs);n.rs.connect(g.rIn);n.fad.connect(n.ds);n.ds.connect(g.dIn);
+    n.set=(t,anyS)=>{const audible=!t.mute&&(!anyS||t.solo);n.fad.gain.value=audible?dB(t.vol):0;n.pan.pan.value=t.pan/100;n.rs.gain.value=t.rev/100;n.ds.gain.value=t.dly/100;n.eq.set(t.eq);n.comp.set(t.comp)};
+    n.set(t,anySolo);g.tr[t.id]=n}
+  return g}
+function liveGraph(){const c=ac();if(!S.g||S.g.n!==S.P.tracks.length||S.g.pid!==S.P.id||S.g.ids!==S.P.tracks.map(t=>t.id).join()){if(S.g){try{S.g.out.disconnect()}catch(e){}}S.g=buildGraph(c,S.P,true);S.g.n=S.P.tracks.length;S.g.pid=S.P.id;S.g.ids=S.P.tracks.map(t=>t.id).join()}return S.g}
+function applyTracks(){if(!S.g)return;const any=S.P.tracks.some(t=>t.solo);for(const t of S.P.tracks)S.g.tr[t.id]?.set(t,any)}
+function applyMaster(regen){if(!S.g)return;const M=S.P.master;S.g.meq.set(M.eq);S.g.mcomp.set(M.comp);S.g.setMax(M.max);S.g.setRev(M.rev,regen);S.g.setDly(M.dly)}
+
+// schedule clips of the project on graph g, starting from project time `from` at context time t0
+function schedule(c,g,P,from,t0,list,only){for(const t of P.tracks){const n=g.tr[t.id];if(!n)continue;
+  for(const cl of t.clips){if(only&&cl.id!==only)continue;const b=S.bufs[cl.a];if(!b)continue;const end=cl.start+cl.len;if(end<=from)continue;
+    const st=Math.max(cl.start,from),when=t0+(st-from),off=cl.off+(st-cl.start),dur=end-st;if(dur<=0.002)continue;
+    const s=c.createBufferSource();s.buffer=b;const gn=c.createGain(),base=dB(cl.gain||0);
+    const env=x=>{let v=base;if(cl.fi>0&&x<cl.start+cl.fi)v*=clamp((x-cl.start)/cl.fi,0,1);if(cl.fo>0&&x>end-cl.fo)v*=clamp((end-x)/cl.fo,0,1);return v};
+    gn.gain.setValueAtTime(env(st),when);
+    if(cl.fi>0&&st<cl.start+cl.fi)gn.gain.linearRampToValueAtTime(env(cl.start+cl.fi),when+(cl.start+cl.fi-st));
+    if(cl.fo>0){const fs=end-cl.fo;if(fs>st)gn.gain.setValueAtTime(base,when+(fs-st));gn.gain.linearRampToValueAtTime(0,when+dur)}
+    s.connect(gn);gn.connect(n.in);try{s.start(when,Math.max(0,off),dur)}catch(e){}list.push(s)}}}
+
+// ---------- transport ----------
+let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){wl.release();wl=null}}catch(e){}}
+function play(from){const c=ac(),g=liveGraph();stopSrc();S.from=from??S.pos;S.t0=c.currentTime+0.06;schedule(c,g,S.P,S.from,S.t0,S.srcs);S.playing=true;if(cfg.met)metStart(S.t0,S.from);paintTp();wake(true);loop()}
+function stopSrc(){for(const s of S.srcs)try{s.stop()}catch(e){}S.srcs=[];metStop()}
+function stop(){if(S.rec){recStop();return}if(!S.playing)return;S.pos=curPos();stopSrc();S.playing=false;paintTp();wake(false);drawPH()}
+function curPos(){return S.playing?Math.max(0,S.from+(S.ctx.currentTime-S.t0)):S.pos}
+function restartIfPlaying(){if(S.playing&&!S.rec){const p=curPos();play(p)}}
+let raf=0;function loop(){cancelAnimationFrame(raf);const f=()=>{if(S.playing||S.rec||S.mic){if(S.playing){const p=curPos();
+      if(!S.rec&&p>projEnd()+1.5){const f0=S.from;stop();S.pos=f0;drawPH()}
+      $('time').textContent=fmt(p);const W=laneW();if((p-S.vx)*S.pps>W*0.92){S.vx=p-W*0.15/S.pps;drawAll()}
+      if(S.rec)recPaint()}
+    meter();drawPH();raf=requestAnimationFrame(f)}else meter(true)};raf=requestAnimationFrame(f)}
+let mpk=0,mpkT=0;function meter(reset){const mi=$('mi'),mp=$('mp');if(reset){mi.style.width='0';return}
+  let an=null,lbl='OUT';if(S.mic&&(S.rec||S.P?.tracks.some(t=>t.arm))){an=S.mic.an;lbl='IN'}else if(S.g&&S.playing)an=S.g.an;$('mlb').textContent=lbl;if(!an){mi.style.width='0';return}
+  const d=S._md||(S._md=new Float32Array(2048));an.getFloatTimeDomainData(d);let pk=0;for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>pk)pk=a}
+  const db=toDB(pk),w=clamp((db+48)/48,0,1);mi.style.width=(w*100)+'%';const now=performance.now();if(w>mpk||now-mpkT>1500){mpk=w;mpkT=now}mp.style.left=(mpk*100)+'%'}
+function paintTp(){$('playb').classList.toggle('on',S.playing&&!S.rec);$('playic').innerHTML=S.playing||S.rec?'<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/>':'<path d="M7 5l12 7-12 7z" fill="currentColor"/>';
+  $('recb').classList.toggle('on',!!S.rec);$('ph').classList.toggle('rec',!!S.rec);$('metb').classList.toggle('on',!!cfg.met)}
+
+// metronome (live only)
+let metT=null;function click(c,t,acc){const o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1760:1180;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(acc?0.5:0.32,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.06)}
+function metStart(t0,from){metStop();const c=S.ctx,bt=60/cfg.bpm;let k=Math.ceil(from/bt-1e-6);const tick=()=>{const ahead=c.currentTime+0.25;while(true){const pt=k*bt,t=t0+(pt-from);if(t>ahead)break;if(t>=c.currentTime-0.01)click(c,t,k%cfg.beats===0);k++}};tick();metT=setInterval(tick,90)}
+function metStop(){clearInterval(metT);metT=null}
+
+// ---------- microphone and recording ----------
+const WORKLET=`class R extends AudioWorkletProcessor{constructor(){super();this.on=0;this.at=0;this.buf=[];this.n=0;this.port.onmessage=e=>{const d=e.data;if(d.cmd==='start'){this.on=1;this.at=d.at}else if(d.cmd==='stop'){this.flush();this.on=0;this.port.postMessage({done:1})}}}
+flush(){if(this.n){this.port.postMessage({ch:this.buf});this.buf=[];this.n=0}}
+process(ins){const i=ins[0];if(this.on&&i&&i.length){let s=0;if(currentTime<this.at){s=Math.round((this.at-currentTime)*sampleRate);if(s>=i[0].length)return true}
+ const part=i.map(c=>c.slice(s));if(!this.buf.length)this.buf=part.map(()=>[]);part.forEach((c,k)=>{if(this.buf[k])this.buf[k].push(c)});this.n+=part[0].length;if(this.n>=8192)this.flush()}return true}}
+registerProcessor('isorec',R);`;
+async function openMic(){const c=ac();if(S.mic&&S.mic.dev===cfg.dev&&S.mic.ch===cfg.ch&&S.mic.stream.active)return S.mic;closeMic();
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('nomic');
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:cfg.dev?{exact:cfg.dev}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:cfg.ch}}});
+  const src=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=2048;src.connect(an);const mon=c.createGain();mon.gain.value=cfg.mon?1:0;src.connect(mon);mon.connect(c.destination);
+  let node=null;try{if(!S.wl){await c.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'})));S.wl=1}node=new AudioWorkletNode(c,'isorec',{numberOfInputs:1,numberOfOutputs:1,channelCount:Math.max(1,cfg.ch),channelCountMode:'explicit'})}catch(e){node=null}
+  const sink=c.createGain();sink.gain.value=0;sink.connect(c.destination);
+  if(node){src.connect(node);node.connect(sink)}
+  S.mic={stream,src,an,mon,node,sink,dev:cfg.dev,ch:cfg.ch};fillDevices();loop();return S.mic}
+function closeMic(){if(!S.mic)return;try{S.mic.stream.getTracks().forEach(t=>t.stop());S.mic.src.disconnect();S.mic.mon.disconnect()}catch(e){}S.mic=null}
+function micErr(e){const n=e&&e.name;if(location.protocol==='file:')return'Το μικρόφωνο δεν δουλεύει σε αρχείο ανοιγμένο από τη συσκευή. Άνοιξε την εφαρμογή από τη διεύθυνσή της.';
+  if(n==='NotAllowedError'||n==='SecurityError')return'Δεν δόθηκε άδεια για το μικρόφωνο. Επίτρεψέ το από το λουκέτο δίπλα στη διεύθυνση ή στις ρυθμίσεις της εφαρμογής.';
+  if(n==='NotFoundError'||n==='OverconstrainedError')return'Δεν βρέθηκε το μικρόφωνο που διάλεξες. Έλεγξε ότι είναι συνδεδεμένο, ή διάλεξε «Προεπιλογή συσκευής» στις Ρυθμίσεις.';
+  if(n==='NotReadableError')return'Το μικρόφωνο χρησιμοποιείται από άλλη εφαρμογή.';return'Το μικρόφωνο δεν είναι διαθέσιμο εδώ.'}
+// capture raw samples starting exactly at context time `at`
+function capture(at,onChunk){const m=S.mic,c=S.ctx,ch=[];let fallback=null;
+  const add=parts=>{parts.forEach((p,k)=>{(ch[k]||(ch[k]=[])).push(...(Array.isArray(p)?p:[p]))});onChunk&&onChunk(ch)};
+  if(m.node){m.node.port.onmessage=e=>{if(e.data.ch)add(e.data.ch);if(e.data.done&&cap.res)cap.res()};m.node.port.postMessage({cmd:'start',at})}
+  else{fallback=c.createScriptProcessor(4096,Math.max(1,cfg.ch),1);m.src.connect(fallback);fallback.connect(m.sink);
+    fallback.onaudioprocess=e=>{const ib=e.inputBuffer,tt=e.playbackTime??c.currentTime;let s=0;if(tt<at){s=Math.round((at-tt)*ib.sampleRate);if(s>=ib.length)return}
+      const parts=[];for(let k=0;k<ib.numberOfChannels;k++)parts.push(ib.getChannelData(k).slice(s));add(parts)}}
+  const cap={ch,stop:()=>new Promise(res=>{if(m.node){cap.res=res;m.node.port.postMessage({cmd:'stop'});setTimeout(res,600)}else{try{m.src.disconnect(fallback);fallback.disconnect()}catch(e){}res()}})};return cap}
+function joinCh(ch,want){const n=ch[0]?ch[0].reduce((a,x)=>a+x.length,0):0;const out=[];for(let k=0;k<Math.min(want,ch.length);k++){const a=new Float32Array(n);let o=0;for(const x of ch[k]){a.set(x,o);o+=x.length}out.push(a)}
+  if(!out.length)out.push(new Float32Array(n));if(want===2&&out.length===1)out.push(out[0].slice());return out}
+const estLat=()=>{const c=ac();return Math.round(((c.baseLatency||0.01)+(c.outputLatency||0.03))*1000+12)};
+const latS=()=>(cfg.lat??estLat())/1000;
+
+async function recStart(){if(S.rec)return;ac();
+  try{await openMic()}catch(e){toast(micErr(e),5000);return}
+  let t=S.P.tracks.find(x=>x.arm);if(!t){t=S.P.tracks.find(x=>x.id===S.selT&&!x.clips.length)||S.P.tracks.find(x=>!x.clips.length);if(!t){t=mkTrack(S.P.tracks.length);S.P.tracks.push(t)}t.arm=true;drawTracks()}
+  const c=S.ctx,g=liveGraph();stopSrc();const from=S.playing?curPos():S.pos;S.playing=false;
+  const bt=60/cfg.bpm,ci=cfg.cin*cfg.beats*bt,t0=c.currentTime+0.15+ci;
+  if(ci>0){for(let k=0;k<cfg.cin*cfg.beats;k++)click(c,t0-ci+k*bt,k%cfg.beats===0);let k=cfg.cin*cfg.beats;const cin=$('cin');const show=()=>{const left=t0-c.currentTime;if(left<=0.02||!S.rec){cin.hidden=true;return}cin.hidden=false;cin.textContent=Math.ceil(left/bt);requestAnimationFrame(show)};requestAnimationFrame(show)}
+  S.from=from;S.t0=t0;schedule(c,g,S.P,from,t0,S.srcs);if(cfg.met)metStart(t0,from);
+  S.rec={track:t.id,from,t0,pk:[],acc:0,cnt:0,done:0,n:0,sr:c.sampleRate,cap:null};
+  S.rec.cap=capture(t0,ch=>{const r=S.rec;if(!r||!ch[0])return;r.ch=ch;const B=ch[0];
+    for(let i=r.done;i<B.length;i++){const blk=B[i];for(let j=0;j<blk.length;j++){const a=Math.abs(blk[j]);if(a>r.acc)r.acc=a;if(++r.cnt>=512){r.pk.push(r.acc);r.acc=0;r.cnt=0}}r.n+=blk.length}r.done=B.length});
+  S.playing=true;paintTp();wake(true);loop()}
+let rpT=0;function recPaint(){const now=performance.now();if(now-rpT<150)return;rpT=now;drawLane(T(S.rec.track))}
+async function recStop(){const r=S.rec;if(!r)return;S.pos=curPos();stopSrc();S.playing=false;await r.cap.stop();S.rec=null;$('cin').hidden=true;paintTp();wake(false);
+  const ch=joinCh(r.cap.ch,cfg.ch===2?2:1),sr=S.ctx.sampleRate,L=latS(),total=ch[0].length/sr;
+  if(total-L<0.15){toast('Η ηχογράφηση ήταν πολύ μικρή.');drawAll();return}
+  const id=S.P.id+':'+uid(),b=new AudioBuffer({length:ch[0].length,numberOfChannels:ch.length,sampleRate:sr});ch.forEach((d,k)=>b.copyToChannel(d,k));
+  S.bufs[id]=b;S.peaks[id]=mkPeaks(b);sput('a',id,{sr,ch,name:'Λήψη'});
+  const t=T(r.track);snap();const n=S.P.tracks.reduce((a,x)=>a+x.clips.filter(c=>/^Λήψη/.test(c.name)).length,0)+1;
+  const cl={id:uid(),a:id,name:'Λήψη '+n,start:r.from,off:L,len:total-L,gain:0,fi:0.01,fo:0.02};t.clips.push(cl);S.sel=cl.id;S.selT=t.id;
+  saveSoon();drawAll();paintClipBar();toast('Η ηχογράφηση αποθηκεύτηκε: '+fmt(cl.len))}
+
+// latency calibration: clicks out of the speaker, find them in the microphone
+async function calibrate(){const m=$('scalm');m.className='msg';m.textContent='Άκου… μένουν 4 δευτερόλεπτα.';
+  try{await openMic()}catch(e){m.textContent=micErr(e);m.className='msg warn';return}
+  const c=S.ctx,t0=c.currentTime+0.3,N=6,gap=0.5;for(let i=0;i<N;i++){const t=t0+0.4+i*gap,o=c.createOscillator(),g=c.createGain();o.frequency.value=2000;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.9,t+0.001);g.gain.setValueAtTime(0.9,t+0.006);g.gain.linearRampToValueAtTime(0,t+0.008);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.02)}
+  const cap=capture(t0);await new Promise(r=>setTimeout(r,(0.4+N*gap+0.6)*1000+300));await cap.stop();
+  const x=joinCh(cap.ch,1)[0],sr=c.sampleRate;let mx=0;for(let i=0;i<x.length;i++)mx=Math.max(mx,Math.abs(x[i]));
+  const ds=[];if(mx>0.01){const thr=mx*0.35;for(let i=0;i<N;i++){const e0=Math.round((0.4+i*gap)*sr),e1=Math.min(x.length,e0+Math.round(0.45*sr));for(let j=e0;j<e1;j++)if(Math.abs(x[j])>thr){ds.push((j-e0)/sr);break}}}
+  ds.sort((a,b)=>a-b);const md=ds[ds.length>>1],ok=ds.length>=4&&ds.filter(d=>Math.abs(d-md)<0.012).length>=4&&md>0.002&&md<0.45;
+  if(!ok){m.textContent='Δεν ακούστηκαν καθαρά τα κλικ. Δοκίμασε πιο δυνατά, χωρίς ακουστικά, σε ήσυχο χώρο.';m.className='msg warn';return}
+  cfg.lat=Math.round(md*1000);saveCfg();showSet();m.textContent='Βρέθηκε καθυστέρηση '+cfg.lat+' ms. Οι νέες ηχογραφήσεις θα μπαίνουν στη σωστή θέση.'}
+
+// ---------- audio buffers ----------
+function mkPeaks(b){const H=256,n=Math.ceil(b.length/H),mn=new Float32Array(n),mx=new Float32Array(n),chs=[];for(let k=0;k<b.numberOfChannels;k++)chs.push(b.getChannelData(k));
+  for(let i=0;i<n;i++){let lo=1,hi=-1;const s0=i*H,s1=Math.min(b.length,s0+H);for(const d of chs)for(let j=s0;j<s1;j++){const v=d[j];if(v<lo)lo=v;if(v>hi)hi=v}mn[i]=lo>hi?0:lo;mx[i]=lo>hi?0:hi}return{H,mn,mx}}
+async function loadAudio(id){if(S.bufs[id])return S.bufs[id];const r=await sget('a',id);if(!r)return null;const b=new AudioBuffer({length:r.ch[0].length,numberOfChannels:r.ch.length,sampleRate:r.sr});r.ch.forEach((d,k)=>b.copyToChannel(d,k));S.bufs[id]=b;S.peaks[id]=mkPeaks(b);return b}
+async function importFiles(files){if(!files.length)return;const c=ac();let n=0;snap();
+  for(const f of files){toast('Εισαγωγή: '+f.name,8000);
+    try{const ab=await f.arrayBuffer();const b=await c.decodeAudioData(ab);const id=S.P.id+':'+uid();const ch=[];for(let k=0;k<Math.min(2,b.numberOfChannels);k++)ch.push(b.getChannelData(k).slice());
+      const bb=new AudioBuffer({length:b.length,numberOfChannels:ch.length,sampleRate:b.sampleRate});ch.forEach((d,k)=>bb.copyToChannel(d,k));S.bufs[id]=bb;S.peaks[id]=mkPeaks(bb);await sput('a',id,{sr:b.sampleRate,ch,name:f.name});
+      const nm=f.name.replace(/\.[a-z0-9]+$/i,'');let t=S.selT&&T(S.selT);if(!(t&&!t.clips.length&&n===0)){t=S.P.tracks.find(x=>!x.clips.length&&!x.arm);if(!t||n>0&&t.clips.length){t=mkTrack(S.P.tracks.length,nm.slice(0,30));S.P.tracks.push(t)}}
+      if(/^Κανάλι \d+$/.test(t.name))t.name=nm.slice(0,30);const at=projEnd()>0?S.pos:0;const cl={id:uid(),a:id,name:nm,start:at,off:0,len:b.length/b.sampleRate,gain:0,fi:0,fo:0};t.clips.push(cl);S.sel=cl.id;S.selT=t.id;n++}
+    catch(e){toast('Δεν διαβάστηκε το αρχείο «'+f.name+'». Δοκίμασε MP3, WAV ή M4A.',5000)}}
+  if(n){toast(n===1?'Το αρχείο μπήκε σε κανάλι.':'Μπήκαν '+n+' αρχεία.');saveSoon();drawTracks();drawAll();paintClipBar()}else S.undo.pop()}
+
+// ---------- undo ----------
+function snap(){S.undo.push(JSON.stringify(S.P.tracks));if(S.undo.length>60)S.undo.shift();S.redo=[];paintUndo()}
+function undo(){if(!S.undo.length)return;S.redo.push(JSON.stringify(S.P.tracks));S.P.tracks=JSON.parse(S.undo.pop());afterUndo()}
+function redo(){if(!S.redo.length)return;S.undo.push(JSON.stringify(S.P.tracks));S.P.tracks=JSON.parse(S.redo.pop());afterUndo()}
+function afterUndo(){if(S.sel&&!findClip(S.sel)[1])S.sel=null;S.g=null;saveSoon();drawTracks();drawAll();paintClipBar();paintUndo();restartIfPlaying()}
+function paintUndo(){$('undob').disabled=!S.undo.length;$('redob').disabled=!S.redo.length}
+
+// ---------- projects ----------
+let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(saveNow,500)}
+function saveNow(){if(!S.P)return;S.P.updated=Date.now();S.P.view={pps:S.pps,vx:S.vx};sput('p',S.P.id,JSON.parse(JSON.stringify(S.P)));cfg.last=S.P.id;saveCfg()}
+async function openProj(P){stop();S.P=P;S.g=null;S.sel=null;S.selT=null;S.undo=[];S.redo=[];S.pps=P.view?.pps||60;S.vx=P.view?.vx||0;S.pos=0;
+  if(!P.master.rev)P.master=defMaster();
+  const ids=new Set();P.tracks.forEach(t=>t.clips.forEach(c=>ids.add(c.a)));await Promise.all([...ids].map(loadAudio));
+  for(const t of P.tracks)t.clips=t.clips.filter(c=>S.bufs[c.a]);
+  $('pname').textContent=P.name;$('exn').value=P.name;cfg.last=P.id;saveCfg();drawTracks();drawAll();paintClipBar();paintUndo();$('time').textContent=fmt(0);
+  // tidy: drop audio of this project that no clip uses any more
+  setTimeout(async()=>{if(S.P!==P||S.rec)return;const used=new Set();const add=tr=>tr.forEach(t=>t.clips.forEach(c=>used.add(c.a)));add(P.tracks);for(const j of[...S.undo,...S.redo])try{add(JSON.parse(j))}catch(e){}
+    const ks=await skeys('a');for(const k of ks)if(String(k).startsWith(P.id+':')&&!used.has(k)&&!S.bufs[k])sdel('a',k)},4000)}
+async function drawProjects(){const L=(await sall('p')).map(x=>x[1]).sort((a,b)=>b.updated-a.updated);
+  $('plist').innerHTML=L.map(p=>{const n=p.tracks.length,len=p.tracks.reduce((m,t)=>Math.max(m,...t.clips.map(c=>c.start+c.len),0),0);
+    return `<div class="pr${p.id===S.P?.id?' cur':''}" data-id="${p.id}"><div class="nm">${esc(p.name)}<small>${new Date(p.updated).toLocaleString('el-GR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${n} ${n===1?'κανάλι':'κανάλια'} · ${fmt(len)}</small></div>
+    <button class="btn pri" data-open>Άνοιγμα</button><button class="btn" data-ren aria-label="Μετονομασία">✎</button><button class="btn" data-del aria-label="Διαγραφή έργου">✕</button></div>`}).join('')||'<p>Δεν υπάρχουν έργα.</p>'}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('plist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('.pr'),id=row.dataset.id;
+  if(b.hasAttribute('data-open')){const P=await sget('p',id);if(P){await openProj(P);$('prd').close()}}
+  else if(b.hasAttribute('data-ren')){const nm=row.querySelector('.nm');if(nm.querySelector('input'))return;const P=id===S.P.id?S.P:await sget('p',id);nm.innerHTML=`<input type="text" maxlength="40" value="${esc(P.name)}" style="width:100%">`;const inp=nm.querySelector('input');inp.focus();inp.select();
+    const done=async()=>{const v=inp.value.trim();if(v){P.name=v;if(id===S.P.id){S.P.name=v;$('pname').textContent=v;$('exn').value=v;saveNow()}else sput('p',id,P)}drawProjects()};inp.onkeydown=ev=>{if(ev.key==='Enter')done();if(ev.key==='Escape'){ev.stopPropagation();drawProjects()}};inp.onblur=done}
+  else if(b.hasAttribute('data-del')){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Διαγραφή;';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='✕'}},3000);return}
+    await sdel('p',id);const ks=await skeys('a');for(const k of ks)if(String(k).startsWith(id+':'))sdel('a',k);
+    if(id===S.P.id){const L=(await sall('p')).map(x=>x[1]).sort((a,b)=>b.updated-a.updated);await openProj(L[0]||newProj('Το πρώτο μου έργο'));if(!L[0])saveNow()}
+    drawProjects();$('prm').textContent='Το έργο διαγράφηκε.'}});
+$('newb').onclick=async()=>{const P=newProj($('newn').value.trim()||'Νέο έργο '+new Date().toLocaleDateString('el-GR'));$('newn').value='';await openProj(P);saveNow();$('prd').close()};
+$('projb').onclick=()=>{drawProjects();$('prm').textContent='';$('prd').showModal()};
+
+// ---------- timeline drawing ----------
+const laneW=()=>{const l=$('lin').querySelector('.ln');return l?l.clientWidth:Math.max(100,innerWidth-parseInt(getComputedStyle(document.documentElement).getPropertyValue('--thw')))};
+function drawTracks(){const L=$('lin');L.innerHTML='';S.P.tracks.forEach((t,i)=>{const r=document.createElement('div');r.className='tr'+(t.id===S.selT?' sel':'');r.dataset.id=t.id;r.style.setProperty('--c',t.color);
+    r.innerHTML=`<div class="th"><button class="tn">${esc(t.name)}</button><div class="tb"><button class="r${t.arm?' on':''}" aria-label="Ηχογράφηση σε αυτό το κανάλι">R</button><button class="m${t.mute?' on':''}" aria-label="Σιγή">M</button><button class="s${t.solo?' on':''}" aria-label="Μόνο αυτό">S</button><button class="f" aria-label="Ρυθμίσεις καναλιού">⚙</button></div></div><div class="ln"><canvas></canvas></div>`;L.appendChild(r)});
+  const a=document.createElement('div');a.className='addtr';a.innerHTML='<button id="addtrb">+ Κανάλι</button>';L.appendChild(a);$('addtrb').onclick=()=>{snap();const t=mkTrack(S.P.tracks.length);S.P.tracks.push(t);S.selT=t.id;S.g=null;saveSoon();drawTracks();drawAll()};
+  $('empty').hidden=projEnd()>0||!!S.rec;clampScroll()}
+function drawAll(){if(!S.P)return;$('empty').hidden=projEnd()>0||!!S.rec;drawRuler();for(const t of S.P.tracks)drawLane(t);drawPH();$('vzinfo').textContent=fmt(projEnd())}
+function canv(cv){const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return[x,w,h]}
+function drawRuler(){const cv=$('rulc'),[x,w,h]=canv(cv);x.clearRect(0,0,w,h);const steps=[0.1,0.2,0.5,1,2,5,10,15,30,60,120,300,600];let st=steps.find(s=>s*S.pps>=70)||600;
+  x.fillStyle='#a8937c';x.strokeStyle='#5a4245';x.font='11px Noto Sans,sans-serif';x.textBaseline='middle';const t0=Math.floor(S.vx/st)*st;
+  for(let t=t0;t<S.vx+w/S.pps+st;t+=st){const px=Math.round((t-S.vx)*S.pps)+.5;if(px<-40)continue;x.beginPath();x.moveTo(px,h-9);x.lineTo(px,h);x.stroke();
+    const m=Math.floor(t/60),s=t-m*60,lab=st<1?m+':'+(s<10?'0':'')+s.toFixed(1):m+':'+(s<10?'0':'')+Math.round(s);x.fillText(lab,px+3,h/2-2);
+    for(let k=1;k<5;k++){const q=Math.round(px+k*st*S.pps/5)+.5;x.beginPath();x.moveTo(q,h-4);x.lineTo(q,h);x.stroke()}}}
+function drawLane(t){if(!t)return;const row=$('lin').querySelector(`.tr[data-id="${t.id}"]`);if(!row)return;const cv=row.querySelector('canvas'),[x,w,h]=canv(cv);x.clearRect(0,0,w,h);
+  // seconds grid
+  const st=[0.5,1,2,5,10,30,60].find(s=>s*S.pps>=70)||60;x.strokeStyle='rgba(255,255,255,.05)';for(let tt=Math.floor(S.vx/st)*st;(tt-S.vx)*S.pps<w;tt+=st){const px=Math.round((tt-S.vx)*S.pps)+.5;x.beginPath();x.moveTo(px,0);x.lineTo(px,h);x.stroke()}
+  for(const c of t.clips)drawClip(x,w,h,t,c,c.id===S.sel);
+  if(S.rec&&S.rec.track===t.id){const r=S.rec,sr=r.sr,dur=r.n/sr,x0=(r.from-S.vx)*S.pps,ww=dur*S.pps,mid=h/2;
+    x.fillStyle='rgba(226,57,74,.28)';x.fillRect(x0,2,ww,h-4);x.fillStyle='#ff8a95';const k=sr/512/S.pps;
+    for(let px=Math.max(0,Math.floor(x0));px<Math.min(w,x0+ww);px++){const i0=Math.floor((px-x0)*k),i1=Math.max(i0+1,Math.floor((px-x0+1)*k));let m=0;for(let i=i0;i<i1&&i<r.pk.length;i++)if(r.pk[i]>m)m=r.pk[i];const hh=Math.min(1,m*1.4)*(h/2-6);x.fillRect(px,mid-hh,1,Math.max(1,hh*2))}
+    x.fillStyle='#fff';x.font='600 11px Noto Sans,sans-serif';x.textBaseline='top';x.fillText('● '+fmt(dur),Math.max(4,x0+4),6)}}
+function drawClip(x,w,h,t,c,sel){const x0=(c.start-S.vx)*S.pps,ww=c.len*S.pps;if(x0>w||x0+ww<0)return;const b=S.bufs[c.a],P=S.peaks[c.a];const y0=3,hh=h-6,mid=y0+hh/2+6;
+  x.fillStyle=t.color+'40';x.strokeStyle=sel?'#ffd98a':t.color+'aa';x.lineWidth=sel?2:1;rr(x,x0+.5,y0+.5,ww-1,hh-1,6);x.fill();x.stroke();
+  x.fillStyle=t.color+'cc';x.fillRect(Math.max(x0+1,0),y0+1,Math.min(ww-2,w),14);
+  x.save();x.beginPath();x.rect(Math.max(x0,0),y0,Math.min(ww,w-Math.max(x0,0)),hh);x.clip();
+  x.fillStyle='#1b1214';x.font='600 11px Noto Sans,sans-serif';x.textBaseline='top';x.fillText(c.name+(c.gain?'  '+fdB(c.gain):''),Math.max(x0,0)+5,y0+2);
+  if(b&&P){const sr=b.sampleRate,amp=(hh-20)/2*Math.min(3,dB(c.gain||0)),px0=Math.max(0,Math.floor(x0)),px1=Math.min(w,Math.ceil(x0+ww)),d0=b.getChannelData(0),d1=b.numberOfChannels>1?b.getChannelData(1):null;
+    x.fillStyle=sel?'#fff2d6':t.color;
+    for(let px=px0;px<px1;px++){const tt=(px-x0)/S.pps,ta=c.off+tt,s0=Math.floor(ta*sr),s1=Math.max(s0+1,Math.floor((ta+1/S.pps)*sr));let lo=0,hi=0;
+      if(s1-s0>=P.H*2){const i0=Math.floor(s0/P.H),i1=Math.min(P.mn.length,Math.ceil(s1/P.H));lo=1;hi=-1;for(let i=i0;i<i1;i++){if(P.mn[i]<lo)lo=P.mn[i];if(P.mx[i]>hi)hi=P.mx[i]}if(lo>hi){lo=hi=0}}
+      else{lo=1;hi=-1;for(let j=Math.max(0,s0);j<Math.min(b.length,s1);j++){let v=d0[j];if(d1)v=Math.abs(d1[j])>Math.abs(v)?d1[j]:v;if(v<lo)lo=v;if(v>hi)hi=v}if(lo>hi){lo=hi=0}}
+      let f=1;if(c.fi>0&&tt<c.fi)f=tt/c.fi;if(c.fo>0&&tt>c.len-c.fo)f=Math.min(f,(c.len-tt)/c.fo);
+      const a=Math.max(0,Math.min(hh/2-10,hi*amp*f)),bb=Math.max(0,Math.min(hh/2-10,-lo*amp*f));x.fillRect(px,mid-a,1,Math.max(1,a+bb))}}
+  // fades
+  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1;if(c.fi>0){x.beginPath();x.moveTo(x0,y0+hh);x.lineTo(x0+c.fi*S.pps,y0+16);x.stroke()}if(c.fo>0){x.beginPath();x.moveTo(x0+ww,y0+hh);x.lineTo(x0+ww-c.fo*S.pps,y0+16);x.stroke()}
+  x.restore();
+  if(sel){x.fillStyle='#ffd98a';const fi=x0+c.fi*S.pps,fo=x0+ww-c.fo*S.pps;x.fillRect(fi-5,y0+16,10,10);x.fillRect(fo-5,y0+16,10,10);x.fillRect(x0,y0+hh/2-12,4,24);x.fillRect(x0+ww-4,y0+hh/2-12,4,24)}}
+function rr(x,a,b,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function drawPH(){if(!S.P)return;const p=curPos(),px=(p-S.vx)*S.pps,W=laneW(),ph=$('ph');ph.style.display=px<0||px>W?'none':'block';ph.style.transform=`translateX(${px}px)`;if(!S.playing)$('time').textContent=fmt(p)}
+let rdQ=0;function redraw(){if(rdQ)return;rdQ=requestAnimationFrame(()=>{rdQ=0;drawAll()})}
+function setZoom(z,cx){const W=laneW();cx=cx??W/2;const t=S.vx+cx/S.pps;S.pps=clamp(z,4,600);S.vx=Math.max(0,t-cx/S.pps);redraw();saveSoon()}
+$('zinb').onclick=()=>setZoom(S.pps*1.5,(curPos()-S.vx)*S.pps);$('zoutb').onclick=()=>setZoom(S.pps/1.5,(curPos()-S.vx)*S.pps);
+function clampScroll(){if(!S.P)return;const L=$('lanes'),I=$('lin'),max=Math.max(0,I.scrollHeight-L.clientHeight);S.vy=clamp(S.vy||0,0,max);I.style.transform=`translateY(${-S.vy}px)`}
+
+// ---------- timeline interaction ----------
+{const lanes=$('lanes');let st=null;const ptrs=new Map();
+ const hit=(t,lx,ly,h)=>{const sel=S.sel&&t.clips.find(c=>c.id===S.sel);if(sel){const x0=(sel.start-S.vx)*S.pps,ww=sel.len*S.pps,fi=x0+sel.fi*S.pps,fo=x0+ww-sel.fo*S.pps;
+     if(ly>8&&ly<40){if(Math.abs(lx-fi)<14)return{c:sel,m:'fi'};if(Math.abs(lx-fo)<14)return{c:sel,m:'fo'}}
+     if(lx>=x0-10&&lx<=x0+16&&ww>30)return{c:sel,m:'tl'};if(lx>=x0+ww-16&&lx<=x0+ww+10&&ww>30)return{c:sel,m:'tr'}}
+   for(let i=t.clips.length-1;i>=0;i--){const c=t.clips[i],x0=(c.start-S.vx)*S.pps;if(lx>=x0&&lx<=x0+c.len*S.pps)return{c,m:'mv'}}return null};
+ const rowAt=y=>{const rows=[...$('lin').querySelectorAll('.tr')];for(const r of rows){const b=r.getBoundingClientRect();if(y>=b.top&&y<b.bottom)return r}return null};
+ lanes.addEventListener('pointerdown',e=>{if(e.target.closest('.th')||e.target.closest('.addtr')){st={m:'th',id:e.pointerId,y0:e.clientY,vy:S.vy||0,moved:false};return}const row=e.target.closest('.tr');ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(ptrs.size===2){const [a,b]=[...ptrs.values()],lr=lanes.getBoundingClientRect(),cx=(a.x+b.x)/2-lr.left-lanePad();st={m:'zoom',d:Math.hypot(a.x-b.x,a.y-b.y),pps:S.pps,t:S.vx+cx/S.pps,cx};return}
+   if(!row)return;const t=T(row.dataset.id),ln=row.querySelector('.ln').getBoundingClientRect(),lx=e.clientX-ln.left,ly=e.clientY-ln.top;const h=hit(t,lx,ly,ln.height);
+   lanes.setPointerCapture(e.pointerId);
+   st={id:e.pointerId,x0:e.clientX,y0:e.clientY,t,lx,moved:false,vx:S.vx,vy:S.vy||0,h,orig:h?{...h.c}:null,row}});
+ lanes.addEventListener('pointermove',e=>{if(!st)return;if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(st.m==='th'){if(e.pointerId!==st.id)return;const dy=e.clientY-st.y0;if(!st.moved&&Math.abs(dy)<8)return;st.moved=true;S.vy=st.vy-dy;clampScroll();return}
+   if(st.m==='zoom'){if(ptrs.size<2)return;const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);S.pps=clamp(st.pps*d/st.d,4,600);S.vx=Math.max(0,st.t-st.cx/S.pps);redraw();return}
+   if(e.pointerId!==st.id)return;const dx=e.clientX-st.x0,dy=e.clientY-st.y0;if(!st.moved&&Math.hypot(dx,dy)<7)return;
+   if(!st.moved){st.moved=true;if(st.h&&(st.h.c.id===S.sel||st.h.m==='mv')){if(st.h.m==='mv'&&S.sel!==st.h.c.id){S.sel=st.h.c.id;S.selT=st.t.id;paintClipBar()}snap();st.edit=true}}
+   const dt=dx/S.pps;
+   if(st.edit){const c=st.h.c,o=st.orig,b=S.bufs[c.a],bd=b?b.length/b.sampleRate:o.off+o.len;
+     if(st.h.m==='mv'){c.start=Math.max(0,o.start+dt);const r=rowAt(e.clientY);if(r&&r.dataset.id!==st.curT){const nt=T(r.dataset.id),ct=T(st.curT||st.t.id);if(nt&&ct&&nt!==ct){ct.clips=ct.clips.filter(x=>x!==c);nt.clips.push(c);st.curT=nt.id;S.selT=nt.id;drawLane(ct)}}if(!st.curT)st.curT=st.t.id;drawLane(T(st.curT))}
+     else if(st.h.m==='tl'){const ns=clamp(o.start+dt,Math.max(0,o.start-o.off),o.start+o.len-0.05),d=ns-o.start;c.start=ns;c.off=o.off+d;c.len=o.len-d;c.fi=Math.min(c.fi,c.len);c.fo=Math.min(c.fo,c.len-c.fi);drawLane(st.t)}
+     else if(st.h.m==='tr'){c.len=clamp(o.len+dt,0.05,bd-o.off);c.fo=Math.min(c.fo,c.len);c.fi=Math.min(c.fi,c.len-c.fo);drawLane(st.t)}
+     else if(st.h.m==='fi'){c.fi=clamp(o.fi+dt,0,c.len-c.fo);drawLane(st.t)}
+     else if(st.h.m==='fo'){c.fo=clamp(o.fo-dt,0,c.len-c.fi);drawLane(st.t)}
+     // keep the view moving when dragging near the edges
+     const lr=lanes.getBoundingClientRect();if(e.clientX>lr.right-30){S.vx+=6/S.pps;redraw()}else if(e.clientX<lr.left+lanePad()+20&&S.vx>0){S.vx=Math.max(0,S.vx-6/S.pps);redraw()}}
+   else{S.vx=Math.max(0,st.vx-dt);S.vy=st.vy-dy;clampScroll();redraw()}});
+ const up=e=>{ptrs.delete(e.pointerId);if(!st)return;if(st.m==='th'){if(st.moved)S._noclick=Date.now();st=null;return}if(st.m==='zoom'){if(ptrs.size<2){st=null;saveSoon()}return}if(e.pointerId!==st.id)return;
+   if(!st.moved){// tap
+     if(st.h){S.sel=st.h.c.id;S.selT=st.t.id}else{S.sel=null;S.selT=st.t.id;const p=Math.max(0,S.vx+st.lx/S.pps);if(S.playing&&!S.rec)play(p);else{S.pos=p}}
+     markSel();paintClipBar();drawAll()}
+   else if(st.edit){saveSoon();drawAll();restartIfPlaying()}else saveSoon();st=null};
+ lanes.addEventListener('pointerup',up);lanes.addEventListener('pointercancel',up);
+ lanes.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const lr=lanes.getBoundingClientRect();setZoom(S.pps*Math.exp(-e.deltaY*0.002),e.clientX-lr.left-lanePad())}else if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){S.vx=Math.max(0,S.vx+(e.deltaX||e.deltaY)/S.pps);redraw()}else{S.vy=(S.vy||0)+e.deltaY;clampScroll()}},{passive:false});
+ // ruler: tap to move the playhead, drag to scroll
+ const ru=$('rulc');let rs=null;ru.addEventListener('pointerdown',e=>{ru.setPointerCapture(e.pointerId);rs={x0:e.clientX,vx:S.vx,moved:false}});
+ ru.addEventListener('pointermove',e=>{if(!rs)return;const dx=e.clientX-rs.x0;if(!rs.moved&&Math.abs(dx)<6)return;rs.moved=true;S.vx=Math.max(0,rs.vx-dx/S.pps);redraw()});
+ ru.addEventListener('pointerup',e=>{if(rs&&!rs.moved){const r=ru.getBoundingClientRect(),p=Math.max(0,S.vx+(e.clientX-r.left)/S.pps);if(S.playing&&!S.rec)play(p);else{S.pos=p;drawPH()}}rs=null;saveSoon()});}
+const lanePad=()=>parseInt(getComputedStyle(document.documentElement).getPropertyValue('--thw'))||124;
+function markSel(){$('lin').querySelectorAll('.tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===S.selT))}
+
+// track header buttons
+$('lin').addEventListener('click',e=>{const th=e.target.closest('.th');if(!th||Date.now()-(S._noclick||0)<350)return;const row=th.closest('.tr'),t=T(row.dataset.id),b=e.target.closest('button');S.selT=t.id;markSel();
+  if(!b)return;
+  if(b.classList.contains('r')){const on=!t.arm;S.P.tracks.forEach(x=>x.arm=false);t.arm=on;drawTracks();drawAll();if(on)openMic().catch(err=>toast(micErr(err),5000));saveSoon()}
+  else if(b.classList.contains('m')){t.mute=!t.mute;b.classList.toggle('on',t.mute);applyTracks();saveSoon()}
+  else if(b.classList.contains('s')){t.solo=!t.solo;b.classList.toggle('on',t.solo);applyTracks();saveSoon()}
+  else if(b.classList.contains('f')||b.classList.contains('tn'))openTrack(t)});
+
+// ---------- clip bar ----------
+function paintClipBar(){const [t,c]=S.sel?findClip(S.sel):[null,null];$('cbar').hidden=!c;if(c){$('cgain').value=c.gain||0;$('cgv').textContent=fdB(c.gain||0)}}
+$('csplit').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;const p=curPos();if(p<=c.start+0.02||p>=c.start+c.len-0.02){toast('Βάλε τη γραμμή αναπαραγωγής μέσα στο κομμάτι.');return}
+  snap();const d=p-c.start,n={...c,id:uid(),start:p,off:c.off+d,len:c.len-d,fi:0.005};c.len=d;c.fo=0.005;t.clips.push(n);saveSoon();drawLane(t);restartIfPlaying()};
+$('cdup').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;snap();const n={...c,id:uid(),start:c.start+c.len};t.clips.push(n);S.sel=n.id;saveSoon();drawLane(t)};
+$('cdel').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;snap();t.clips=t.clips.filter(x=>x!==c);S.sel=null;paintClipBar();saveSoon();drawAll();restartIfPlaying()};
+$('cgain').oninput=e=>{const [t,c]=findClip(S.sel);if(!c)return;if(!S._gsnap){snap();S._gsnap=1}c.gain=+e.target.value;$('cgv').textContent=fdB(c.gain);drawLane(t)};
+$('cgain').onchange=()=>{S._gsnap=0;saveSoon();restartIfPlaying()};
+$('cnorm').onclick=()=>{const [t,c]=findClip(S.sel);if(!c)return;const b=S.bufs[c.a],sr=b.sampleRate,s0=Math.floor(c.off*sr),s1=Math.min(b.length,Math.floor((c.off+c.len)*sr));let pk=0;
+  for(let k=0;k<b.numberOfChannels;k++){const d=b.getChannelData(k);for(let i=s0;i<s1;i++){const a=Math.abs(d[i]);if(a>pk)pk=a}}if(!pk)return;snap();c.gain=Math.round(clamp(toDB(0.89/pk),-24,24)*10)/10;paintClipBar();saveSoon();drawLane(t);toast('Κανονικοποίηση: '+fdB(c.gain));restartIfPlaying()};
+
+// ---------- transport buttons ----------
+$('playb').onclick=()=>{if(S.rec){recStop();return}if(S.playing)stop();else play()};
+$('recb').onclick=()=>{if(S.rec)recStop();else recStart()};
+$('homeb').onclick=()=>{const was=S.playing&&!S.rec;S.pos=0;S.vx=0;if(was)play(0);redraw();drawPH()};
+$('metb').onclick=()=>{cfg.met=!cfg.met;saveCfg();paintTp();if(S.playing){if(cfg.met)metStart(S.t0,S.from);else metStop()}};
+$('undob').onclick=undo;$('redob').onclick=redo;
+$('impb').onclick=()=>$('impf').click();$('impf').onchange=e=>{const f=[...e.target.files];e.target.value='';importFiles(f)};
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||document.querySelector('dialog[open]'))return;
+  if(e.code==='Space'){e.preventDefault();$('playb').click()}else if(e.key==='r'||e.key==='R'){$('recb').click()}
+  else if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();$('cdel').click()}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
+  else if(e.key==='s'&&!e.ctrlKey){$('csplit').click()}else if(e.key==='Home'){$('homeb').click()}});
+
+// ---------- panels ----------
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+function eqUI(box,get,onch){box.innerHTML=EQF.map((f,i)=>`<div><b data-v="${i}">0</b><input type="range" min="-12" max="12" step="0.5" data-i="${i}" aria-label="EQ ${EQL[i]} Hz"><span>${EQL[i]}</span></div>`).join('');
+  const paint=()=>{const e=get();box.querySelectorAll('input').forEach(r=>{r.value=e.g[+r.dataset.i];box.querySelector(`[data-v="${r.dataset.i}"]`).textContent=(e.g[+r.dataset.i]>0?'+':'')+e.g[+r.dataset.i]})};
+  box.oninput=ev=>{const r=ev.target;if(!r.dataset.i)return;const e=get();e.g[+r.dataset.i]=+r.value;if(!e.on){e.on=true;onch(true)}else onch();paint()};box.ondblclick=ev=>{const r=ev.target;if(!r.dataset.i)return;get().g[+r.dataset.i]=0;paint();onch()};return paint}
+const CMPF=[['th','Κατώφλι',-60,0,0.5,'dB'],['ra','Αναλογία',1,20,0.1,':1'],['at','Attack',0.5,100,0.5,'ms'],['re','Release',20,1000,5,'ms'],['mk','Ενίσχυση',0,24,0.5,'dB']];
+function compUI(box,get,onch){box.innerHTML=CMPF.map(([k,l,a,b,s])=>`<div class="row"><label>${l}</label><input type="range" min="${a}" max="${b}" step="${s}" data-k="${k}"><span class="v" data-v="${k}"></span></div>`).join('');
+  const paint=()=>{const o=get();CMPF.forEach(([k,,,,,u])=>{box.querySelector(`[data-k="${k}"]`).value=o[k];box.querySelector(`[data-v="${k}"]`).textContent=(k==='ra'?o[k].toFixed(1):o[k])+' '+u})};
+  box.oninput=ev=>{const k=ev.target.dataset.k;if(!k)return;const o=get();o[k]=+ev.target.value;if(!o.on){o.on=true;onch(true)}else onch();paint()};return paint}
+const fillSel=(el,arr)=>{el.innerHTML='<option value="">— διάλεξε —</option>'+arr.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')};
+// track panel
+let TP=null;const trEq=eqUI($('treq'),()=>TP.eq,on=>{applyTracks();if(on)$('treqon').checked=true;saveSoon()}),trCp=compUI($('trc'),()=>TP.comp,on=>{applyTracks();if(on)$('trcon').checked=true;saveSoon()});
+fillSel($('treqp'),EQP);fillSel($('trcp'),CMP);fillSel($('mseqp'),EQP);fillSel($('mscp'),CMP);
+function openTrack(t){TP=t;liveGraph();$('trt').textContent=t.name;$('trn').value=t.name;paintTrack();$('trd').showModal();grLoop()}
+function paintTrack(){const t=TP;$('trv').value=t.vol;$('trvv').textContent=fdB(t.vol);$('trp').value=t.pan;$('trpv').textContent=t.pan===0?'Κέντρο':(t.pan<0?'Α ':'Δ ')+Math.abs(t.pan);
+  $('treqon').checked=t.eq.on;$('trcon').checked=t.comp.on;$('trr').value=t.rev;$('trrv').textContent=t.rev+'%';$('trd2').value=t.dly;$('trd2v').textContent=t.dly+'%';trEq();trCp();$('treqp').value='';$('trcp').value=''}
+$('trn').oninput=e=>{TP.name=e.target.value||'Κανάλι';$('trt').textContent=TP.name;const r=$('lin').querySelector(`.tr[data-id="${TP.id}"] .tn`);if(r)r.textContent=TP.name;saveSoon()};
+for(const [id,k] of[['trv','vol'],['trp','pan'],['trr','rev'],['trd2','dly']])$(id).oninput=e=>{TP[k]=+e.target.value;applyTracks();paintTrack();saveSoon()};
+$('treqon').onchange=e=>{TP.eq.on=e.target.checked;applyTracks();saveSoon()};$('trcon').onchange=e=>{TP.comp.on=e.target.checked;applyTracks();saveSoon()};
+$('treqp').onchange=e=>{if(e.target.value==='')return;TP.eq.g=[...EQP[+e.target.value][1]];TP.eq.on=true;applyTracks();paintTrack();saveSoon()};
+$('trcp').onchange=e=>{if(e.target.value==='')return;Object.assign(TP.comp,CMP[+e.target.value][1],{on:true});applyTracks();paintTrack();saveSoon()};
+$('trup').onclick=()=>{const L=S.P.tracks,i=L.indexOf(TP);if(i>0){snap();[L[i-1],L[i]]=[L[i],L[i-1]];S.g=null;drawTracks();drawAll();saveSoon()}};
+$('trdn').onclick=()=>{const L=S.P.tracks,i=L.indexOf(TP);if(i<L.length-1){snap();[L[i+1],L[i]]=[L[i],L[i+1]];S.g=null;drawTracks();drawAll();saveSoon()}};
+$('trdel').onclick=e=>{const b=e.target;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Σίγουρα; Πάτα ξανά';setTimeout(()=>{b.dataset.sure='';b.textContent='Διαγραφή καναλιού'},3000);return}
+  snap();S.P.tracks=S.P.tracks.filter(x=>x!==TP);if(!S.P.tracks.length)S.P.tracks.push(mkTrack(0));S.g=null;S.sel=null;b.dataset.sure='';b.textContent='Διαγραφή καναλιού';$('trd').close();drawTracks();drawAll();paintClipBar();saveSoon();restartIfPlaying()};
+function grLoop(){const f=()=>{if($('trd').open&&TP&&S.g?.tr[TP.id]){const r=-(S.g.tr[TP.id].comp.k.reduction||0);$('trgr').style.width=clamp(r/20,0,1)*100+'%';$('trgrv').textContent=r.toFixed(1)+' dB';requestAnimationFrame(f)}
+  else if($('msd').open&&S.g){const r=-(S.g.mcomp.k.reduction||0);$('msgr').style.width=clamp(r/20,0,1)*100+'%';$('msgrv').textContent=r.toFixed(1)+' dB';requestAnimationFrame(f)}};requestAnimationFrame(f)}
+// master panel
+const msEq=eqUI($('mseq'),()=>S.P.master.eq,on=>{applyMaster(false);if(on)$('mseqon').checked=true;saveSoon()}),msCp=compUI($('msc'),()=>S.P.master.comp,on=>{applyMaster(false);if(on)$('mscon').checked=true;saveSoon()});
+$('rvp').innerHTML=RVP.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+function paintMaster(){const M=S.P.master;$('rvp').value=M.rev.p;$('rvd').value=M.rev.decay;$('rvdv').textContent=M.rev.decay.toFixed(1)+' s';$('rvpre').value=M.rev.pre;$('rvprev').textContent=M.rev.pre+' ms';$('rvt').value=M.rev.tone;$('rvtv').textContent=M.rev.tone+'%';$('rvr').value=M.rev.ret;$('rvrv').textContent=fdB(M.rev.ret);
+  $('dlt').value=M.dly.t;$('dltv').textContent=M.dly.t+' ms';$('dlf').value=M.dly.fb;$('dlfv').textContent=M.dly.fb+'%';$('dltn').value=M.dly.tone;$('dltnv').textContent=M.dly.tone+'%';$('dlr').value=M.dly.ret;$('dlrv').textContent=fdB(M.dly.ret);
+  $('mseqon').checked=M.eq.on;$('mscon').checked=M.comp.on;$('mxon').checked=M.max.on;$('mxg').value=M.max.g;$('mxgv').textContent=fdB(M.max.g);$('mxc').value=M.max.c;$('mxcv').textContent=M.max.c.toFixed(1)+' dB';msEq();msCp();$('mseqp').value='';$('mscp').value=''}
+$('mastb').onclick=()=>{liveGraph();paintMaster();$('msd').showModal();grLoop()};
+let irT=0;const regenSoon=()=>{clearTimeout(irT);irT=setTimeout(()=>applyMaster(true),250)};
+$('rvp').onchange=e=>{const p=RVP[+e.target.value][1],r=S.P.master.rev;r.p=+e.target.value;r.decay=p.decay;r.pre=p.pre;r.tone=p.tone;paintMaster();regenSoon();saveSoon()};
+for(const [id,k] of[['rvd','decay'],['rvt','tone']])$(id).oninput=e=>{S.P.master.rev[k]=+e.target.value;paintMaster();regenSoon();saveSoon()};
+for(const [id,k] of[['rvpre','pre'],['rvr','ret']])$(id).oninput=e=>{S.P.master.rev[k]=+e.target.value;paintMaster();applyMaster(false);saveSoon()};
+for(const [id,k] of[['dlt','t'],['dlf','fb'],['dltn','tone'],['dlr','ret']])$(id).oninput=e=>{S.P.master.dly[k]=+e.target.value;paintMaster();applyMaster(false);saveSoon()};
+$('mseqon').onchange=e=>{S.P.master.eq.on=e.target.checked;applyMaster(false);saveSoon()};$('mscon').onchange=e=>{S.P.master.comp.on=e.target.checked;applyMaster(false);saveSoon()};
+$('mseqp').onchange=e=>{if(e.target.value==='')return;S.P.master.eq.g=[...EQP[+e.target.value][1]];S.P.master.eq.on=true;applyMaster(false);paintMaster();saveSoon()};
+$('mscp').onchange=e=>{if(e.target.value==='')return;Object.assign(S.P.master.comp,CMP[+e.target.value][1],{on:true});applyMaster(false);paintMaster();saveSoon()};
+$('mxon').onchange=e=>{S.P.master.max.on=e.target.checked;applyMaster(false);saveSoon()};
+for(const [id,k] of[['mxg','g'],['mxc','c']])$(id).oninput=e=>{S.P.master.max[k]=+e.target.value;paintMaster();applyMaster(false);saveSoon()};
+
+// settings panel
+function showSet(){$('sch').value=cfg.ch;$('smon').checked=!!cfg.mon;$('slat').value=cfg.lat??estLat();$('slatv').textContent=(cfg.lat??estLat())+' ms'+(cfg.lat==null?' (εκτίμηση)':'');$('sbpm').value=cfg.bpm;$('sbpmv').textContent=cfg.bpm;$('sbt').value=cfg.beats;$('scin').value=cfg.cin}
+async function fillDevices(){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const s=$('sdev');s.innerHTML='<option value="">Προεπιλογή συσκευής</option>'+ds.filter(d=>d.deviceId&&d.deviceId!=='default').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||('Μικρόφωνο '+(i+1)))}</option>`).join('');s.value=cfg.dev;if(s.value!==cfg.dev)s.value=''}catch(e){}}
+$('setb').onclick=()=>{showSet();fillDevices();$('scalm').textContent='';$('sed').showModal()};
+$('sdev').onchange=e=>{cfg.dev=e.target.value;saveCfg();if(S.mic){closeMic();openMic().catch(err=>toast(micErr(err),5000))}};
+$('sch').onchange=e=>{cfg.ch=+e.target.value;saveCfg();if(S.mic){closeMic();openMic().catch(()=>{})}};
+$('smon').onchange=e=>{cfg.mon=e.target.checked;saveCfg();if(S.mic)S.mic.mon.gain.value=cfg.mon?1:0};
+$('slat').oninput=e=>{cfg.lat=+e.target.value;saveCfg();showSet()};$('slatr').onclick=()=>{cfg.lat=null;saveCfg();showSet()};$('scal').onclick=calibrate;
+$('sbpm').oninput=e=>{cfg.bpm=+e.target.value;saveCfg();showSet()};$('sbt').onchange=e=>{cfg.beats=+e.target.value;saveCfg()};$('scin').onchange=e=>{cfg.cin=+e.target.value;saveCfg()};
+
+// ---------- export ----------
+$('expb').onclick=()=>{$('exm').textContent='';$('exm').className='msg';$('exn').value=$('exn').value||S.P.name;$('exr').value=S.sel?'sel':'all';$('exd').showModal()};
+async function render(onlyClip){const [ot,oc]=onlyClip?findClip(onlyClip):[null,null];const sr=48000;let from=0,dur=projEnd();if(oc){from=oc.start;dur=oc.len}
+  if(dur<=0)throw new Error('empty');const tail=S.P.tracks.some(t=>t.rev>0)?Math.min(S.P.master.rev.decay+0.6,8):0.5;const len=Math.ceil((dur+tail)*sr);
+  const c=new OfflineAudioContext({numberOfChannels:2,length:len,sampleRate:sr});let P=S.P;if(oc){P={...S.P,tracks:[{...ot,mute:false,solo:false}]}}
+  const g=buildGraph(c,P,false);schedule(c,g,P,from,0,[],oc?oc.id:null);return await c.startRendering()}
+function wav(b,bits){const n=b.length,ch=b.numberOfChannels,bps=bits/8,data=n*ch*bps,buf=new ArrayBuffer(44+data),v=new DataView(buf);let o=0;const w=s=>{for(const c of s)v.setUint8(o++,c.charCodeAt(0))};
+  w('RIFF');v.setUint32(o,36+data,true);o+=4;w('WAVEfmt ');v.setUint32(o,16,true);o+=4;v.setUint16(o,1,true);o+=2;v.setUint16(o,ch,true);o+=2;v.setUint32(o,b.sampleRate,true);o+=4;v.setUint32(o,b.sampleRate*ch*bps,true);o+=4;v.setUint16(o,ch*bps,true);o+=2;v.setUint16(o,bits,true);o+=2;w('data');v.setUint32(o,data,true);o+=4;
+  const cs=[];for(let k=0;k<ch;k++)cs.push(b.getChannelData(k));
+  for(let i=0;i<n;i++)for(let k=0;k<ch;k++){let s=clamp(cs[k][i],-1,1);if(bits===16){v.setInt16(o,s<0?s*32768:s*32767,true);o+=2}else{const x=Math.round(s<0?s*8388608:s*8388607);v.setUint8(o,x&255);v.setUint8(o+1,(x>>8)&255);v.setUint8(o+2,(x>>16)&255);o+=3}}
+  return new Blob([buf],{type:'audio/wav'})}
+let lameP=null;const lame=()=>lameP||(lameP=new Promise((res,rej)=>{if(window.lamejs)return res();const s=document.createElement('script');s.src='lib/lame.min.js';s.onload=()=>res();s.onerror=()=>{lameP=null;rej()};document.head.appendChild(s)}));
+async function mp3(b,kbps,prog){await lame();const enc=new lamejs.Mp3Encoder(2,b.sampleRate,kbps),L=b.getChannelData(0),R=b.getChannelData(1),N=1152,out=[];const l=new Int16Array(N),r=new Int16Array(N);
+  for(let i=0;i<b.length;i+=N){const m=Math.min(N,b.length-i);for(let j=0;j<m;j++){l[j]=clamp(L[i+j],-1,1)*32767;r[j]=clamp(R[i+j],-1,1)*32767}const d=enc.encodeBuffer(m<N?l.subarray(0,m):l,m<N?r.subarray(0,m):r);if(d.length)out.push(new Uint8Array(d));if(i%(N*400)===0){prog(i/b.length);await new Promise(z=>setTimeout(z,0))}}
+  const e=enc.flush();if(e.length)out.push(new Uint8Array(e));return new Blob(out,{type:'audio/mpeg'})}
+$('exgo').onclick=async()=>{const m=$('exm'),f=$('exf').value,sel=$('exr').value==='sel'&&S.sel;m.className='msg';if(projEnd()<=0){m.textContent='Το έργο είναι άδειο.';return}
+  $('exgo').disabled=true;m.textContent='Μίξη…';try{const b=await render(sel?S.sel:null);let blob,ext;
+    if(f.startsWith('wav')){m.textContent='Δημιουργία WAV…';await new Promise(z=>setTimeout(z,20));blob=wav(b,f==='wav24'?24:16);ext='wav'}
+    else{blob=await mp3(b,f==='mp3-320'?320:192,p=>m.textContent='Δημιουργία MP3… '+Math.round(p*100)+'%');ext='mp3'}
+    const name=($('exn').value.trim()||S.P.name).replace(/[\\/:*?"<>|#&']+/g,' ').trim()+'.'+ext,a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    m.textContent='Έτοιμο: '+name+' ('+(blob.size/1048576).toFixed(1)+' MB).'}
+  catch(e){m.textContent='Η εξαγωγή δεν ολοκληρώθηκε.'+(String(e).includes('lame')?' Δοκίμασε WAV.':'');m.className='msg warn'}$('exgo').disabled=false};
+
+// ---------- start ----------
+addEventListener('resize',()=>{clampScroll();redraw()});
+new ResizeObserver(()=>{clampScroll();redraw()}).observe($('lanes'));
+(async()=>{let P=null;if(cfg.last)P=await sget('p',cfg.last);if(!P){const L=(await sall('p')).map(x=>x[1]).sort((a,b)=>b.updated-a.updated);P=L[0]}
+  if(!P){P=newProj('Το πρώτο μου έργο');await openProj(P);saveNow()}else await openProj(P);paintTp();
+  if(noDB)toast('Τα έργα δεν μπορούν να αποθηκευτούν μόνιμα εδώ.',4000);
+  // audio opened from another app: "Share" on Android, "Open with" on a computer
+  if(/[?&]shared=/.test(location.search)&&'caches' in window){const got=[];try{const c=await caches.open('isinbox');for(const r of await c.keys()){const res=await c.match(r);if(res){const b=await res.blob();got.push(new File([b],decodeURIComponent(res.headers.get('x-name')||'ήχος'),{type:b.type||'audio/*'}))}await c.delete(r)}}catch(e){}
+    try{history.replaceState(null,'',location.pathname)}catch(e){}if(got.length)importFiles(got)}
+  if('launchQueue' in window)launchQueue.setConsumer(async q=>{const fs=[];for(const h of q.files||[])try{fs.push(await h.getFile())}catch(e){}if(fs.length)importFiles(fs)});
+})();
+window.claude?.hot?.(()=>{})
+}
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body>
+</html>

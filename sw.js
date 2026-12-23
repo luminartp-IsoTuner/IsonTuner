@@ -5,6 +5,8 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('isotuner-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;
+  // the IsoStudio app lives under /studio/ with its own service worker
+  if(new URL(r.url).pathname.includes('/studio/'))return;
   // Android share target: park the shared PDFs and open the app, which picks them up
   if(r.method==='POST'&&new URL(r.url).pathname.endsWith('/share')){
     e.respondWith((async()=>{try{const fd=await r.formData(),c=await caches.open('itinbox');let i=0;
