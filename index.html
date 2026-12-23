@@ -861,7 +861,10 @@ function ac(){
 }
 const trf=()=>2**((cfg.tr+(cfg.fem?42:0))/72);
 
-function makeLoop(b){
+// measured per-sample corrections (dB) so every phthong of the built-in sets sounds equally loud
+// (Zwicker loudness, averaged between full-range speakers and small tablet/phone speakers)
+const LGAIN={"sounds/1/a3.mp3":3.92,"sounds/1/a4.mp3":-1.64,"sounds/1/b3.mp3":2.06,"sounds/1/c4.mp3":1.3,"sounds/1/d4.mp3":0.0,"sounds/1/e4.mp3":-0.37,"sounds/1/f4.mp3":-0.86,"sounds/1/g3.mp3":5.52,"sounds/1/g4.mp3":-1.34,"sounds/5/b3.mp3":1.76,"sounds/5/e4.mp3":-0.62};
+function makeLoop(b,gdb=0){
   const sr=b.sampleRate,len=b.length;
   // auto-trim silence and fades: 50 ms RMS windows, keep where level >= 70% of median
   const w=Math.round(sr*0.05),nw=Math.floor(len/w),E=new Float32Array(nw);
@@ -881,10 +884,11 @@ function makeLoop(b){
   }
   // loudness match: same RMS for every sample, peaks above full scale are caught by the limiter
   const rms=Math.sqrt(sq/(n*out.numberOfChannels));
-  if(peak>0){const g=Math.min(0.38/(rms||1),1.8/peak);for(let c=0;c<out.numberOfChannels;c++){const d=out.getChannelData(c);for(let i=0;i<n;i++)d[i]*=g}}
+  if(peak>0){const g=Math.min(0.38/(rms||1),1.8/peak)*10**(gdb/20);for(let c=0;c<out.numberOfChannels;c++){const d=out.getChannelData(c);for(let i=0;i<n;i++)d[i]*=g}}
   return {buf:out,off:X/sr};
 }
-function rebuild(){for(const id in raw)loops[id]=makeLoop(raw[id])}
+const rawG={};
+function rebuild(){for(const id in raw)loops[id]=makeLoop(raw[id],rawG[id]||0)}
 
 function srcFor(s){
   if(s.from)return loops[s.from]?byId(s.from):null;
@@ -1027,9 +1031,9 @@ async function loadPreset(){
   }));
   if(my!==tok)return;
   loading=false;
-  for(const o of[raw,loops,names,own])for(const k in o)delete o[k];
+  for(const o of[raw,loops,names,own,rawG])for(const k in o)delete o[k];
   PR.ref=null;
-  for(const id in got){raw[id]=got[id];if(nm[id])names[id]=nm[id];if(ow[id])own[id]=1;loops[id]=makeLoop(got[id])}
+  for(const id in got){raw[id]=got[id];if(nm[id])names[id]=nm[id];if(ow[id])own[id]=1;rawG[id]=ow[id]?0:(LGAIN[bi[id]]||0);loops[id]=makeLoop(got[id],rawG[id])}
   drawSlots();paint();
   for(const id in voices){const s=byId(id);stop(id);start(s)}
 }
@@ -1067,7 +1071,7 @@ $('edreset').onclick=()=>{delete cfg[layKey()];save();drawKeys();drawLays()};
 $('slots').addEventListener('change',async e=>{
   const inp=e.target;if(!inp.files||!inp.files[0])return;const f=inp.files[0],id=inp.dataset.id;
   ac();
-  try{const ab=await f.arrayBuffer();raw[id]=await ctx.decodeAudioData(ab.slice(0));names[id]=f.name;own[id]=1;loops[id]=makeLoop(raw[id]);put(pk(id),{name:f.name,ab})}
+  try{const ab=await f.arrayBuffer();raw[id]=await ctx.decodeAudioData(ab.slice(0));names[id]=f.name;own[id]=1;rawG[id]=0;loops[id]=makeLoop(raw[id]);put(pk(id),{name:f.name,ab})}
   catch(err){inp.closest('.row').querySelector('.st').textContent='Δεν διαβάστηκε. Δοκίμασε mp3 ή wav.';return}
   for(const vid in voices){const s=byId(vid);if(vid===id||s.from===id||s.fb===id){stop(vid);start(s)}}
   drawSlots();paint();
