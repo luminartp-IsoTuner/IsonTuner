@@ -1103,6 +1103,18 @@ function setPreset(p){clearLockedTune(p);cfg.preset=p;save();drawPresets();loadP
 let edSel=null;
 const cols=()=>getComputedStyle($('keys')).gridTemplateColumns.trim().split(/\s+/).length,six=()=>cols()===6;
 const layKey=()=>cols()===12?'lay12':cols()===6?'lay6':'lay3',layGet=k=>k==='lay12'?lay12():k==='lay6'?lay6():lay3();
+// a long press on a note: Android sends no click when the finger lifts, so play it on release
+(()=>{let lp=null;const K=$('keys');
+  const fire=(p,x,y)=>{if(!p||Date.now()-p.t<380)return;const el=document.elementFromPoint(x,y),b=el&&el.closest('.k');if(b!==p.b)return;
+    // wait a moment: if the browser does send its own click, that one is used instead
+    const t0=Date.now();setTimeout(()=>{if((p.b._real||0)>=t0-20)return;p.b.dispatchEvent(new MouseEvent('click',{bubbles:true}))},70)};
+  K.addEventListener('pointerdown',e=>{const b=e.target.closest('.k');lp=b&&e.isPrimary?{b,x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}:null},{passive:true});
+  K.addEventListener('pointermove',e=>{if(lp&&e.pointerId===lp.id&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>14)lp=null},{passive:true});
+  K.addEventListener('pointercancel',e=>{if(lp&&Date.now()-lp.t<350)lp=null});   // a scroll cancels; a long hold keeps it for touchend
+  addEventListener('pointerup',e=>{if(!lp||e.pointerId!==lp.id)return;const p=lp;lp=null;fire(p,e.clientX,e.clientY)},true);
+  addEventListener('touchend',e=>{if(!lp)return;const p=lp,t=e.changedTouches[0];lp=null;if(t)fire(p,t.clientX,t.clientY)},true);
+  K.addEventListener('click',e=>{const b=e.target.closest('.k');if(b&&e.isTrusted)b._real=Date.now()},true);
+})();
 $('keys').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;
   if(document.body.classList.contains('edit')){
     if(!edSel){edSel=b.dataset.id;b.classList.add('sel');$('edtxt').textContent='Τώρα πάτα τη θέση όπου θα πάει.';return}
