@@ -73,8 +73,15 @@ body.mini .k::after{inset:3px;border-radius:7px}
 .oscr{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border-left:1px solid var(--keyb)}
 .oscn{font:600 15px/1 "Noto Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold);min-height:18px}
 #pgsl{flex:1;writing-mode:vertical-lr;width:40px;accent-color:var(--red);cursor:pointer}
-.olist button{display:block;width:100%;text-align:start;border:0;background:none;padding:10px 14px;font-size:15px;line-height:1.3;color:var(--ink);cursor:pointer}
-.olist button:hover,.olist button:focus-visible{background:var(--key)}
+.olist .orow{display:flex;align-items:stretch;border-bottom:1px solid color-mix(in srgb,var(--keyb) 45%,transparent)}
+.olist .orow[hidden]{display:none}
+.olist .ot{flex:1;min-width:0;display:flex;align-items:center;gap:6px;text-align:start;border:0;background:none;padding:11px 8px 11px 0;font-size:15px;line-height:1.3;color:var(--ink);cursor:pointer}
+.olist .ot .ar{flex:none;width:22px;text-align:center;color:var(--gold);font-size:13px;transition:transform .15s}
+.olist .orow.open .ot .ar{transform:rotate(90deg)}
+.olist .ot .kn{flex:none;font-size:12px;color:var(--mute);border:1px solid var(--keyb);border-radius:9px;padding:0 6px;margin-left:auto}
+.olist .og{flex:none;min-width:52px;border:0;border-left:1px solid color-mix(in srgb,var(--keyb) 45%,transparent);background:none;color:var(--gold);font:600 13px 'Noto Sans',sans-serif;cursor:pointer;padding:0 8px}
+.olist .ot:hover,.olist .og:hover,.olist .ot:focus-visible,.olist .og:focus-visible{background:var(--key)}
+.olist .ohdr{display:flex;justify-content:flex-end;padding:0 8px 4px}.olist .ohdr button{border:0;background:none;color:var(--gold);font-size:13px;padding:6px 8px;cursor:pointer}
 .olist .none{padding:12px 14px;color:var(--mute);font-size:14px}
 .lk{position:absolute;display:block;z-index:2;border-radius:2px}
 .lk:active{background:rgb(226 182 92/.35)}
@@ -719,7 +726,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li><b>Πρόχειρα:</b> κάθε βιβλίο που ανοίγεις και δεν ανήκει σε καμία συλλογή μπαίνει μόνο του στα «Πρόχειρα» (πρώτα στη λίστα των συλλογών). Έτσι δεν χάνεις όσα άνοιξες από λήψεις ή φακέλους, ακόμα κι αν μετά ανοίξεις άλλη συλλογή. Αν βάλεις ένα βιβλίο σε κανονική συλλογή, φεύγει από τα Πρόχειρα. Το «Απαλοιφή» τα αδειάζει, χωρίς να σβήσει κανένα βιβλίο.</li>
       <li><b>Συλλογές</b> (στο ☰): άνοιξε τα βιβλία που χρειάζεσαι, γράψε ένα όνομα, π.χ. «Μαθήματα», «Αναλόγιο», «Κυριακή», και πάτα «Αποθήκευση ανοιχτών». Αργότερα, με το «Άνοιγμα» ανοίγουν όλα μαζί, με τη σειρά τους και με το ίδιο βιβλίο μπροστά. Κάθε βιβλίο ανοίγει στη σελίδα όπου είχες μείνει. Για να αλλάξεις τη σειρά των βιβλίων, σύρε το ⠿ στη Λίστα βιβλίων. Το ⟳ βάζει στη συλλογή τα βιβλία που έχεις τώρα ανοιχτά, με τη σειρά που έχουν, το ✎ τη μετονομάζει και το ✕ τη διαγράφει (τα βιβλία μένουν στη βιβλιοθήκη).</li>
       <li>Μεγέθυνση με τα ⊖ ⊕ ή με δύο δάχτυλα.</li>
-      <li>Το κουμπί <b>σελ.</b> δείχνει σε ποια σελίδα είσαι. Αν το πατήσεις, ανοίγουν οι σελιδοδείκτες του βιβλίου: πατάς έναν τίτλο και πας κατευθείαν εκεί, ή γράφεις αριθμό σελίδας. Οι σύνδεσμοι μέσα στις σελίδες λειτουργούν, π.χ. από τα περιεχόμενα στον κανόνα. Οι εξωτερικοί ανοίγουν στον browser.</li>
+      <li>Το κουμπί <b>σελ.</b> δείχνει σε ποια σελίδα είσαι. Αν το πατήσεις, ανοίγουν τα περιεχόμενα του βιβλίου, χωρισμένα σε ενότητες. Οι ενότητες με ▶ (ο αριθμός δίπλα λέει πόσα έχουν μέσα) ανοίγουν και κλείνουν με ένα πάτημα, και η εφαρμογή θυμάται ποιες άφησες ανοιχτές. Ένας απλός τίτλος σε πηγαίνει κατευθείαν εκεί, και το «σ.» δεξιά σε πηγαίνει στη σελίδα κάθε γραμμής, και των ενοτήτων. Μπορείς επίσης να γράψεις αριθμό σελίδας. Οι σύνδεσμοι μέσα στις σελίδες λειτουργούν, π.χ. από τα περιεχόμενα στον κανόνα. Οι εξωτερικοί ανοίγουν στον browser.</li>
       <li>Γύρισμα σελίδας: πάτημα στο κάτω μέρος για επόμενη, στο πάνω μέρος για προηγούμενη. Πεντάλ ή τηλεχειριστήριο Bluetooth δουλεύει μόνο του (PageDown/PageUp ή βέλη).</li>
       <li><b>Κάθετες ή οριζόντιες σελίδες:</b> το κουμπί ⇵ / ⇆ πάνω στην παρτιτούρα (ή Ρυθμίσεις → Αναλόγιο → Σελίδες) αλλάζει τον τρόπο. <b>Κάθετα</b> οι σελίδες είναι η μία κάτω από την άλλη. Κάθε πάτημα κάτω πηγαίνει στην αρχή της επόμενης σελίδας, και αν η σελίδα είναι μεγεθυμένη δείχνει πρώτα το υπόλοιπό της. <b>Οριζόντια</b> βλέπεις μία ολόκληρη σελίδα τη φορά: πάτημα στο δεξί μέρος για την επόμενη, στο αριστερό για την προηγούμενη, ή σύρσιμο με το δάχτυλο. Το πεντάλ δουλεύει και στους δύο τρόπους.</li>
       <li>Στο τάμπλετ οι φθόγγοι μπαίνουν σε μία σειρά κάτω από την παρτιτούρα. Από πάνω τους είναι η μετατόπιση, η ένταση, το σετ, η φωνή και ο μετρονόμος. Με τη λαβή αλλάζεις το ύψος τους.</li>
@@ -1412,9 +1419,23 @@ function pgInfo(){if(!SC.cur){$('pgn').textContent='–';return}$('pgn').textCon
 async function openOutline(){if(!SC.cur)return;const d=SC.cur.d;bkOpen(false);$('outl').hidden=false;$('pgno').max=d.sz.length;$('pgno').value=curPage()+1;$('pgno').placeholder='1–'+d.sz.length;
   $('pgsl').max=d.sz.length;$('pgsl').value=curPage()+1;$('oscn').textContent=(curPage()+1)+'/'+d.sz.length;
   if(!d.outline){$('olist').innerHTML='<div class="none">Φόρτωση…</div>';let o=null;try{o=await d.pdf.getOutline()}catch(e){}
-    const items=[];const walk=(arr,dep)=>{for(const it of arr||[]){items.push({t:it.title||'—',dest:it.dest,url:it.url,dep});if(dep<6)walk(it.items,dep+1)}};walk(o,0);d.outline=items}
-  const it=d.outline;$('olist').innerHTML=it.length?it.map((x,i)=>`<button data-oi="${i}" style="padding-left:${14+x.dep*18}px${x.dep?'':';font-weight:600'}"></button>`).join(''):'<div class="none">Αυτό το pdf δεν έχει σελιδοδείκτες. Πληκτρολόγησε αριθμό σελίδας για μετάβαση.</div>';
-  $('olist').querySelectorAll('[data-oi]').forEach(b=>b.textContent=it[+b.dataset.oi].t)}
+    const items=[];const walk=(arr,dep,par)=>{for(const it of arr||[]){const i=items.length;items.push({t:it.title||'—',dest:it.dest,url:it.url,dep,par,kids:0});if(par>=0)items[par].kids++;if(dep<8)walk(it.items,dep+1,i)}};walk(o,0,-1);d.outline=items}
+  drawOutline()}
+// contents as a tree: sections closed at first; a tap on a section opens what is inside, the page number on the right goes there
+let OOPEN={};try{OOPEN=JSON.parse(localStorage.getItem('tonodotis-oopen')||'{}')}catch(e){}
+const oSet=()=>{const k=SC.shown;if(!k)return new Set();return new Set(OOPEN[k]||[])};
+function oSave(set){const k=SC.shown;if(!k)return;if(set.size)OOPEN[k]=[...set];else delete OOPEN[k];try{localStorage.setItem('tonodotis-oopen',JSON.stringify(OOPEN))}catch(e){}}
+function drawOutline(){const d=SC.cur?.d;if(!d||!d.outline)return;const it=d.outline,open=oSet();
+  if(!it.length){$('olist').innerHTML='<div class="none">Αυτό το pdf δεν έχει σελιδοδείκτες. Πληκτρολόγησε αριθμό σελίδας για μετάβαση.</div>';return}
+  const vis=i=>{let p=it[i].par;while(p>=0){if(!open.has(p))return false;p=it[p].par}return true};
+  const anyKids=it.some(x=>x.kids);
+  $('olist').innerHTML=(anyKids?`<div class="ohdr">${open.size?'<button data-oall="0">Κλείσιμο όλων</button>':''}<button data-oall="1">Άνοιγμα όλων</button></div>`:'')+
+    it.map((x,i)=>`<div class="orow${x.kids&&open.has(i)?' open':''}" data-or="${i}" ${vis(i)?'':'hidden'}><button class="ot" data-oi="${i}" style="padding-left:${6+x.dep*16}px${x.dep?'':';font-weight:600'}"><span class="ar">${x.kids?'▶':''}</span><span class="tt"></span>${x.kids?`<span class="kn">${x.kids}</span>`:''}</button>${x.dest||x.url?`<button class="og" data-og="${i}" aria-label="Μετάβαση">${x.pg?'σ. '+x.pg:'→'}</button>`:''}</div>`).join('');
+  $('olist').querySelectorAll('.orow').forEach(r=>r.querySelector('.tt').textContent=it[+r.dataset.or].t);
+  oPages()}
+// page numbers for the rows that can be seen, worked out a few at a time
+async function oPages(){const d=SC.cur?.d;if(!d)return;for(const r of $('olist').querySelectorAll('.orow:not([hidden])')){const i=+r.dataset.or,x=d.outline[i];
+    if(x.pg||!x.dest)continue;try{const q=await resolveDest(x.dest);if(q){x.pg=q.idx+1;const g=r.querySelector('.og');if(g)g.textContent='σ. '+x.pg}}catch(e){}if(SC.cur?.d!==d)return}}
 function relayout(){const v=$('view');if(HM()){const i=curPage();build();toPage(i,false);return}const f=v.scrollHeight?v.scrollTop/v.scrollHeight:0;build();v.scrollTop=f*v.scrollHeight}
 function setZoom(z){if(!SC.cur)return;SC.cur.z=Math.max(0.4,Math.min(4,z));relayout();keepPos()}
 function openDoc(id){
@@ -1552,7 +1573,15 @@ $('pgb').onclick=()=>{$('outl').hidden?openOutline():$('outl').hidden=true};
 // drag the bar: pages follow live, the number shows where you are
 {let q=0;$('pgsl').oninput=e=>{const n=+e.target.value,N=+e.target.max;$('oscn').textContent=n+'/'+N;$('pgno').value=n;cancelAnimationFrame(q);q=requestAnimationFrame(()=>goPage(n-1))}}
 $('outx').onclick=()=>{$('outl').hidden=true};
-$('olist').onclick=e=>{const b=e.target.closest('[data-oi]');if(!b)return;const x=SC.cur.d.outline[+b.dataset.oi];if(x.dest){goDest(x.dest);$('outl').hidden=true}else if(x.url&&/^https?:/i.test(x.url))window.open(x.url,'_blank','noopener')};
+$('olist').onclick=e=>{const d=SC.cur?.d;if(!d)return;const it=d.outline;
+  const go=x=>{if(x.dest){goDest(x.dest);$('outl').hidden=true}else if(x.url&&/^https?:/i.test(x.url))window.open(x.url,'_blank','noopener')};
+  const all=e.target.closest('[data-oall]');if(all){const set=new Set();if(all.dataset.oall==='1')it.forEach((x,i)=>{if(x.kids)set.add(i)});oSave(set);drawOutline();return}
+  const g=e.target.closest('[data-og]');if(g){go(it[+g.dataset.og]);return}
+  const b=e.target.closest('[data-oi]');if(!b)return;const i=+b.dataset.oi,x=it[i];
+  if(!x.kids){go(x);return}
+  // a section: open or close it (closing also closes what is inside)
+  const set=oSet();if(set.has(i)){set.delete(i);const sub=p=>{for(let k=0;k<it.length;k++)if(it[k].par===p){set.delete(k);sub(k)}};sub(i)}else set.add(i);
+  oSave(set);const top=$('olist').scrollTop;drawOutline();$('olist').scrollTop=top};
 const pgJump=()=>{const n=+$('pgno').value;if(n>=1){goPage(n-1);$('outl').hidden=true}};
 $('pggo').onclick=pgJump;$('pgno').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pgJump()}});
 // pinch to zoom
