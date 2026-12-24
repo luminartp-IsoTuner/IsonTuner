@@ -107,6 +107,7 @@ body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:
 .fdir{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;border-bottom:1px solid color-mix(in srgb,var(--keyb) 60%,transparent);background:none;color:var(--ink);text-align:start;font-size:15px;padding:0 4px;cursor:pointer}.fdir small{margin-left:auto;color:var(--mute);font-size:12px}.fdir span{flex:none;color:var(--gold)}
 .flist .row{border-bottom:1px solid color-mix(in srgb,var(--keyb) 60%,transparent)}.flist .row:last-child,.flist .fdir:last-child{border-bottom:0}
 .fnone{padding:12px 4px;color:var(--mute);font-size:14px}
+.ath{display:flex;align-items:flex-start;gap:6px}.ath p{flex:1}.atx{flex:none;width:36px;height:36px;border:0;border-radius:9px;background:none;color:var(--mute);font-size:16px;cursor:pointer}.atdone{width:100%;margin-top:4px;min-height:40px}
 .addto{margin:0 0 8px;padding:8px 10px;border:1px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--gold) 8%,var(--card))}.addto p{margin:2px 0 6px;font-size:13px}.addto .atm{color:var(--mute);min-height:1em;margin:6px 0 0}
 .atc{display:flex;flex-wrap:wrap;gap:6px}.atc button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font-size:14px;cursor:pointer}.atc button.on{border-color:var(--gold);color:var(--gold);font-weight:600}.atc small{color:var(--mute)}
 @media (max-width:560px){#plist .lrow,#fold .lrow{flex-wrap:wrap;row-gap:6px;padding:6px 0}#plist .lrow .st,#fold .lrow .st{flex:1 1 100%;white-space:normal}#plist .lrow [data-o],#fold .lrow [data-o]{flex:1}}.libn{margin:0 0 6px;font-size:13px;color:var(--mute)}
@@ -1453,17 +1454,20 @@ $('clist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 // "Add to…": put a book into one of the collections (or a new one) without opening it
 function addToPanel(id,btn){const old=$('lib').querySelector('.addto');const same=old&&old.dataset.for===id;if(old){old.remove();$('lib').querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-expanded','false'))}if(same)return;
   const L=Array.isArray(cfg.coll)?cfg.coll:(cfg.coll=[]),p=document.createElement('div');p.className='addto';p.dataset.for=id;
-  p.innerHTML=`<p>Πρόσθεσε το «${esc(bookName(id))}» σε:</p><div class="atc">${L.map((c,i)=>`<button data-ac="${i}" class="${c.tabs.includes(id)?'on':''}">${c.tabs.includes(id)?'✓ ':''}${esc(c.n)}</button>`).join('')||'<small>Δεν έχεις ακόμα συλλογές.</small>'}</div>
-    <div class="csave"><input type="text" maxlength="40" placeholder="Νέα συλλογή" aria-label="Όνομα νέας συλλογής"><button class="btn pri" data-anew>Δημιουργία</button></div><p class="atm"></p>`;
-  btn.closest('.row').after(p);btn.setAttribute('aria-expanded','true');
+  p.innerHTML=`<div class="ath"><p>Πρόσθεσε το «${esc(bookName(id))}» σε:</p><button class="atx" data-aclose aria-label="Κλείσιμο">✕</button></div><div class="atc">${L.map((c,i)=>`<button data-ac="${i}" class="${c.tabs.includes(id)?'on':''}">${c.tabs.includes(id)?'✓ ':''}${esc(c.n)}</button>`).join('')||'<small>Δεν έχεις ακόμα συλλογές.</small>'}</div>
+    <div class="csave"><input type="text" maxlength="40" placeholder="Νέα συλλογή" aria-label="Όνομα νέας συλλογής"><button class="btn pri" data-anew>Δημιουργία</button></div><p class="atm"></p><button class="btn atdone" data-aclose>Τέλος</button>`;
+  btn.closest('.row').after(p);btn.setAttribute('aria-expanded','true');requestAnimationFrame(()=>p.scrollIntoView({block:'nearest',behavior:'smooth'}));
   const msg=t=>p.querySelector('.atm').textContent=t;
+  const close=()=>{clearTimeout(p._t);p.remove();btn.setAttribute('aria-expanded','false')};
+  const soon=()=>{clearTimeout(p._t);p._t=setTimeout(()=>{if(p.isConnected)close()},1300)};
   p.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-aclose')){close();return}
     if(b.dataset.ac!=null){const c=L[+b.dataset.ac];if(c.tabs.includes(id)){c.tabs=c.tabs.filter(x=>x!==id);if(c.tab===id)c.tab=c.tabs[0]||null;b.classList.remove('on');b.textContent=c.n;msg('Αφαιρέθηκε από τη συλλογή «'+c.n+'».')}
-      else{c.tabs.push(id);if(!c.tab)c.tab=id;b.classList.add('on');b.textContent='✓ '+c.n;msg('Προστέθηκε στη συλλογή «'+c.n+'».')}save();drawColl();refreshLibNote(id)}
+      else{c.tabs.push(id);if(!c.tab)c.tab=id;b.classList.add('on');b.textContent='✓ '+c.n;msg('Προστέθηκε στη συλλογή «'+c.n+'».')}save();drawColl();refreshLibNote(id);soon()}
     else if(b.hasAttribute('data-anew')){const inp=p.querySelector('input'),n=inp.value.trim();if(!n){msg('Γράψε ένα όνομα.');inp.focus();return}
       let c=L.find(x=>x.n===n);if(c){if(!c.tabs.includes(id))c.tabs.push(id)}else{c={n,tabs:[id],tab:id};L.push(c)}save();drawColl();const keep=id;p.remove();drawLib();drawFolder();
-      const nb=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===keep);if(nb){addToPanel(keep,nb);$('lib').querySelector('.addto .atm').textContent='Φτιάχτηκε η συλλογή «'+n+'» με αυτό το βιβλίο.'}}});
-  p.querySelector('input').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();p.querySelector('[data-anew]').click()}}}
+      const nb=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===keep);if(nb){addToPanel(keep,nb);const np=$('lib').querySelector('.addto');np._t=setTimeout(()=>{if(np.isConnected)np.remove()},1600);np.querySelector('.atm').textContent='Φτιάχτηκε η συλλογή «'+n+'» με αυτό το βιβλίο.'}}});
+  p.querySelector('input').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();p.querySelector('[data-anew]').click()}};p.querySelector('input').onfocus=()=>clearTimeout(p._t)}
 function refreshLibNote(id){const L=cfg.coll||[],row=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===id)?.closest('.row');if(!row)return;const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);
   if(isF(id)){const f=fall().find(x=>x.id===id),multi=FS.roots.length>1;row.querySelector('small').textContent=[FS.q&&f?[multi?f.root:'',...(f.dir?f.dir.split('/'):[])].filter(Boolean).join(' › '):'',inC.join(', ')].filter(Boolean).join(' · ');return}
   row.querySelector('small').textContent=(SC.meta[id].size/1048576).toFixed(1)+' MB'+(inC.length?' · '+inC.join(', '):'')}
