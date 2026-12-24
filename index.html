@@ -99,9 +99,17 @@ body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:
 .bkcs{display:flex;gap:6px;flex-wrap:wrap}.bkcs:empty{display:none}
 .bkcs button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font-size:13px;cursor:pointer}.bkcs button.on{border-color:var(--gold);color:var(--gold)}
 .libh{margin:6px 0 2px;font-size:16px}
+#fold{margin:0 0 10px}.fbar{display:flex;align-items:center;gap:6px;margin:4px 0 6px}.fbar b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbar small{color:var(--mute);font-size:12px;font-weight:400}
+.fbar .btn{min-height:36px;padding:0 10px}
+#fsq{width:100%;min-height:42px;border:1px solid var(--keyb);border-radius:10px;background:var(--key);color:var(--ink);padding:0 10px;font-size:15px;margin:0 0 6px}
+.fcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:2px 0 6px;font-size:14px;color:var(--mute)}.fcrumb button{border:0;background:none;color:var(--gold);font-size:14px;padding:6px 4px;cursor:pointer}.fcrumb button:last-child{color:var(--ink);font-weight:600}
+.flist{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--keyb);border-radius:12px;padding:0 8px}
+.fdir{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;border-bottom:1px solid color-mix(in srgb,var(--keyb) 60%,transparent);background:none;color:var(--ink);text-align:start;font-size:15px;padding:0 4px;cursor:pointer}.fdir small{margin-left:auto;color:var(--mute);font-size:12px}.fdir span{flex:none;color:var(--gold)}
+.flist .row{border-bottom:1px solid color-mix(in srgb,var(--keyb) 60%,transparent)}.flist .row:last-child,.flist .fdir:last-child{border-bottom:0}
+.fnone{padding:12px 4px;color:var(--mute);font-size:14px}
 .addto{margin:0 0 8px;padding:8px 10px;border:1px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--gold) 8%,var(--card))}.addto p{margin:2px 0 6px;font-size:13px}.addto .atm{color:var(--mute);min-height:1em;margin:6px 0 0}
 .atc{display:flex;flex-wrap:wrap;gap:6px}.atc button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font-size:14px;cursor:pointer}.atc button.on{border-color:var(--gold);color:var(--gold);font-weight:600}.atc small{color:var(--mute)}
-@media (max-width:560px){#plist .lrow{flex-wrap:wrap;row-gap:6px}#plist .lrow .st{flex:1 1 100%}#plist .lrow [data-o]{flex:1}}.libn{margin:0 0 6px;font-size:13px;color:var(--mute)}
+@media (max-width:560px){#plist .lrow,#fold .lrow{flex-wrap:wrap;row-gap:6px;padding:6px 0}#plist .lrow .st,#fold .lrow .st{flex:1 1 100%;white-space:normal}#plist .lrow [data-o],#fold .lrow [data-o]{flex:1}}.libn{margin:0 0 6px;font-size:13px;color:var(--mute)}
 .csave{display:flex;gap:6px;margin:6px 0 0}.csave input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);padding:0 10px;font-size:15px}
 .cmsg{min-height:1em;margin:4px 0 8px;font-size:13px;color:var(--mute)}
 .crow .st{flex:1;min-width:0;color:inherit;font-size:15px;overflow:hidden;text-overflow:ellipsis}
@@ -181,7 +189,8 @@ body.score #full{display:none!important}
     <div id="clist"></div>
     <div class="csave"><input type="text" id="cname" placeholder="Όνομα συλλογής" maxlength="40" enterkeyhint="done"><button class="btn pri" id="csv">Αποθήκευση</button></div>
     <p class="cmsg" id="cmsg"></p>
-    <h3 class="libh">Βιβλία</h3>
+    <div id="fsec" hidden><h3 class="libh">Φάκελος βιβλίων</h3><div id="fold"></div></div>
+    <h3 class="libh">Βιβλία στην εφαρμογή</h3>
     <label class="btn pri" style="width:100%;margin:6px 0 10px">Προσθήκη pdf<input type="file" id="padd" accept="application/pdf,.pdf" multiple></label>
     <div id="plist"></div>
   </div>
@@ -690,6 +699,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <ul>
       <li>Το εικονίδιο σελίδας ανοίγει την παρτιτούρα πάνω, με τα πλήκτρα από κάτω. Από το ☰ προσθέτεις pdf, που μένουν αποθηκευμένα στη συσκευή.</li>
       <li>Μπορείς να έχεις ανοιχτά όσα βιβλία θέλεις, και το καθένα θυμάται πού είχες μείνει. Το κουμπί <b>Λίστα βιβλίων</b> πάνω αριστερά δείχνει ποιο διαβάζεις. Πατώντας το βλέπεις όλα τα ανοιχτά: πάτα ένα για να έρθει μπροστά, ✕ για να κλείσει, και σύρε το ⠿ για να αλλάξεις σειρά. Από κάτω αλλάζεις και συλλογή με ένα πάτημα.</li>
+      <li><b>Φάκελος βιβλίων:</b> στη Βιβλιοθήκη, το «Σύνδεση φακέλου» συνδέει τον φάκελο όπου έχεις τα pdf σου. Τα βιβλία φαίνονται με τους υποφακέλους τους και ανοίγουν απευθείας από εκεί, χωρίς αντιγραφή. Πατάς έναν υποφάκελο για να μπεις και τη διαδρομή πάνω για να γυρίσεις πίσω. Η αναζήτηση ψάχνει σε όλους τους υποφακέλους. Αν προσθέσεις νέα βιβλία στον φάκελο, πάτα ⟳. Η εφαρμογή δεν αλλάζει και δεν σβήνει τίποτα στον φάκελο. Κάποιες συσκευές ζητούν ξανά άδεια όταν ξανανοίγει η εφαρμογή: ένα πάτημα στο «Επίτρεψε πρόσβαση».</li>
       <li>Στη Βιβλιοθήκη, το <b>Προσθήκη σε…</b> δίπλα σε κάθε βιβλίο το βάζει σε μια συλλογή χωρίς να το ανοίξεις, ή φτιάχνει νέα συλλογή. Πατώντας ξανά μια συλλογή με ✓, το βιβλίο αφαιρείται από αυτήν.</li>
       <li><b>Συλλογές</b> (στο ☰): άνοιξε τα βιβλία που χρειάζεσαι, γράψε ένα όνομα, π.χ. «Μαθήματα», «Αναλόγιο», «Κυριακή», και πάτα «Αποθήκευση ανοιχτών». Αργότερα, με το «Άνοιγμα» ανοίγουν όλα μαζί, με τη σειρά τους και με το ίδιο βιβλίο μπροστά. Κάθε βιβλίο ανοίγει στη σελίδα όπου είχες μείνει. Για να αλλάξεις τη σειρά των βιβλίων, σύρε το ⠿ στη Λίστα βιβλίων. Το ⟳ βάζει στη συλλογή τα βιβλία που έχεις τώρα ανοιχτά, με τη σειρά που έχουν, το ✎ τη μετονομάζει και το ✕ τη διαγράφει (τα βιβλία μένουν στη βιβλιοθήκη).</li>
       <li>Μεγέθυνση με τα ⊖ ⊕ ή με δύο δάχτυλα.</li>
@@ -1211,16 +1221,50 @@ const savePos=()=>{try{localStorage.setItem('tonodotis-pos',JSON.stringify(POS))
 let pdfP=null;
 function pdfjs(){if(!pdfP)pdfP=new Promise((res,rej)=>{const t=document.createElement('script');t.src='lib/pdf.min.js';
   t.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';res(window.pdfjsLib)};t.onerror=()=>{pdfP=null;rej()};document.head.appendChild(t)});return pdfP}
-async function scoreInit(){if(SC.ready)return;SC.ready=true;for(const[k,v]of await sall('pm'))SC.meta[k]=v;
-  cfg.tabs=(cfg.tabs||[]).filter(id=>SC.meta[id]);if(!SC.meta[cfg.tab])cfg.tab=cfg.tabs[0]||null;drawTabs();drawLib()}
+const isF=id=>typeof id==='string'&&id.startsWith('f:');
+const hasBook=id=>!!SC.meta[id]||(isF(id)&&!!FS.root);
+const bookName=id=>SC.meta[id]?.name||(isF(id)?id.slice(2).split('/').pop().replace(/\.pdf$/i,''):'pdf');
+async function scoreInit(){if(SC.ready)return;SC.ready=true;for(const[k,v]of await sall('pm'))SC.meta[k]=v;await fsLoad();
+  cfg.tabs=(cfg.tabs||[]).filter(hasBook);if(!hasBook(cfg.tab))cfg.tab=cfg.tabs[0]||null;drawTabs();drawLib();drawFolder()}
+// ---- linked folder: books are read straight from the user's folder, never copied or changed
+const FS={root:null,ok:false,tree:null,all:[],cwd:[],q:'',busy:false};
+async function fsLoad(){if(!('showDirectoryPicker' in window))return;try{const h=await sget('s','folder');if(!h||!h.queryPermission)return;FS.root=h;FS.ok=(await h.queryPermission({mode:'read'}))==='granted';if(FS.ok)await fsScan()}catch(e){}}
+async function fsScan(){FS.busy=true;drawFolder();const all=[];
+  const walk=async(dir,path)=>{const node={dirs:[],files:[],n:0};
+    for await(const [name,h] of dir.entries()){if(name.startsWith('.'))continue;
+      if(h.kind==='directory'){const sub=await walk(h,path+name+'/');if(sub.n){node.dirs.push({name,node:sub});node.n+=sub.n}}
+      else if(/\.pdf$/i.test(name)){const f={name:name.replace(/\.pdf$/i,''),id:'f:'+path+name,dir:path.replace(/\/$/,'')};node.files.push(f);all.push(f);node.n++}}
+    const cmp=(a,b)=>a.name.localeCompare(b.name,'el',{numeric:true,sensitivity:'base'});node.dirs.sort(cmp);node.files.sort(cmp);return node};
+  try{FS.tree=await walk(FS.root,'');FS.all=all}catch(e){FS.ok=false}FS.busy=false;drawFolder();drawTabs()}
+async function fsLink(){try{const h=await window.showDirectoryPicker({id:'isotuner-books',mode:'read'});FS.root=h;FS.ok=true;FS.cwd=[];FS.q='';try{await sput('s','folder',h)}catch(e){}await fsScan()}
+  catch(e){if(e&&e.name!=='AbortError'){FS.err='Δεν έγινε η σύνδεση του φακέλου.';drawFolder()}}}
+async function fsAllow(){if(!FS.root)return false;try{FS.ok=(await FS.root.requestPermission({mode:'read'}))==='granted'}catch(e){FS.ok=false}if(FS.ok&&!FS.tree)await fsScan();drawFolder();return FS.ok}
+async function fsRead(id){if(!FS.root)throw {gone:1};if(!FS.ok){FS.ok=(await FS.root.queryPermission({mode:'read'}))==='granted';if(!FS.ok)throw {perm:1}}
+  const parts=id.slice(2).split('/');let d=FS.root;for(const p of parts.slice(0,-1))d=await d.getDirectoryHandle(p);const f=await (await d.getFileHandle(parts[parts.length-1])).getFile();return await f.arrayBuffer()}
+function fsNode(){let n=FS.tree;for(const i of FS.cwd){n=n?.dirs[i]?.node}return n||FS.tree}
+function drawFolder(){const box=$('fold');if(!box)return;$('fsec').hidden=!('showDirectoryPicker' in window);if($('fsec').hidden)return;
+  const L=Array.isArray(cfg.coll)?cfg.coll:[],note=id=>{const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);return inC.length?esc(inC.join(', ')):''};
+  const row=(f,showDir)=>`<div class="row lrow"><span class="st" style="color:inherit;font-size:15px">${esc(f.name)}<br><small style="color:var(--mute)">${[showDir&&f.dir?esc(f.dir.replace(/\//g,' › ')):'',note(f.id)].filter(Boolean).join(' · ')}</small></span><button class="btn pri" data-o="${esc(f.id)}">Άνοιγμα</button><button class="btn" data-a="${esc(f.id)}" aria-expanded="false">Προσθήκη σε…</button></div>`;
+  if(!FS.root){box.innerHTML=`<p class="libn">Σύνδεσε τον φάκελο όπου έχεις τα βιβλία σου. Η εφαρμογή τα δείχνει με τους υποφακέλους τους και τα ανοίγει από εκεί, χωρίς να τα αντιγράφει. Δεν αλλάζει και δεν σβήνει τίποτα στον φάκελο.</p><button class="btn pri" data-fs="link" style="width:100%">Σύνδεση φακέλου</button>${FS.err?'<p class="libn warn">'+FS.err+'</p>':''}`;return}
+  if(!FS.ok){box.innerHTML=`<p class="libn">Φάκελος «${esc(FS.root.name)}». Η συσκευή ζητά ξανά άδεια για να τον διαβάσει η εφαρμογή.</p><div class="fbar"><button class="btn pri" data-fs="allow" style="flex:1">Επίτρεψε πρόσβαση</button><button class="btn" data-fs="unlink">Αποσύνδεση</button></div>`;return}
+  if(FS.busy||!FS.tree){box.innerHTML=`<p class="libn">Διαβάζω τον φάκελο «${esc(FS.root.name)}»…</p>`;return}
+  let h=`<div class="fbar"><b>📁 ${esc(FS.root.name)} <small>${FS.all.length} βιβλία</small></b><button class="btn" data-fs="rescan" title="Ξαναδιάβασε τον φάκελο" aria-label="Ξαναδιάβασε τον φάκελο">⟳</button><button class="btn" data-fs="link">Αλλαγή</button><button class="btn" data-fs="unlink" aria-label="Αποσύνδεση φακέλου">✕</button></div>
+    <input type="search" id="fsq" placeholder="Αναζήτηση βιβλίου σε όλους τους υποφακέλους" value="${esc(FS.q)}" aria-label="Αναζήτηση βιβλίου">`;
+  if(FS.q.trim()){const q=FS.q.trim().toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'');const norm=x=>x.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const hits=FS.all.filter(f=>norm(f.name).includes(q)||norm(f.dir).includes(q));
+    h+=`<div class="flist">${hits.slice(0,300).map(f=>row(f,true)).join('')||'<div class="fnone">Δεν βρέθηκε βιβλίο με αυτό το όνομα.</div>'}${hits.length>300?'<div class="fnone">… και άλλα '+(hits.length-300)+'. Γράψε περισσότερα γράμματα.</div>':''}</div>`}
+  else{const n=fsNode();let crumb=`<button data-cd="-1">Αρχή</button>`;
+    let node=FS.tree;FS.cwd.forEach((i,k)=>{const d=node.dirs[i];if(!d)return;crumb+=` › <button data-cd="${k}">${esc(d.name)}</button>`;node=d.node});
+    h+=`<div class="fcrumb">${crumb}</div><div class="flist">${n.dirs.map((d,i)=>`<button class="fdir" data-dir="${i}"><span>📁</span>${esc(d.name)}<small>${d.n}</small></button>`).join('')}${n.files.map(f=>row(f,false)).join('')}${!n.dirs.length&&!n.files.length?'<div class="fnone">Ο φάκελος δεν έχει pdf.</div>':''}</div>`}
+  box.innerHTML=h;const q=$('fsq');if(q){q.oninput=()=>{FS.q=q.value;const pos=q.selectionStart;drawFolder();const nq=$('fsq');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}}
 async function scoreShow(){await scoreInit();if(SC.shown!==cfg.tab)showDoc(cfg.tab)}
 function drawTabs(){const n=cfg.tabs.length;
-  $('bkn').textContent=cfg.tab?(SC.meta[cfg.tab]?.name||'pdf'):'Κανένα ανοιχτό βιβλίο';
+  $('bkn').textContent=cfg.tab?bookName(cfg.tab):'Κανένα ανοιχτό βιβλίο';
   $('bkc').textContent='Λίστα βιβλίων'+(n?' · '+n:'')+(cfg.collAct?' · '+cfg.collAct:'');
   if(!$('bkp').hidden)drawBk()}
 function drawBk(){const L=Array.isArray(cfg.coll)?cfg.coll:[];
   $('bkcol').textContent=cfg.collAct?'συλλογή «'+cfg.collAct+'»':'';
-  $('bkl').innerHTML=cfg.tabs.length?cfg.tabs.map(id=>`<div class="bkr${id===cfg.tab?' act':''}" data-t="${id}"><span class="bkg" aria-label="Σύρε για αλλαγή σειράς" title="Σύρε για αλλαγή σειράς">⠿</span><button class="bkn">${esc(SC.meta[id]?.name||'pdf')}</button><button class="bkx" data-x="${id}" aria-label="Κλείσιμο βιβλίου">✕</button></div>`).join('')
+  $('bkl').innerHTML=cfg.tabs.length?cfg.tabs.map(id=>`<div class="bkr${id===cfg.tab?' act':''}" data-t="${id}"><span class="bkg" aria-label="Σύρε για αλλαγή σειράς" title="Σύρε για αλλαγή σειράς">⠿</span><button class="bkn">${esc(bookName(id))}</button><button class="bkx" data-x="${id}" aria-label="Κλείσιμο βιβλίου">✕</button></div>`).join('')
     :'<p style="padding:10px 14px;margin:0;color:var(--mute);font-size:14px">Δεν έχεις ανοιχτά βιβλία. Άνοιξε από τη βιβλιοθήκη ή μια συλλογή.</p>';
   $('bkcs').innerHTML=L.map((c,i)=>`<button data-ci="${i}" class="${c.n===cfg.collAct?'on':''}">${esc(c.n)}</button>`).join('');
   $('bkl').querySelector('.act')?.scrollIntoView({block:'nearest'})}
@@ -1242,7 +1286,7 @@ async function showDoc(id){
   $('pages').innerHTML='<div class="empty">Άνοιγμα…</div>';
   try{
     let d=SC.docs[id];
-    if(!d){const lib=await pdfjs();const ab=await sget('p',id);if(!ab)throw 0;
+    if(!d){const lib=await pdfjs();const ab=isF(id)?await fsRead(id):await sget('p',id);if(!ab)throw 0;
       const pdf=await lib.getDocument({data:new Uint8Array(ab)}).promise;const sz=[];
       for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const vp=p.getViewport({scale:1});sz.push([vp.width,vp.height])}
       d=SC.docs[id]={pdf,sz}}
@@ -1251,7 +1295,9 @@ async function showDoc(id){
     if(SC.shown!==id)return;
     SC.cur={id,d,z:POS[id]?.z||1};build();$('outl').hidden=true;setTimeout(pgInfo,50);
     const v=$('view'),q=POS[id]||{};if(HM())toPage(q.p||0,false);else if(q.m==='h'&&q.p!=null)goPage(q.p);else v.scrollTop=(q.f||0)*v.scrollHeight;
-  }catch(e){if(SC.shown===id)emptyView('Δεν άνοιξε αυτό το pdf. Δοκίμασε να το προσθέσεις ξανά.')}
+  }catch(e){if(SC.shown!==id)return;
+    if(e&&e.perm){emptyView('Το βιβλίο είναι στον φάκελο «'+esc(FS.root.name)+'». Η συσκευή ζητά άδεια για να τον διαβάσει η εφαρμογή.');const b=$('emptyb');if(b){b.textContent='Επίτρεψε πρόσβαση στον φάκελο';b.onclick=async()=>{if(await fsAllow())showDoc(id)}}}
+    else emptyView(isF(id)?'Δεν βρέθηκε αυτό το pdf στον φάκελο. Ίσως μετακινήθηκε ή μετονομάστηκε: πάτα ⟳ στη Βιβλιοθήκη για να ξαναδιαβαστεί ο φάκελος.':'Δεν άνοιξε αυτό το pdf. Δοκίμασε να το προσθέσεις ξανά.')}
 }
 function build(){
   const c=SC.cur,v=$('view'),hm=HM(),W=(v.clientWidth-12)*c.z,VW=v.clientWidth-12,VH=v.clientHeight-12;
@@ -1310,7 +1356,7 @@ function openDoc(id){
 function closeDocMem(id){const d=SC.docs[id];if(d){try{d.pdf.destroy()}catch(e){}delete SC.docs[id]}}
 function closeTab(id){const i=cfg.tabs.indexOf(id);if(i<0)return;if(id===SC.shown)keepPos();cfg.tabs.splice(i,1);closeDocMem(id);
   if(cfg.tab===id)cfg.tab=cfg.tabs[Math.min(i,cfg.tabs.length-1)]||null;save();drawTabs();if(SC.shown!==cfg.tab)showDoc(cfg.tab)}
-function openLib(){scoreInit();drawColl();try{$('lib').showModal()}catch(e){$('lib').setAttribute('open','')}}
+function openLib(){scoreInit();drawColl();drawFolder();try{$('lib').showModal()}catch(e){$('lib').setAttribute('open','')}}
 $('bkb').onclick=e=>{e.stopPropagation();bkOpen($('bkp').hidden)};
 $('bklib').onclick=()=>{bkOpen(false);openLib()};
 document.addEventListener('pointerdown',e=>{if(!$('bkp').hidden&&!e.target.closest('#bkp,#bkb'))bkOpen(false)});
@@ -1352,12 +1398,12 @@ async function incoming(){
 const colls=()=>Array.isArray(cfg.coll)?cfg.coll:(cfg.coll=[]);
 const cmsg=t=>{$('cmsg').textContent=t};
 function drawColl(){const L=colls(),same=c=>c.tabs.join()===cfg.tabs.join();
-  $('clist').innerHTML=L.length?L.map((c,i)=>{const k=c.tabs.filter(id=>SC.meta[id]).length,act=c.n===cfg.collAct;
+  $('clist').innerHTML=L.length?L.map((c,i)=>{const k=c.tabs.filter(hasBook).length,act=c.n===cfg.collAct;
     return `<div class="row crow${act?' act':''}" data-ci="${i}"><span class="st">${esc(c.n)}<br><small style="color:var(--mute)">${k} ${k===1?'βιβλίο':'βιβλία'}${act?(same(c)?' · ανοιχτή':' · ανοιχτή, με αλλαγές'):''}</small></span>
     <button class="btn pri" data-co="${i}">Άνοιγμα</button><button class="btn" data-cu="${i}" title="Βάλε σε αυτή τα βιβλία που έχεις τώρα ανοιχτά" aria-label="Ενημέρωση με τα ανοιχτά βιβλία">⟳</button><button class="btn" data-cr="${i}" aria-label="Μετονομασία">✎</button><button class="btn" data-cd="${i}" aria-label="Διαγραφή συλλογής">✕</button></div>`}).join('')
     :'<p class="libn">Δεν έχεις αποθηκεύσει ακόμα συλλογές.</p>'}
 function openColl(i){const c=colls()[i];if(!c)return;keepPos();
-  const tabs=c.tabs.filter(id=>SC.meta[id]);if(!tabs.length){cmsg('Τα βιβλία αυτής της συλλογής έχουν διαγραφεί.');return}
+  const tabs=c.tabs.filter(hasBook);if(!tabs.length){cmsg('Τα βιβλία αυτής της συλλογής έχουν διαγραφεί.');return}
   for(const id of cfg.tabs)if(!tabs.includes(id))closeDocMem(id);
   cfg.tabs=tabs;cfg.tab=tabs.includes(c.tab)?c.tab:tabs[0];cfg.collAct=c.n;save();drawTabs();SC.shown=undefined;showDoc(cfg.tab);
   try{$('lib').close()}catch(e){}if(!cfg.score)enterScore()}
@@ -1382,9 +1428,9 @@ $('clist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(d.cd!=null){if(d.sure!=='1'){d.sure='1';b.textContent='Διαγραφή;';setTimeout(()=>{if(b.isConnected){d.sure='';b.textContent='✕'}},3000);return}
     const i=+d.cd;if(cfg.collAct===L[i].n)delete cfg.collAct;L.splice(i,1);save();drawColl();cmsg('Η συλλογή διαγράφηκε. Τα βιβλία έμειναν στη βιβλιοθήκη.')}});
 // "Add to…": put a book into one of the collections (or a new one) without opening it
-function addToPanel(id,btn){const old=$('plist').querySelector('.addto');const same=old&&old.dataset.for===id;if(old){old.remove();$('plist').querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-expanded','false'))}if(same)return;
+function addToPanel(id,btn){const old=$('lib').querySelector('.addto');const same=old&&old.dataset.for===id;if(old){old.remove();$('lib').querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-expanded','false'))}if(same)return;
   const L=Array.isArray(cfg.coll)?cfg.coll:(cfg.coll=[]),p=document.createElement('div');p.className='addto';p.dataset.for=id;
-  p.innerHTML=`<p>Πρόσθεσε το «${esc(SC.meta[id].name)}» σε:</p><div class="atc">${L.map((c,i)=>`<button data-ac="${i}" class="${c.tabs.includes(id)?'on':''}">${c.tabs.includes(id)?'✓ ':''}${esc(c.n)}</button>`).join('')||'<small>Δεν έχεις ακόμα συλλογές.</small>'}</div>
+  p.innerHTML=`<p>Πρόσθεσε το «${esc(bookName(id))}» σε:</p><div class="atc">${L.map((c,i)=>`<button data-ac="${i}" class="${c.tabs.includes(id)?'on':''}">${c.tabs.includes(id)?'✓ ':''}${esc(c.n)}</button>`).join('')||'<small>Δεν έχεις ακόμα συλλογές.</small>'}</div>
     <div class="csave"><input type="text" maxlength="40" placeholder="Νέα συλλογή" aria-label="Όνομα νέας συλλογής"><button class="btn pri" data-anew>Δημιουργία</button></div><p class="atm"></p>`;
   btn.closest('.row').after(p);btn.setAttribute('aria-expanded','true');
   const msg=t=>p.querySelector('.atm').textContent=t;
@@ -1392,12 +1438,21 @@ function addToPanel(id,btn){const old=$('plist').querySelector('.addto');const s
     if(b.dataset.ac!=null){const c=L[+b.dataset.ac];if(c.tabs.includes(id)){c.tabs=c.tabs.filter(x=>x!==id);if(c.tab===id)c.tab=c.tabs[0]||null;b.classList.remove('on');b.textContent=c.n;msg('Αφαιρέθηκε από τη συλλογή «'+c.n+'».')}
       else{c.tabs.push(id);if(!c.tab)c.tab=id;b.classList.add('on');b.textContent='✓ '+c.n;msg('Προστέθηκε στη συλλογή «'+c.n+'».')}save();drawColl();refreshLibNote(id)}
     else if(b.hasAttribute('data-anew')){const inp=p.querySelector('input'),n=inp.value.trim();if(!n){msg('Γράψε ένα όνομα.');inp.focus();return}
-      let c=L.find(x=>x.n===n);if(c){if(!c.tabs.includes(id))c.tabs.push(id)}else{c={n,tabs:[id],tab:id};L.push(c)}save();drawColl();const keep=id;p.remove();drawLib();
-      const nb=$('plist').querySelector(`[data-a="${keep}"]`);if(nb){addToPanel(keep,nb);$('plist').querySelector('.addto .atm').textContent='Φτιάχτηκε η συλλογή «'+n+'» με αυτό το βιβλίο.'}}});
+      let c=L.find(x=>x.n===n);if(c){if(!c.tabs.includes(id))c.tabs.push(id)}else{c={n,tabs:[id],tab:id};L.push(c)}save();drawColl();const keep=id;p.remove();drawLib();drawFolder();
+      const nb=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===keep);if(nb){addToPanel(keep,nb);$('lib').querySelector('.addto .atm').textContent='Φτιάχτηκε η συλλογή «'+n+'» με αυτό το βιβλίο.'}}});
   p.querySelector('input').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();p.querySelector('[data-anew]').click()}}}
-function refreshLibNote(id){const L=cfg.coll||[],row=$('plist').querySelector(`[data-a="${id}"]`)?.closest('.row');if(!row)return;const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);
+function refreshLibNote(id){const L=cfg.coll||[],row=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===id)?.closest('.row');if(!row)return;const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);
+  if(isF(id)){const f=FS.all.find(x=>x.id===id);row.querySelector('small').textContent=[FS.q&&f?.dir?f.dir.replace(/\//g,' › '):'',inC.join(', ')].filter(Boolean).join(' · ');return}
   row.querySelector('small').textContent=(SC.meta[id].size/1048576).toFixed(1)+' MB'+(inC.length?' · '+inC.join(', '):'')}
 $('plist').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){addToPanel(a.dataset.a,a);return}});
+$('fold').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.fs==='link')fsLink();else if(b.dataset.fs==='allow')fsAllow();else if(b.dataset.fs==='rescan')fsScan();
+  else if(b.dataset.fs==='unlink'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Αποσύνδεση;';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='✕'}},3000);return}
+    FS.root=null;FS.tree=null;FS.all=[];FS.ok=false;sdel('s','folder');drawFolder()}
+  else if(b.dataset.dir!=null){FS.cwd.push(+b.dataset.dir);drawFolder();$('fold').querySelector('.flist')?.scrollTo(0,0)}
+  else if(b.dataset.cd!=null){FS.cwd=FS.cwd.slice(0,+b.dataset.cd+1);drawFolder()}
+  else if(b.dataset.o){$('lib').close();openDoc(b.dataset.o)}
+  else if(b.dataset.a){addToPanel(b.dataset.a,b)}});
 $('plist').addEventListener('click',e=>{const o=e.target.dataset?.o,d=e.target.dataset?.d;
   if(o){$('lib').close();openDoc(o)}
   if(d){if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Διαγραφή;';return}
