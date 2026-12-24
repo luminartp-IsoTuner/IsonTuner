@@ -1232,9 +1232,11 @@ const fid=(r,path)=>'f:'+(r.k?r.k+'|':'')+path;
 const fparse=id=>{const x=id.slice(2),b=x.indexOf('|');return b>=0&&!x.slice(0,b).includes('/')?{k:x.slice(0,b),path:x.slice(b+1)}:{k:'',path:x}};
 const froot=id=>{const {k}=fparse(id);return FS.roots.find(r=>r.k===k)};
 const fall=()=>FS.roots.flatMap(r=>r.all||[]);
-const fsSave=()=>sput('s','folders',FS.roots.map(r=>({k:r.k,h:r.h}))).catch(()=>{});
-async function fsLoad(){if(!('showDirectoryPicker' in window))return;try{let arr=(await sget('s','folders'))||[];const old=await sget('s','folder');
-    if(old&&old.queryPermission&&!arr.some(r=>r.k==='')){arr=[{k:'',h:old},...arr];await sput('s','folders',arr);sdel('s','folder')}
+const FKEY='x:folders';const fsSave=()=>sput('s',FKEY,FS.roots.map(r=>({k:r.k,h:r.h}))).catch(()=>{});
+async function fsLoad(){if(!('showDirectoryPicker' in window))return;try{let arr=await sget('s',FKEY);
+    // recover folders saved by the earlier versions (their keys were renamed by the sound-store tidy-up)
+    if(!arr){arr=(await sget('s','0:folders'))||(await sget('s','folders'))||[];for(const k of['0:folder','folder']){const old=await sget('s',k);if(old&&old.queryPermission&&!arr.some(r=>r.k===''))arr=[{k:'',h:old},...arr]}
+      if(arr.length){await sput('s',FKEY,arr)}for(const k of['0:folders','folders','0:folder','folder'])sdel('s',k)}
     FS.roots=arr.filter(r=>r&&r.h&&r.h.queryPermission).map(r=>({k:r.k,h:r.h,ok:false,tree:null,all:[]}));
     for(const r of FS.roots){r.ok=(await r.h.queryPermission({mode:'read'}))==='granted';if(r.ok)await fsScan(r,true)}}catch(e){}}
 async function fsScan(r,quiet){r.busy=true;if(!quiet)drawFolder();const all=[];
