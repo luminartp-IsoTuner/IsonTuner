@@ -68,15 +68,35 @@ body.mini .k::after{inset:3px;border-radius:7px}
 .ohd label{display:flex;align-items:center;gap:6px;font-size:15px;flex:1}
 .ohd input{width:84px;min-height:40px;font-size:16px;border:1px solid var(--keyb);border-radius:9px;background:var(--key);padding:0 8px}
 .ohd .btn{min-height:40px}
+.obody{flex:1;min-height:0;display:flex}
 .olist{flex:1;overflow:auto;padding:6px 0}
+.oscr{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border-left:1px solid var(--keyb)}
+.oscn{font:600 15px/1 "Noto Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold);min-height:18px}
+#pgsl{flex:1;writing-mode:vertical-lr;width:40px;accent-color:var(--red);cursor:pointer}
 .olist button{display:block;width:100%;text-align:start;border:0;background:none;padding:10px 14px;font-size:15px;line-height:1.3;color:var(--ink);cursor:pointer}
 .olist button:hover,.olist button:focus-visible{background:var(--key)}
 .olist .none{padding:12px 14px;color:var(--mute);font-size:14px}
 .lk{position:absolute;display:block;z-index:2;border-radius:2px}
 .lk:active{background:rgb(226 182 92/.35)}
-body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0}
+body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
 .tbar{display:flex;align-items:center;gap:6px;padding:6px 8px}
 .tabs{flex:1;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.bkb{flex:1;min-width:0;height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:11px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);text-align:start;cursor:pointer}
+.bkb svg{flex:none;color:var(--gold)}.bkb i{flex:none;font-style:normal;opacity:.7}
+.bkt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}.bkt small{font-size:11px;color:var(--mute)}.bkt b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkp{position:absolute;left:8px;top:54px;width:min(420px,calc(100% - 16px));max-height:min(70vh,calc(100% - 64px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--keyb);border-radius:14px;box-shadow:0 12px 36px rgb(0 0 0/.35);z-index:8;overflow:hidden}
+.bkp[hidden]{display:none}
+.bkh{display:flex;align-items:baseline;gap:8px;padding:10px 14px;border-bottom:1px solid var(--keyb)}.bkh small{color:var(--mute);font-size:12px;margin-left:auto}
+.bkl{flex:1;overflow:auto;padding:4px 0}
+.bkr{display:flex;align-items:center;gap:4px;padding:0 6px 0 2px;min-height:50px;border-bottom:1px solid color-mix(in srgb,var(--keyb) 50%,transparent);background:var(--card)}
+.bkr.act{background:color-mix(in srgb,var(--red) 22%,var(--card))}.bkr.act .bkn{color:var(--gold);font-weight:600}
+.bkr.drag{position:relative;z-index:2;box-shadow:0 6px 16px rgb(0 0 0/.3);opacity:.95}
+.bkg{flex:none;width:38px;height:46px;display:grid;place-items:center;color:var(--mute);font-size:18px;cursor:grab;touch-action:none}
+.bkn{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:start;padding:12px 6px;font-size:15px;line-height:1.25;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+.bkx{flex:none;width:42px;height:42px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;border-radius:10px}
+.bkf{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px solid var(--keyb)}
+.bkcs{display:flex;gap:6px;flex-wrap:wrap}.bkcs:empty{display:none}
+.bkcs button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font-size:13px;cursor:pointer}.bkcs button.on{border-color:var(--gold);color:var(--gold)}
 .libh{margin:6px 0 2px;font-size:16px}.libn{margin:0 0 6px;font-size:13px;color:var(--mute)}
 .csave{display:flex;gap:6px;margin:6px 0 0}.csave input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);padding:0 10px;font-size:15px}
 .cmsg{min-height:1em;margin:4px 0 8px;font-size:13px;color:var(--mute)}
@@ -128,7 +148,7 @@ body.score #full{display:none!important}
 </style>
 <div class="scv" id="score">
   <div class="tbar">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Ανοιχτές παρτιτούρες"></div>
+    <button class="bkb" id="bkb" aria-haspopup="dialog" aria-expanded="false" aria-label="Λίστα βιβλίων"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h5v18H6a2 2 0 01-2-2z"/><path d="M11 3h7a2 2 0 012 2v14a2 2 0 01-2 2h-7"/><path d="M14 7h3M14 11h3"/></svg><span class="bkt"><small id="bkc">Λίστα βιβλίων</small><b id="bkn">—</b></span><i aria-hidden="true">▾</i></button>
     <button class="ib pgb" id="pgb" aria-label="Σελιδοδείκτες και μετάβαση σε σελίδα" title="Σελιδοδείκτες">σελ. <b id="pgn">–</b></button>
     <button class="ib" id="pmb" aria-label="Κάθετες ή οριζόντιες σελίδες" title="Κάθετα / οριζόντια">⇵</button>
     <button class="ib" id="libb" aria-label="Βιβλιοθήκη παρτιτουρών" title="Βιβλιοθήκη">☰</button>
@@ -136,10 +156,15 @@ body.score #full{display:none!important}
     <button class="ib" id="zin" aria-label="Μεγέθυνση">⊕</button>
     <button class="ib" id="scx" aria-label="Κλείσιμο παρτιτούρας" title="Κλείσιμο παρτιτούρας">✕</button>
   </div>
+  <div class="bkp" id="bkp" hidden role="dialog" aria-label="Λίστα βιβλίων">
+    <div class="bkh"><b>Ανοιχτά βιβλία</b><small id="bkcol"></small></div>
+    <div class="bkl" id="bkl"></div>
+    <div class="bkf"><div class="bkcs" id="bkcs"></div><button class="btn" id="bklib">Βιβλιοθήκη και συλλογές</button></div>
+  </div>
   <div class="vwrap"><div class="view" id="view"><div class="pages" id="pages"></div></div>
   <div class="outl" id="outl" hidden>
     <div class="ohd"><label>Σελίδα <input type="number" id="pgno" min="1" inputmode="numeric"></label><button class="btn pri" id="pggo">Μετάβαση</button><button class="ib" id="outx" aria-label="Κλείσιμο">✕</button></div>
-    <div class="olist" id="olist"></div>
+    <div class="obody"><div class="olist" id="olist"></div><div class="oscr"><span class="oscn" id="oscn">1</span><input type="range" id="pgsl" min="1" max="1" step="1" value="1" aria-label="Κύλιση σε σελίδα"></div></div>
   </div></div>
   <div class="grip" id="grip" role="separator" aria-label="Σύρε για να αλλάξεις το μέγεθος της παρτιτούρας και των πλήκτρων"><i></i></div>
 </div>
@@ -153,7 +178,6 @@ body.score #full{display:none!important}
     <div class="csave"><input type="text" id="cname" placeholder="Όνομα συλλογής" maxlength="40" enterkeyhint="done"><button class="btn pri" id="csv">Αποθήκευση</button></div>
     <p class="cmsg" id="cmsg"></p>
     <h3 class="libh">Βιβλία</h3>
-    <p class="libn">Έως 12 ανοιχτά μαζί.</p>
     <label class="btn pri" style="width:100%;margin:6px 0 10px">Προσθήκη pdf<input type="file" id="padd" accept="application/pdf,.pdf" multiple></label>
     <div id="plist"></div>
   </div>
@@ -208,7 +232,7 @@ body.vzc .viz{height:92px}body.vzc .vzs{width:40px;height:88px}body.vzc .vzn b{f
   <div class="seg3" id="seg3" role="group" aria-label="Βήμα μετατόπισης σε μόρια"><button data-st="0.5" aria-label="Βήμα μισό μόριο">½</button><button data-st="1" aria-label="Βήμα ένα μόριο">1</button><button data-st="6" aria-label="Βήμα έξι μόρια">6</button></div>
   <span class="sp"><button class="logo" id="logob" aria-label="Σχετικά με το IsoTuner"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmciIGN4PSI1MCUiIGN5PSIzOCUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzlhMjIzNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVhMGYxYiIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmM2QyN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOTk1MmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDwhLS0gb3JuYW1lbnRhbCBkb3VibGUgcmluZyAtLT4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii45Ii8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxODIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuNiIvPgogIDwhLS0gc291bmQgYXJjcyAtLT4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMzM4IDIxNCBxMjIgNDIgMCA4NCIgc3Ryb2tlLXdpZHRoPSIxMiIgb3BhY2l0eT0iLjk1Ii8+CiAgICA8cGF0aCBkPSJNMzY4IDE5MCBxMzYgNjYgMCAxMzIiIHN0cm9rZS13aWR0aD0iMTAiIG9wYWNpdHk9Ii43Ii8+CiAgICA8cGF0aCBkPSJNMTc0IDIxNCBxLTIyIDQyIDAgODQiIHN0cm9rZS13aWR0aD0iMTIiIG9wYWNpdHk9Ii45NSIvPgogICAgPHBhdGggZD0iTTE0NCAxOTAgcS0zNiA2NiAwIDEzMiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjciLz4KICA8L2c+CiAgPCEtLSB0aGUgaXNvbiBuZXVtZTogYSBjYWxsaWdyYXBoaWMgc3Ryb2tlLCBoZWF2eSBhdCB0aGUgc3RhcnQgYW5kIHRhcGVyaW5nLCBzbGlnaHRseSBhcmNoZWQgLS0+CiAgPHBhdGggZD0iTTE3OCAyNzAgQzIwMCAyMzYgMjUyIDIzMCAzMDAgMjQwIEMzMTggMjQ0IDMzMCAyNTAgMzM2IDI1OCBDMzIwIDI1NCAyOTggMjUyIDI3NiAyNTQgQzIzOCAyNTggMjA4IDI2OCAxOTAgMjgyIEMxODIgMjg4IDE3MiAyODAgMTc4IDI3MCBaIiBmaWxsPSJ1cmwoI2dvbGQpIi8+Cjwvc3ZnPgo=" width="32" height="32"  alt="" style="display:block;flex:none"><span>IsoTuner</span></button></span>
   <button class="ib" id="gear" aria-label="Ρυθμίσεις">⚙</button>
-  <button class="vstep v2" data-vs="-1" aria-label="Ένταση μείον 10%">−</button><input type="range" id="vol2" min="0" max="1.5" step="0.01" value="1" aria-label="Ένταση"><button class="vstep v2" data-vs="1" aria-label="Ένταση συν 10%">+</button><b class="volv" id="vol2v" aria-hidden="true">100%</b>
+  <button class="vstep v2" data-vs="-1" aria-label="Ένταση μείον 5%">−</button><input type="range" id="vol2" min="0" max="1.5" step="0.01" value="1" aria-label="Ένταση"><button class="vstep v2" data-vs="1" aria-label="Ένταση συν 5%">+</button><b class="volv" id="vol2v" aria-hidden="true">100%</b>
   <select id="pre3" aria-label="Σετ ήχων"></select>
   <button class="ib" id="vox2" aria-label="Εναλλαγή ανδρικής ή γυναικείας φωνής">Ανδ</button>
   <button class="ib" id="mq" aria-label="Μετρονόμος έναρξη ή στοπ" title="Μετρονόμος">♩</button>
@@ -375,7 +399,7 @@ body.edit .k{border-style:dashed}
 .vstep.v2{display:none;width:34px;height:34px;font-size:19px}body.score .vstep.v2,body.mini:not(.score) .vstep.v2{display:inline-flex}
 .bot span{font-size:14px;color:var(--mute);width:56px}
 </style>
-<div class="bot"><div class="vgrp"><span aria-hidden="true" style="width:auto;display:flex"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z"/><path d="M13 7a4 4 0 0 1 0 6M15.5 5a7 7 0 0 1 0 10"/></svg></span><button class="vstep" data-vs="-1" aria-label="Ένταση μείον 10%">−</button><input type="range" id="vol" min="0" max="1.5" step="0.01" value="1" aria-label="Ένταση"><button class="vstep" data-vs="1" aria-label="Ένταση συν 10%">+</button><b class="volv" id="volv" aria-hidden="true">100%</b></div><button class="mchip" id="mchip" aria-label="Μετρονόμος">♩ <b id="mbpm">72</b></button><button class="mchip" id="scb" aria-label="Παρτιτούρα" title="Παρτιτούρα" style="min-width:44px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M8 10h5M8 13h5"/></svg></button><button class="mchip" id="prb" aria-label="Άσκηση φωνής: κουρδιστήρι και ηχογράφηση" title="Άσκηση φωνής" style="min-width:44px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 9a6 6 0 0 0 12 0M10 15v3M7 18h6"/></svg></button></div>
+<div class="bot"><div class="vgrp"><span aria-hidden="true" style="width:auto;display:flex"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z"/><path d="M13 7a4 4 0 0 1 0 6M15.5 5a7 7 0 0 1 0 10"/></svg></span><button class="vstep" data-vs="-1" aria-label="Ένταση μείον 5%">−</button><input type="range" id="vol" min="0" max="1.5" step="0.01" value="1" aria-label="Ένταση"><button class="vstep" data-vs="1" aria-label="Ένταση συν 5%">+</button><b class="volv" id="volv" aria-hidden="true">100%</b></div><button class="mchip" id="mchip" aria-label="Μετρονόμος">♩ <b id="mbpm">72</b></button><button class="mchip" id="scb" aria-label="Παρτιτούρα" title="Παρτιτούρα" style="min-width:44px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M8 10h5M8 13h5"/></svg></button><button class="mchip" id="prb" aria-label="Άσκηση φωνής: κουρδιστήρι και ηχογράφηση" title="Άσκηση φωνής" style="min-width:44px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 9a6 6 0 0 0 12 0M10 15v3M7 18h6"/></svg></button></div>
 
 
 <style>
@@ -661,8 +685,8 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <h3 id="h-pdf">Παρτιτούρες</h3>
     <ul>
       <li>Το εικονίδιο σελίδας ανοίγει την παρτιτούρα πάνω, με τα πλήκτρα από κάτω. Από το ☰ προσθέτεις pdf, που μένουν αποθηκευμένα στη συσκευή.</li>
-      <li>Έως 12 pdf ανοίγουν μαζί ως καρτέλες, και κάθε καρτέλα θυμάται πού είχες μείνει.</li>
-      <li><b>Συλλογές</b> (στο ☰): άνοιξε τα βιβλία που χρειάζεσαι, γράψε ένα όνομα, π.χ. «Μαθήματα», «Αναλόγιο», «Κυριακή», και πάτα «Αποθήκευση ανοιχτών». Αργότερα, με το «Άνοιγμα» ανοίγουν όλα μαζί, με τη σειρά τους και με το ίδιο βιβλίο μπροστά. Κάθε βιβλίο ανοίγει στη σελίδα όπου είχες μείνει. Για να αλλάξεις τη σειρά των βιβλίων, κράτα πατημένη μια καρτέλα για λίγο και σύρε τη δεξιά ή αριστερά (με το ποντίκι απλώς σύρε τη). Το ⟳ βάζει στη συλλογή τα βιβλία που έχεις τώρα ανοιχτά, με τη σειρά που έχουν, το ✎ τη μετονομάζει και το ✕ τη διαγράφει (τα βιβλία μένουν στη βιβλιοθήκη).</li>
+      <li>Μπορείς να έχεις ανοιχτά όσα βιβλία θέλεις, και το καθένα θυμάται πού είχες μείνει. Το κουμπί <b>Λίστα βιβλίων</b> πάνω αριστερά δείχνει ποιο διαβάζεις. Πατώντας το βλέπεις όλα τα ανοιχτά: πάτα ένα για να έρθει μπροστά, ✕ για να κλείσει, και σύρε το ⠿ για να αλλάξεις σειρά. Από κάτω αλλάζεις και συλλογή με ένα πάτημα.</li>
+      <li><b>Συλλογές</b> (στο ☰): άνοιξε τα βιβλία που χρειάζεσαι, γράψε ένα όνομα, π.χ. «Μαθήματα», «Αναλόγιο», «Κυριακή», και πάτα «Αποθήκευση ανοιχτών». Αργότερα, με το «Άνοιγμα» ανοίγουν όλα μαζί, με τη σειρά τους και με το ίδιο βιβλίο μπροστά. Κάθε βιβλίο ανοίγει στη σελίδα όπου είχες μείνει. Για να αλλάξεις τη σειρά των βιβλίων, σύρε το ⠿ στη Λίστα βιβλίων. Το ⟳ βάζει στη συλλογή τα βιβλία που έχεις τώρα ανοιχτά, με τη σειρά που έχουν, το ✎ τη μετονομάζει και το ✕ τη διαγράφει (τα βιβλία μένουν στη βιβλιοθήκη).</li>
       <li>Μεγέθυνση με τα ⊖ ⊕ ή με δύο δάχτυλα.</li>
       <li>Το κουμπί <b>σελ.</b> δείχνει σε ποια σελίδα είσαι. Αν το πατήσεις, ανοίγουν οι σελιδοδείκτες του βιβλίου: πατάς έναν τίτλο και πας κατευθείαν εκεί, ή γράφεις αριθμό σελίδας. Οι σύνδεσμοι μέσα στις σελίδες λειτουργούν, π.χ. από τα περιεχόμενα στον κανόνα. Οι εξωτερικοί ανοίγουν στον browser.</li>
       <li>Γύρισμα σελίδας: πάτημα στο κάτω μέρος για επόμενη, στο πάνω μέρος για προηγούμενη. Πεντάλ ή τηλεχειριστήριο Bluetooth δουλεύει μόνο του (PageDown/PageUp ή βέλη).</li>
@@ -1109,9 +1133,9 @@ $('pre').onchange=e=>setPreset(+e.target.value);$('pre3').onchange=e=>setPreset(
 $('pname').oninput=e=>{if(LOCKED(cfg.preset))return;cfg.pnames[cfg.preset]=e.target.value.trim()||'Ήχος '+(cfg.preset+1);save();drawPresets(true)};
 $('mono').onchange=e=>{cfg.mono=e.target.checked;save()};
 $('vol2').oninput=e=>{$('vol').value=e.target.value;$('vol').oninput({target:$('vol')})};
-// −/+ beside the slider: 10% steps, landing on round values (30, 40, 50…)
+// −/+ beside the slider: 5% steps, landing on round values (30, 35, 40…)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vs]');if(!b)return;const d=+b.dataset.vs,v=Math.round(cfg.vol*100);
-  const n=d>0?Math.min(150,Math.floor(v/10+1e-6)*10+10):Math.max(0,Math.ceil(v/10-1e-6)*10-10);$('vol').value=n/100;$('vol').oninput({target:$('vol')})});
+  const n=d>0?Math.min(150,Math.floor(v/5+1e-6)*5+5):Math.max(0,Math.ceil(v/5-1e-6)*5-5);$('vol').value=n/100;$('vol').oninput({target:$('vol')})});
 function paintVol(){const t=Math.round(cfg.vol*100)+'%';$('volv').textContent=t;$('vol2v').textContent=t;$('vol').setAttribute('aria-valuetext',t);$('vol2').setAttribute('aria-valuetext',t)}
 $('vol').oninput=e=>{cfg.vol=+e.target.value;$('vol2').value=cfg.vol;paintVol();if(master)master.gain.setTargetAtTime(cfg.vol,ctx.currentTime,0.02);save()};
 for(const k of['ga','zo','base'])$(k).onchange=e=>{cfg[k]=+e.target.value;save();drawSlots();showCfg();
@@ -1185,10 +1209,17 @@ function pdfjs(){if(!pdfP)pdfP=new Promise((res,rej)=>{const t=document.createEl
 async function scoreInit(){if(SC.ready)return;SC.ready=true;for(const[k,v]of await sall('pm'))SC.meta[k]=v;
   cfg.tabs=(cfg.tabs||[]).filter(id=>SC.meta[id]);if(!SC.meta[cfg.tab])cfg.tab=cfg.tabs[0]||null;drawTabs();drawLib()}
 async function scoreShow(){await scoreInit();if(SC.shown!==cfg.tab)showDoc(cfg.tab)}
-function drawTabs(){
-  $('tabs').innerHTML=cfg.tabs.map(id=>`<div class="tab${id===cfg.tab?' act':''}" role="tab" aria-selected="${id===cfg.tab}" data-t="${id}"><span>${esc(SC.meta[id]?.name||'pdf')}</span><b data-x="${id}" role="button" aria-label="Κλείσιμο καρτέλας">✕</b></div>`).join('');
-  $('tabs').querySelector('.act')?.scrollIntoView({inline:'nearest',block:'nearest'});
-}
+function drawTabs(){const n=cfg.tabs.length;
+  $('bkn').textContent=cfg.tab?(SC.meta[cfg.tab]?.name||'pdf'):'Κανένα ανοιχτό βιβλίο';
+  $('bkc').textContent='Λίστα βιβλίων'+(n?' · '+n:'')+(cfg.collAct?' · '+cfg.collAct:'');
+  if(!$('bkp').hidden)drawBk()}
+function drawBk(){const L=Array.isArray(cfg.coll)?cfg.coll:[];
+  $('bkcol').textContent=cfg.collAct?'συλλογή «'+cfg.collAct+'»':'';
+  $('bkl').innerHTML=cfg.tabs.length?cfg.tabs.map(id=>`<div class="bkr${id===cfg.tab?' act':''}" data-t="${id}"><span class="bkg" aria-label="Σύρε για αλλαγή σειράς" title="Σύρε για αλλαγή σειράς">⠿</span><button class="bkn">${esc(SC.meta[id]?.name||'pdf')}</button><button class="bkx" data-x="${id}" aria-label="Κλείσιμο βιβλίου">✕</button></div>`).join('')
+    :'<p style="padding:10px 14px;margin:0;color:var(--mute);font-size:14px">Δεν έχεις ανοιχτά βιβλία. Άνοιξε από τη βιβλιοθήκη ή μια συλλογή.</p>';
+  $('bkcs').innerHTML=L.map((c,i)=>`<button data-ci="${i}" class="${c.n===cfg.collAct?'on':''}">${esc(c.n)}</button>`).join('');
+  $('bkl').querySelector('.act')?.scrollIntoView({block:'nearest'})}
+function bkOpen(on){$('bkp').hidden=!on;$('bkb').setAttribute('aria-expanded',on);if(on){$('outl').hidden=true;drawBk()}}
 function drawLib(){
   const ids=Object.keys(SC.meta).sort((a,b)=>(SC.meta[a].name||'').localeCompare(SC.meta[b].name||'','el'));
   $('plist').innerHTML=ids.length?ids.map(id=>`<div class="row"><span class="st" style="color:inherit;font-size:15px">${esc(SC.meta[id].name)}<br><small style="color:var(--mute)">${(SC.meta[id].size/1048576).toFixed(1)} MB</small></span>
@@ -1208,6 +1239,8 @@ async function showDoc(id){
       const pdf=await lib.getDocument({data:new Uint8Array(ab)}).promise;const sz=[];
       for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const vp=p.getViewport({scale:1});sz.push([vp.width,vp.height])}
       d=SC.docs[id]={pdf,sz}}
+    // any number of books can be open; only the last few read stay loaded in memory
+    SC.lru=[id,...(SC.lru||[]).filter(x=>x!==id)];for(const x of SC.lru.splice(4))if(x!==id)closeDocMem(x);
     if(SC.shown!==id)return;
     SC.cur={id,d,z:POS[id]?.z||1};build();$('outl').hidden=true;setTimeout(pgInfo,50);
     const v=$('view'),q=POS[id]||{};if(HM())toPage(q.p||0,false);else if(q.m==='h'&&q.p!=null)goPage(q.p);else v.scrollTop=(q.f||0)*v.scrollHeight;
@@ -1255,7 +1288,8 @@ function curPage(){const v=$('view'),ps=$('pages').children;
   if(HM()&&ps.length){const x=v.scrollLeft+v.clientWidth/2;let b=0,bd=1e9;for(let i=0;i<ps.length;i++){const p=ps[i],d=Math.abs(p.offsetLeft+p.offsetWidth/2-x);if(d<bd){bd=d;b=i}}return b}
   const y=v.scrollTop+v.clientHeight*0.3;let i=0;for(;i<ps.length;i++)if(ps[i].offsetTop+ps[i].offsetHeight>y)break;return Math.min(i,ps.length-1)}
 function pgInfo(){if(!SC.cur){$('pgn').textContent='–';return}$('pgn').textContent=(curPage()+1)+'/'+SC.cur.d.sz.length}
-async function openOutline(){if(!SC.cur)return;const d=SC.cur.d;$('outl').hidden=false;$('pgno').max=d.sz.length;$('pgno').value=curPage()+1;$('pgno').placeholder='1–'+d.sz.length;
+async function openOutline(){if(!SC.cur)return;const d=SC.cur.d;bkOpen(false);$('outl').hidden=false;$('pgno').max=d.sz.length;$('pgno').value=curPage()+1;$('pgno').placeholder='1–'+d.sz.length;
+  $('pgsl').max=d.sz.length;$('pgsl').value=curPage()+1;$('oscn').textContent=(curPage()+1)+'/'+d.sz.length;
   if(!d.outline){$('olist').innerHTML='<div class="none">Φόρτωση…</div>';let o=null;try{o=await d.pdf.getOutline()}catch(e){}
     const items=[];const walk=(arr,dep)=>{for(const it of arr||[]){items.push({t:it.title||'—',dest:it.dest,url:it.url,dep});if(dep<6)walk(it.items,dep+1)}};walk(o,0);d.outline=items}
   const it=d.outline;$('olist').innerHTML=it.length?it.map((x,i)=>`<button data-oi="${i}" style="padding-left:${14+x.dep*18}px${x.dep?'':';font-weight:600'}"></button>`).join(''):'<div class="none">Αυτό το pdf δεν έχει σελιδοδείκτες. Πληκτρολόγησε αριθμό σελίδας για μετάβαση.</div>';
@@ -1263,35 +1297,27 @@ async function openOutline(){if(!SC.cur)return;const d=SC.cur.d;$('outl').hidden
 function relayout(){const v=$('view');if(HM()){const i=curPage();build();toPage(i,false);return}const f=v.scrollHeight?v.scrollTop/v.scrollHeight:0;build();v.scrollTop=f*v.scrollHeight}
 function setZoom(z){if(!SC.cur)return;SC.cur.z=Math.max(0.4,Math.min(4,z));relayout();keepPos()}
 function openDoc(id){
-  if(!cfg.tabs.includes(id)){cfg.tabs.push(id);while(cfg.tabs.length>12){const o=cfg.tabs.find(x=>x!==id);cfg.tabs=cfg.tabs.filter(x=>x!==o);closeDocMem(o)}}
+  if(!cfg.tabs.includes(id))cfg.tabs.push(id);
   cfg.tab=id;save();drawTabs();showDoc(id);
 }
 function closeDocMem(id){const d=SC.docs[id];if(d){try{d.pdf.destroy()}catch(e){}delete SC.docs[id]}}
 function closeTab(id){const i=cfg.tabs.indexOf(id);if(i<0)return;if(id===SC.shown)keepPos();cfg.tabs.splice(i,1);closeDocMem(id);
   if(cfg.tab===id)cfg.tab=cfg.tabs[Math.min(i,cfg.tabs.length-1)]||null;save();drawTabs();if(SC.shown!==cfg.tab)showDoc(cfg.tab)}
 function openLib(){scoreInit();drawColl();try{$('lib').showModal()}catch(e){$('lib').setAttribute('open','')}}
-// reorder tabs: hold a tab (touch) or drag it (mouse) left or right
-(()=>{const T=$('tabs');let st=null;
-  const begin=()=>{st.on=true;st.t.classList.add('drag');try{T.setPointerCapture(st.pid)}catch(e){}try{navigator.vibrate?.(15)}catch(e){}};
-  T.addEventListener('pointerdown',e=>{const t=e.target.closest('.tab');if(!t||e.target.closest('[data-x]')||e.button>0)return;
-    st={t,id:t.dataset.t,x0:e.clientX,y0:e.clientY,s0:T.scrollLeft,pid:e.pointerId,on:false,mouse:e.pointerType==='mouse'};
-    if(!st.mouse)st.timer=setTimeout(()=>{if(st&&!st.on)begin()},380)});
-  T.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.pid)return;const dx=e.clientX-st.x0;
-    if(!st.on){if(Math.abs(dx)>8||Math.abs(e.clientY-st.y0)>8){if(st.mouse&&Math.abs(dx)>8)begin();else{clearTimeout(st.timer);st=null;return}}else return}
-    const r=T.getBoundingClientRect();if(e.clientX<r.left+28)T.scrollLeft-=10;else if(e.clientX>r.right-28)T.scrollLeft+=10;
-    st.t.style.transform=`translateX(${dx+T.scrollLeft-st.s0}px)`;st.lx=e.clientX});
-  const end=()=>{if(!st)return;clearTimeout(st.timer);
-    if(st.on){const x=st.lx??st.x0,others=[...T.children].filter(c=>c!==st.t);
-      let i=others.findIndex(c=>{const r=c.getBoundingClientRect();return x<r.left+r.width/2});if(i<0)i=others.length;
-      const ids=others.map(c=>c.dataset.t);ids.splice(i,0,st.id);const moved=ids.join()!==cfg.tabs.join();cfg.tabs=ids;save();drawTabs();T._noclick=Date.now();
-      if(moved&&$('lib').open)drawColl()}
-    st=null};
-  T.addEventListener('pointerup',end);T.addEventListener('pointercancel',end);
-  T.addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false});
-  T.addEventListener('contextmenu',e=>{if(e.target.closest('.tab'))e.preventDefault()});
-})();
-$('tabs').addEventListener('click',e=>{if(Date.now()-($('tabs')._noclick||0)<400)return;const x=e.target.closest('[data-x]');if(x){closeTab(x.dataset.x);return}
-  const t=e.target.closest('[data-t]');if(t&&t.dataset.t!==cfg.tab){cfg.tab=t.dataset.t;save();drawTabs();showDoc(cfg.tab)}});
+$('bkb').onclick=e=>{e.stopPropagation();bkOpen($('bkp').hidden)};
+$('bklib').onclick=()=>{bkOpen(false);openLib()};
+document.addEventListener('pointerdown',e=>{if(!$('bkp').hidden&&!e.target.closest('#bkp,#bkb'))bkOpen(false)});
+$('bkcs').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b){openColl(+b.dataset.ci);drawBk()}});
+$('bkl').addEventListener('click',e=>{if(Date.now()-($('bkl')._noclick||0)<400)return;const x=e.target.closest('[data-x]');if(x){closeTab(x.dataset.x);drawBk();return}
+  const r=e.target.closest('.bkn');if(!r)return;const id=r.closest('[data-t]').dataset.t;bkOpen(false);if(id!==cfg.tab){cfg.tab=id;save();drawTabs();showDoc(id)}});
+// reorder: drag the ⠿ handle up or down
+(()=>{const B=$('bkl');let st=null;
+  B.addEventListener('pointerdown',e=>{const g=e.target.closest('.bkg');if(!g)return;const r=g.closest('.bkr');e.preventDefault();B.setPointerCapture(e.pointerId);st={r,id:r.dataset.t,y0:e.clientY,pid:e.pointerId,s0:B.scrollTop};r.classList.add('drag')});
+  B.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.pid)return;const b=B.getBoundingClientRect();if(e.clientY<b.top+24)B.scrollTop-=8;else if(e.clientY>b.bottom-24)B.scrollTop+=8;
+    st.r.style.transform=`translateY(${e.clientY-st.y0+B.scrollTop-st.s0}px)`;st.ly=e.clientY});
+  const end=()=>{if(!st)return;const y=st.ly??st.y0,others=[...B.querySelectorAll('.bkr')].filter(c=>c!==st.r);let i=others.findIndex(c=>{const q=c.getBoundingClientRect();return y<q.top+q.height/2});if(i<0)i=others.length;
+    const ids=others.map(c=>c.dataset.t);ids.splice(i,0,st.id);if(ids.join()!==cfg.tabs.join()){cfg.tabs=ids;save()}B._noclick=Date.now();st=null;drawTabs();drawBk();if($('lib').open)drawColl()};
+  B.addEventListener('pointerup',end);B.addEventListener('pointercancel',end)})();
 $('libb').onclick=openLib;$('libx').onclick=()=>$('lib').close();
 $('zin').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('zout').onclick=()=>setZoom((SC.cur?.z||1)/1.25);
 const enterScore=()=>{cfg.score=true;save();layout()};
@@ -1324,7 +1350,7 @@ function drawColl(){const L=colls(),same=c=>c.tabs.join()===cfg.tabs.join();
     <button class="btn pri" data-co="${i}">Άνοιγμα</button><button class="btn" data-cu="${i}" title="Βάλε σε αυτή τα βιβλία που έχεις τώρα ανοιχτά" aria-label="Ενημέρωση με τα ανοιχτά βιβλία">⟳</button><button class="btn" data-cr="${i}" aria-label="Μετονομασία">✎</button><button class="btn" data-cd="${i}" aria-label="Διαγραφή συλλογής">✕</button></div>`}).join('')
     :'<p class="libn">Δεν έχεις αποθηκεύσει ακόμα συλλογές.</p>'}
 function openColl(i){const c=colls()[i];if(!c)return;keepPos();
-  const tabs=c.tabs.filter(id=>SC.meta[id]).slice(0,12);if(!tabs.length){cmsg('Τα βιβλία αυτής της συλλογής έχουν διαγραφεί.');return}
+  const tabs=c.tabs.filter(id=>SC.meta[id]);if(!tabs.length){cmsg('Τα βιβλία αυτής της συλλογής έχουν διαγραφεί.');return}
   for(const id of cfg.tabs)if(!tabs.includes(id))closeDocMem(id);
   cfg.tabs=tabs;cfg.tab=tabs.includes(c.tab)?c.tab:tabs[0];cfg.collAct=c.n;save();drawTabs();SC.shown=undefined;showDoc(cfg.tab);
   try{$('lib').close()}catch(e){}if(!cfg.score)enterScore()}
@@ -1354,6 +1380,8 @@ $('plist').addEventListener('click',e=>{const o=e.target.dataset?.o,d=e.target.d
     closeTab(d);delete SC.meta[d];delete POS[d];savePos();sdel('p',d);sdel('pm',d);drawLib();drawColl()}});
 let st,pt;$('view').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(keepPos,400);if(!pt)pt=setTimeout(()=>{pt=0;pgInfo()},150)},{passive:true});
 $('pgb').onclick=()=>{$('outl').hidden?openOutline():$('outl').hidden=true};
+// drag the bar: pages follow live, the number shows where you are
+{let q=0;$('pgsl').oninput=e=>{const n=+e.target.value,N=+e.target.max;$('oscn').textContent=n+'/'+N;$('pgno').value=n;cancelAnimationFrame(q);q=requestAnimationFrame(()=>goPage(n-1))}}
 $('outx').onclick=()=>{$('outl').hidden=true};
 $('olist').onclick=e=>{const b=e.target.closest('[data-oi]');if(!b)return;const x=SC.cur.d.outline[+b.dataset.oi];if(x.dest){goDest(x.dest);$('outl').hidden=true}else if(x.url&&/^https?:/i.test(x.url))window.open(x.url,'_blank','noopener')};
 const pgJump=()=>{const n=+$('pgno').value;if(n>=1){goPage(n-1);$('outl').hidden=true}};
