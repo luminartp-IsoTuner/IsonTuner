@@ -96,7 +96,7 @@ body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:
 .bkn{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:start;padding:12px 6px;font-size:15px;line-height:1.25;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
 .bkx{flex:none;width:42px;height:42px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;border-radius:10px}
 .bkf{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px solid var(--keyb)}
-.bkcs{display:flex;gap:6px;flex-wrap:wrap}.bkcs:empty{display:none}
+.bkcs{display:flex;gap:6px;flex-wrap:wrap}.bkcs:empty{display:none}.bkfb{display:flex;gap:8px}.bkfb .btn{flex:1;min-height:42px}
 .bkcs button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font-size:13px;cursor:pointer}.bkcs button.on{border-color:var(--gold);color:var(--gold)}
 .libh{margin:6px 0 2px;font-size:16px}
 #fold{margin:0 0 10px}.fbar{display:flex;align-items:center;gap:6px;margin:4px 0 6px}.fbar b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbar small{color:var(--mute);font-size:12px;font-weight:400}
@@ -171,7 +171,7 @@ body.score #full{display:none!important}
   <div class="bkp" id="bkp" hidden role="dialog" aria-label="Λίστα βιβλίων">
     <div class="bkh"><b>Ανοιχτά βιβλία</b><small id="bkcol"></small></div>
     <div class="bkl" id="bkl"></div>
-    <div class="bkf"><div class="bkcs" id="bkcs"></div><button class="btn" id="bklib">Βιβλιοθήκη και συλλογές</button></div>
+    <div class="bkf"><div class="bkcs" id="bkcs"></div><div class="bkfb"><button class="btn" id="bkdev">Άνοιγμα pdf από τη συσκευή</button><button class="btn" id="bklib">Βιβλιοθήκη</button></div></div>
   </div>
   <div class="vwrap"><div class="view" id="view"><div class="pages" id="pages"></div></div>
   <div class="outl" id="outl" hidden>
@@ -189,7 +189,7 @@ body.score #full{display:none!important}
     <div id="clist"></div>
     <div class="csave"><input type="text" id="cname" placeholder="Όνομα συλλογής" maxlength="40" enterkeyhint="done"><button class="btn pri" id="csv">Αποθήκευση</button></div>
     <p class="cmsg" id="cmsg"></p>
-    <div id="fsec" hidden><h3 class="libh">Φάκελος βιβλίων</h3><div id="fold"></div></div>
+    <div id="fsec" hidden><h3 class="libh">Φάκελοι βιβλίων</h3><div id="fold"></div></div>
     <h3 class="libh">Βιβλία στην εφαρμογή</h3>
     <label class="btn pri" style="width:100%;margin:6px 0 10px">Προσθήκη pdf<input type="file" id="padd" accept="application/pdf,.pdf" multiple></label>
     <div id="plist"></div>
@@ -699,7 +699,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <ul>
       <li>Το εικονίδιο σελίδας ανοίγει την παρτιτούρα πάνω, με τα πλήκτρα από κάτω. Από το ☰ προσθέτεις pdf, που μένουν αποθηκευμένα στη συσκευή.</li>
       <li>Μπορείς να έχεις ανοιχτά όσα βιβλία θέλεις, και το καθένα θυμάται πού είχες μείνει. Το κουμπί <b>Λίστα βιβλίων</b> πάνω αριστερά δείχνει ποιο διαβάζεις. Πατώντας το βλέπεις όλα τα ανοιχτά: πάτα ένα για να έρθει μπροστά, ✕ για να κλείσει, και σύρε το ⠿ για να αλλάξεις σειρά. Από κάτω αλλάζεις και συλλογή με ένα πάτημα.</li>
-      <li><b>Φάκελος βιβλίων:</b> στη Βιβλιοθήκη, το «Σύνδεση φακέλου» συνδέει τον φάκελο όπου έχεις τα pdf σου. Τα βιβλία φαίνονται με τους υποφακέλους τους και ανοίγουν απευθείας από εκεί, χωρίς αντιγραφή. Πατάς έναν υποφάκελο για να μπεις και τη διαδρομή πάνω για να γυρίσεις πίσω. Η αναζήτηση ψάχνει σε όλους τους υποφακέλους. Αν προσθέσεις νέα βιβλία στον φάκελο, πάτα ⟳. Η εφαρμογή δεν αλλάζει και δεν σβήνει τίποτα στον φάκελο. Κάποιες συσκευές ζητούν ξανά άδεια όταν ξανανοίγει η εφαρμογή: ένα πάτημα στο «Επίτρεψε πρόσβαση».</li>
+      <li><b>Φάκελος βιβλίων:</b> στη Βιβλιοθήκη, το «Σύνδεση φακέλου» συνδέει τον φάκελο όπου έχεις τα pdf σου. Τα βιβλία φαίνονται με τους υποφακέλους τους και ανοίγουν απευθείας από εκεί, χωρίς αντιγραφή. Πατάς έναν υποφάκελο για να μπεις και τη διαδρομή πάνω για να γυρίσεις πίσω. Η αναζήτηση ψάχνει σε όλους τους υποφακέλους. Με το «+ Φάκελος» συνδέεις κι άλλους φακέλους· η αναζήτηση ψάχνει σε όλους. Αν προσθέσεις νέα βιβλία, πάτα ⟳. Ο φάκελος «Download» του Android δεν επιτρέπεται να συνδεθεί· μπορείς όμως να φτιάξεις μέσα του έναν υποφάκελο και να συνδέσεις εκείνον. Για ένα pdf που μόλις κατέβασες, πάτα στη Λίστα βιβλίων «Άνοιγμα pdf από τη συσκευή»: το Android δείχνει πρώτα τις πρόσφατες λήψεις. Η εφαρμογή δεν αλλάζει και δεν σβήνει τίποτα στον φάκελο. Κάποιες συσκευές ζητούν ξανά άδεια όταν ξανανοίγει η εφαρμογή: ένα πάτημα στο «Επίτρεψε πρόσβαση».</li>
       <li>Στη Βιβλιοθήκη, το <b>Προσθήκη σε…</b> δίπλα σε κάθε βιβλίο το βάζει σε μια συλλογή χωρίς να το ανοίξεις, ή φτιάχνει νέα συλλογή. Πατώντας ξανά μια συλλογή με ✓, το βιβλίο αφαιρείται από αυτήν.</li>
       <li><b>Συλλογές</b> (στο ☰): άνοιξε τα βιβλία που χρειάζεσαι, γράψε ένα όνομα, π.χ. «Μαθήματα», «Αναλόγιο», «Κυριακή», και πάτα «Αποθήκευση ανοιχτών». Αργότερα, με το «Άνοιγμα» ανοίγουν όλα μαζί, με τη σειρά τους και με το ίδιο βιβλίο μπροστά. Κάθε βιβλίο ανοίγει στη σελίδα όπου είχες μείνει. Για να αλλάξεις τη σειρά των βιβλίων, σύρε το ⠿ στη Λίστα βιβλίων. Το ⟳ βάζει στη συλλογή τα βιβλία που έχεις τώρα ανοιχτά, με τη σειρά που έχουν, το ✎ τη μετονομάζει και το ✕ τη διαγράφει (τα βιβλία μένουν στη βιβλιοθήκη).</li>
       <li>Μεγέθυνση με τα ⊖ ⊕ ή με δύο δάχτυλα.</li>
@@ -1222,41 +1222,61 @@ let pdfP=null;
 function pdfjs(){if(!pdfP)pdfP=new Promise((res,rej)=>{const t=document.createElement('script');t.src='lib/pdf.min.js';
   t.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';res(window.pdfjsLib)};t.onerror=()=>{pdfP=null;rej()};document.head.appendChild(t)});return pdfP}
 const isF=id=>typeof id==='string'&&id.startsWith('f:');
-const hasBook=id=>!!SC.meta[id]||(isF(id)&&!!FS.root);
-const bookName=id=>SC.meta[id]?.name||(isF(id)?id.slice(2).split('/').pop().replace(/\.pdf$/i,''):'pdf');
+const hasBook=id=>!!SC.meta[id]||(isF(id)&&!!froot(id));
+const bookName=id=>SC.meta[id]?.name||(isF(id)?fparse(id).path.split('/').pop().replace(/\.pdf$/i,''):'pdf');
 async function scoreInit(){if(SC.ready)return;SC.ready=true;for(const[k,v]of await sall('pm'))SC.meta[k]=v;await fsLoad();
   cfg.tabs=(cfg.tabs||[]).filter(hasBook);if(!hasBook(cfg.tab))cfg.tab=cfg.tabs[0]||null;drawTabs();drawLib();drawFolder()}
-// ---- linked folder: books are read straight from the user's folder, never copied or changed
-const FS={root:null,ok:false,tree:null,all:[],cwd:[],q:'',busy:false};
-async function fsLoad(){if(!('showDirectoryPicker' in window))return;try{const h=await sget('s','folder');if(!h||!h.queryPermission)return;FS.root=h;FS.ok=(await h.queryPermission({mode:'read'}))==='granted';if(FS.ok)await fsScan()}catch(e){}}
-async function fsScan(){FS.busy=true;drawFolder();const all=[];
+// ---- linked folders: books are read straight from the user's folders, never copied or changed
+const FS={roots:[],cwd:[],q:'',err:''};const fuid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fid=(r,path)=>'f:'+(r.k?r.k+'|':'')+path;
+const fparse=id=>{const x=id.slice(2),b=x.indexOf('|');return b>=0&&!x.slice(0,b).includes('/')?{k:x.slice(0,b),path:x.slice(b+1)}:{k:'',path:x}};
+const froot=id=>{const {k}=fparse(id);return FS.roots.find(r=>r.k===k)};
+const fall=()=>FS.roots.flatMap(r=>r.all||[]);
+const fsSave=()=>sput('s','folders',FS.roots.map(r=>({k:r.k,h:r.h}))).catch(()=>{});
+async function fsLoad(){if(!('showDirectoryPicker' in window))return;try{let arr=(await sget('s','folders'))||[];const old=await sget('s','folder');
+    if(old&&old.queryPermission&&!arr.some(r=>r.k==='')){arr=[{k:'',h:old},...arr];await sput('s','folders',arr);sdel('s','folder')}
+    FS.roots=arr.filter(r=>r&&r.h&&r.h.queryPermission).map(r=>({k:r.k,h:r.h,ok:false,tree:null,all:[]}));
+    for(const r of FS.roots){r.ok=(await r.h.queryPermission({mode:'read'}))==='granted';if(r.ok)await fsScan(r,true)}}catch(e){}}
+async function fsScan(r,quiet){r.busy=true;if(!quiet)drawFolder();const all=[];
   const walk=async(dir,path)=>{const node={dirs:[],files:[],n:0};
     for await(const [name,h] of dir.entries()){if(name.startsWith('.'))continue;
       if(h.kind==='directory'){const sub=await walk(h,path+name+'/');if(sub.n){node.dirs.push({name,node:sub});node.n+=sub.n}}
-      else if(/\.pdf$/i.test(name)){const f={name:name.replace(/\.pdf$/i,''),id:'f:'+path+name,dir:path.replace(/\/$/,'')};node.files.push(f);all.push(f);node.n++}}
+      else if(/\.pdf$/i.test(name)){const f={name:name.replace(/\.pdf$/i,''),id:fid(r,path+name),dir:path.replace(/\/$/,''),root:r.h.name};node.files.push(f);all.push(f);node.n++}}
     const cmp=(a,b)=>a.name.localeCompare(b.name,'el',{numeric:true,sensitivity:'base'});node.dirs.sort(cmp);node.files.sort(cmp);return node};
-  try{FS.tree=await walk(FS.root,'');FS.all=all}catch(e){FS.ok=false}FS.busy=false;drawFolder();drawTabs()}
-async function fsLink(){try{const h=await window.showDirectoryPicker({id:'isotuner-books',mode:'read'});FS.root=h;FS.ok=true;FS.cwd=[];FS.q='';try{await sput('s','folder',h)}catch(e){}await fsScan()}
+  try{r.tree=await walk(r.h,'');r.all=all}catch(e){r.ok=false}r.busy=false;drawFolder();drawTabs()}
+async function fsLink(replace){try{const h=await window.showDirectoryPicker({id:'isotuner-books',mode:'read'});
+    for(const r of FS.roots){try{if(await r.h.isSameEntry(h)){FS.err='Αυτός ο φάκελος είναι ήδη συνδεδεμένος.';drawFolder();return}}catch(e){}}
+    const r={k:FS.roots.length?fuid():'',h,ok:true,tree:null,all:[]};
+    FS.roots.push(r);FS.err='';FS.q='';FS.cwd=FS.roots.length>1?[FS.roots.length-1]:[];await fsSave();await fsScan(r)}
   catch(e){if(e&&e.name!=='AbortError'){FS.err='Δεν έγινε η σύνδεση του φακέλου.';drawFolder()}}}
-async function fsAllow(){if(!FS.root)return false;try{FS.ok=(await FS.root.requestPermission({mode:'read'}))==='granted'}catch(e){FS.ok=false}if(FS.ok&&!FS.tree)await fsScan();drawFolder();return FS.ok}
-async function fsRead(id){if(!FS.root)throw {gone:1};if(!FS.ok){FS.ok=(await FS.root.queryPermission({mode:'read'}))==='granted';if(!FS.ok)throw {perm:1}}
-  const parts=id.slice(2).split('/');let d=FS.root;for(const p of parts.slice(0,-1))d=await d.getDirectoryHandle(p);const f=await (await d.getFileHandle(parts[parts.length-1])).getFile();return await f.arrayBuffer()}
-function fsNode(){let n=FS.tree;for(const i of FS.cwd){n=n?.dirs[i]?.node}return n||FS.tree}
+async function fsAllow(r){if(!r)return false;try{r.ok=(await r.h.requestPermission({mode:'read'}))==='granted'}catch(e){r.ok=false}if(r.ok&&!r.tree)await fsScan(r);drawFolder();return r.ok}
+async function fsRead(id){const r=froot(id);if(!r)throw {gone:1};if(!r.ok){r.ok=(await r.h.queryPermission({mode:'read'}))==='granted';if(!r.ok)throw {perm:1,r}}
+  const parts=fparse(id).path.split('/');let d=r.h;for(const p of parts.slice(0,-1))d=await d.getDirectoryHandle(p);const f=await (await d.getFileHandle(parts[parts.length-1])).getFile();return await f.arrayBuffer()}
 function drawFolder(){const box=$('fold');if(!box)return;$('fsec').hidden=!('showDirectoryPicker' in window);if($('fsec').hidden)return;
   const L=Array.isArray(cfg.coll)?cfg.coll:[],note=id=>{const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);return inC.length?esc(inC.join(', ')):''};
-  const row=(f,showDir)=>`<div class="row lrow"><span class="st" style="color:inherit;font-size:15px">${esc(f.name)}<br><small style="color:var(--mute)">${[showDir&&f.dir?esc(f.dir.replace(/\//g,' › ')):'',note(f.id)].filter(Boolean).join(' · ')}</small></span><button class="btn pri" data-o="${esc(f.id)}">Άνοιγμα</button><button class="btn" data-a="${esc(f.id)}" aria-expanded="false">Προσθήκη σε…</button></div>`;
-  if(!FS.root){box.innerHTML=`<p class="libn">Σύνδεσε τον φάκελο όπου έχεις τα βιβλία σου. Η εφαρμογή τα δείχνει με τους υποφακέλους τους και τα ανοίγει από εκεί, χωρίς να τα αντιγράφει. Δεν αλλάζει και δεν σβήνει τίποτα στον φάκελο.</p><button class="btn pri" data-fs="link" style="width:100%">Σύνδεση φακέλου</button>${FS.err?'<p class="libn warn">'+FS.err+'</p>':''}`;return}
-  if(!FS.ok){box.innerHTML=`<p class="libn">Φάκελος «${esc(FS.root.name)}». Η συσκευή ζητά ξανά άδεια για να τον διαβάσει η εφαρμογή.</p><div class="fbar"><button class="btn pri" data-fs="allow" style="flex:1">Επίτρεψε πρόσβαση</button><button class="btn" data-fs="unlink">Αποσύνδεση</button></div>`;return}
-  if(FS.busy||!FS.tree){box.innerHTML=`<p class="libn">Διαβάζω τον φάκελο «${esc(FS.root.name)}»…</p>`;return}
-  let h=`<div class="fbar"><b>📁 ${esc(FS.root.name)} <small>${FS.all.length} βιβλία</small></b><button class="btn" data-fs="rescan" title="Ξαναδιάβασε τον φάκελο" aria-label="Ξαναδιάβασε τον φάκελο">⟳</button><button class="btn" data-fs="link">Αλλαγή</button><button class="btn" data-fs="unlink" aria-label="Αποσύνδεση φακέλου">✕</button></div>
-    <input type="search" id="fsq" placeholder="Αναζήτηση βιβλίου σε όλους τους υποφακέλους" value="${esc(FS.q)}" aria-label="Αναζήτηση βιβλίου">`;
-  if(FS.q.trim()){const q=FS.q.trim().toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'');const norm=x=>x.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    const hits=FS.all.filter(f=>norm(f.name).includes(q)||norm(f.dir).includes(q));
+  const multi=FS.roots.length>1,where=f=>esc([multi?f.root:'',...(f.dir?f.dir.split('/'):[])].filter(Boolean).join(' › '));
+  const row=(f,showDir)=>`<div class="row lrow"><span class="st" style="color:inherit;font-size:15px">${esc(f.name)}<br><small style="color:var(--mute)">${[showDir?where(f):'',note(f.id)].filter(Boolean).join(' · ')}</small></span><button class="btn pri" data-o="${esc(f.id)}">Άνοιγμα</button><button class="btn" data-a="${esc(f.id)}" aria-expanded="false">Προσθήκη σε…</button></div>`;
+  const err=FS.err?'<p class="libn warn">'+esc(FS.err)+'</p>':'';
+  if(!FS.roots.length){box.innerHTML=`<p class="libn">Σύνδεσε τους φακέλους όπου έχεις τα βιβλία σου. Η εφαρμογή τα δείχνει με τους υποφακέλους τους και τα ανοίγει από εκεί, χωρίς να τα αντιγράφει. Δεν αλλάζει και δεν σβήνει τίποτα στους φακέλους.</p><button class="btn pri" data-fs="link" style="width:100%">Σύνδεση φακέλου</button>${err}`;return}
+  const cw=multi?FS.cwd:[0,...FS.cwd],r=cw.length?FS.roots[cw[0]]:null;
+  // top level with several folders: one row per folder
+  if(multi&&!r&&!FS.q.trim()){box.innerHTML=`<div class="fbar"><b>${FS.roots.length} φάκελοι <small>${fall().length} βιβλία</small></b><button class="btn" data-fs="rescan" aria-label="Ξαναδιάβασε τους φακέλους" title="Ξαναδιάβασε τους φακέλους">⟳</button><button class="btn" data-fs="link">+ Φάκελος</button></div>
+    <input type="search" id="fsq" placeholder="Αναζήτηση βιβλίου σε όλους τους φακέλους" value="" aria-label="Αναζήτηση βιβλίου">${err}
+    <div class="flist">${FS.roots.map((x,i)=>x.ok?`<button class="fdir" data-root="${i}"><span>📁</span>${esc(x.h.name)}<small>${x.busy?'…':(x.all||[]).length}</small></button>`
+      :`<div class="row lrow"><span class="st" style="color:inherit;font-size:15px">📁 ${esc(x.h.name)}<br><small style="color:var(--mute)">χρειάζεται άδεια</small></span><button class="btn pri" data-allow="${i}">Επίτρεψε</button><button class="btn" data-unlink="${i}" aria-label="Αποσύνδεση φακέλου">✕</button></div>`).join('')}</div>`;bindQ();return}
+  if(r&&!r.ok){box.innerHTML=`<p class="libn">Φάκελος «${esc(r.h.name)}». Η συσκευή ζητά ξανά άδεια για να τον διαβάσει η εφαρμογή.</p><div class="fbar"><button class="btn pri" data-allow="${cw[0]}" style="flex:1">Επίτρεψε πρόσβαση</button><button class="btn" data-unlink="${cw[0]}">Αποσύνδεση</button>${multi?'<button class="btn" data-cd="-1">Πίσω</button>':''}</div>`;return}
+  if(r&&(r.busy||!r.tree)){box.innerHTML=`<p class="libn">Διαβάζω τον φάκελο «${esc(r.h.name)}»…</p>`;return}
+  let h=r?`<div class="fbar"><b>📁 ${esc(r.h.name)} <small>${r.all.length} βιβλία</small></b><button class="btn" data-fs="rescan" title="Ξαναδιάβασε τον φάκελο" aria-label="Ξαναδιάβασε τον φάκελο">⟳</button><button class="btn" data-fs="link">+ Φάκελος</button><button class="btn" data-unlink="${cw[0]}" aria-label="Αποσύνδεση αυτού του φακέλου">✕</button></div>`
+    :`<div class="fbar"><b>${FS.roots.length} φάκελοι <small>${fall().length} βιβλία</small></b><button class="btn" data-fs="link">+ Φάκελος</button></div>`;
+  h+=`<input type="search" id="fsq" placeholder="Αναζήτηση βιβλίου σε όλους τους φακέλους" value="${esc(FS.q)}" aria-label="Αναζήτηση βιβλίου">${err}`;
+  if(FS.q.trim()){const norm=x=>x.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=norm(FS.q.trim());
+    const hits=fall().filter(f=>norm(f.name).includes(q)||norm(f.dir).includes(q));
     h+=`<div class="flist">${hits.slice(0,300).map(f=>row(f,true)).join('')||'<div class="fnone">Δεν βρέθηκε βιβλίο με αυτό το όνομα.</div>'}${hits.length>300?'<div class="fnone">… και άλλα '+(hits.length-300)+'. Γράψε περισσότερα γράμματα.</div>':''}</div>`}
-  else{const n=fsNode();let crumb=`<button data-cd="-1">Αρχή</button>`;
-    let node=FS.tree;FS.cwd.forEach((i,k)=>{const d=node.dirs[i];if(!d)return;crumb+=` › <button data-cd="${k}">${esc(d.name)}</button>`;node=d.node});
-    h+=`<div class="fcrumb">${crumb}</div><div class="flist">${n.dirs.map((d,i)=>`<button class="fdir" data-dir="${i}"><span>📁</span>${esc(d.name)}<small>${d.n}</small></button>`).join('')}${n.files.map(f=>row(f,false)).join('')}${!n.dirs.length&&!n.files.length?'<div class="fnone">Ο φάκελος δεν έχει pdf.</div>':''}</div>`}
-  box.innerHTML=h;const q=$('fsq');if(q){q.oninput=()=>{FS.q=q.value;const pos=q.selectionStart;drawFolder();const nq=$('fsq');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}}
+  else{let node=r.tree,crumb=`<button data-cd="-1">Αρχή</button>`;if(multi)crumb+=` › <button data-cd="0">${esc(r.h.name)}</button>`;
+    cw.slice(1).forEach((i,k)=>{const d=node.dirs[i];if(!d)return;crumb+=` › <button data-cd="${multi?k+1:k}">${esc(d.name)}</button>`;node=d.node});
+    h+=`<div class="fcrumb">${crumb}</div><div class="flist">${node.dirs.map((d,i)=>`<button class="fdir" data-dir="${i}"><span>📁</span>${esc(d.name)}<small>${d.node.n}</small></button>`).join('')}${node.files.map(f=>row(f,false)).join('')}${!node.dirs.length&&!node.files.length?'<div class="fnone">Ο φάκελος δεν έχει pdf.</div>':''}</div>`}
+  box.innerHTML=h;bindQ()}
+function bindQ(){const q=$('fsq');if(q){q.oninput=()=>{FS.q=q.value;const pos=q.selectionStart;drawFolder();const nq=$('fsq');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}}
 async function scoreShow(){await scoreInit();if(SC.shown!==cfg.tab)showDoc(cfg.tab)}
 function drawTabs(){const n=cfg.tabs.length;
   $('bkn').textContent=cfg.tab?bookName(cfg.tab):'Κανένα ανοιχτό βιβλίο';
@@ -1296,7 +1316,7 @@ async function showDoc(id){
     SC.cur={id,d,z:POS[id]?.z||1};build();$('outl').hidden=true;setTimeout(pgInfo,50);
     const v=$('view'),q=POS[id]||{};if(HM())toPage(q.p||0,false);else if(q.m==='h'&&q.p!=null)goPage(q.p);else v.scrollTop=(q.f||0)*v.scrollHeight;
   }catch(e){if(SC.shown!==id)return;
-    if(e&&e.perm){emptyView('Το βιβλίο είναι στον φάκελο «'+esc(FS.root.name)+'». Η συσκευή ζητά άδεια για να τον διαβάσει η εφαρμογή.');const b=$('emptyb');if(b){b.textContent='Επίτρεψε πρόσβαση στον φάκελο';b.onclick=async()=>{if(await fsAllow())showDoc(id)}}}
+    if(e&&e.perm){emptyView('Το βιβλίο είναι στον φάκελο «'+esc(e.r.h.name)+'». Η συσκευή ζητά άδεια για να τον διαβάσει η εφαρμογή.');const b=$('emptyb');if(b){b.textContent='Επίτρεψε πρόσβαση στον φάκελο';b.onclick=async()=>{if(await fsAllow(e.r))showDoc(id)}}}
     else emptyView(isF(id)?'Δεν βρέθηκε αυτό το pdf στον φάκελο. Ίσως μετακινήθηκε ή μετονομάστηκε: πάτα ⟳ στη Βιβλιοθήκη για να ξαναδιαβαστεί ο φάκελος.':'Δεν άνοιξε αυτό το pdf. Δοκίμασε να το προσθέσεις ξανά.')}
 }
 function build(){
@@ -1359,6 +1379,7 @@ function closeTab(id){const i=cfg.tabs.indexOf(id);if(i<0)return;if(id===SC.show
 function openLib(){scoreInit();drawColl();drawFolder();try{$('lib').showModal()}catch(e){$('lib').setAttribute('open','')}}
 $('bkb').onclick=e=>{e.stopPropagation();bkOpen($('bkp').hidden)};
 $('bklib').onclick=()=>{bkOpen(false);openLib()};
+$('bkdev').onclick=()=>{bkOpen(false);$('padd').click()};
 document.addEventListener('pointerdown',e=>{if(!$('bkp').hidden&&!e.target.closest('#bkp,#bkb'))bkOpen(false)});
 $('bkcs').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b){openColl(+b.dataset.ci);drawBk()}});
 $('bkl').addEventListener('click',e=>{if(Date.now()-($('bkl')._noclick||0)<400)return;const x=e.target.closest('[data-x]');if(x){closeTab(x.dataset.x);drawBk();return}
@@ -1442,13 +1463,16 @@ function addToPanel(id,btn){const old=$('lib').querySelector('.addto');const sam
       const nb=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===keep);if(nb){addToPanel(keep,nb);$('lib').querySelector('.addto .atm').textContent='Φτιάχτηκε η συλλογή «'+n+'» με αυτό το βιβλίο.'}}});
   p.querySelector('input').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();p.querySelector('[data-anew]').click()}}}
 function refreshLibNote(id){const L=cfg.coll||[],row=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===id)?.closest('.row');if(!row)return;const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);
-  if(isF(id)){const f=FS.all.find(x=>x.id===id);row.querySelector('small').textContent=[FS.q&&f?.dir?f.dir.replace(/\//g,' › '):'',inC.join(', ')].filter(Boolean).join(' · ');return}
+  if(isF(id)){const f=fall().find(x=>x.id===id),multi=FS.roots.length>1;row.querySelector('small').textContent=[FS.q&&f?[multi?f.root:'',...(f.dir?f.dir.split('/'):[])].filter(Boolean).join(' › '):'',inC.join(', ')].filter(Boolean).join(' · ');return}
   row.querySelector('small').textContent=(SC.meta[id].size/1048576).toFixed(1)+' MB'+(inC.length?' · '+inC.join(', '):'')}
 $('plist').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){addToPanel(a.dataset.a,a);return}});
-$('fold').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.fs==='link')fsLink();else if(b.dataset.fs==='allow')fsAllow();else if(b.dataset.fs==='rescan')fsScan();
-  else if(b.dataset.fs==='unlink'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Αποσύνδεση;';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='✕'}},3000);return}
-    FS.root=null;FS.tree=null;FS.all=[];FS.ok=false;sdel('s','folder');drawFolder()}
+$('fold').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const multi=FS.roots.length>1,cw=multi?FS.cwd:[0,...FS.cwd],cur=cw.length?FS.roots[cw[0]]:null;
+  if(b.dataset.fs==='link')fsLink();
+  else if(b.dataset.fs==='rescan'){for(const r of(cur?[cur]:FS.roots))if(r.ok)fsScan(r)}
+  else if(b.dataset.allow!=null)fsAllow(FS.roots[+b.dataset.allow]);
+  else if(b.dataset.unlink!=null){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Αποσύνδεση;';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='✕'}},3000);return}
+    FS.roots.splice(+b.dataset.unlink,1);FS.cwd=[];FS.q='';fsSave();drawFolder();drawTabs()}
+  else if(b.dataset.root!=null){FS.cwd=[+b.dataset.root];drawFolder()}
   else if(b.dataset.dir!=null){FS.cwd.push(+b.dataset.dir);drawFolder();$('fold').querySelector('.flist')?.scrollTo(0,0)}
   else if(b.dataset.cd!=null){FS.cwd=FS.cwd.slice(0,+b.dataset.cd+1);drawFolder()}
   else if(b.dataset.o){$('lib').close();openDoc(b.dataset.o)}
