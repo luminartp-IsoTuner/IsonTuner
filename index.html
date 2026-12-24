@@ -113,6 +113,7 @@ body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:
 @media (max-width:560px){#plist .lrow,#fold .lrow{flex-wrap:wrap;row-gap:6px;padding:6px 0}#plist .lrow .st,#fold .lrow .st{flex:1 1 100%;white-space:normal}#plist .lrow [data-o],#fold .lrow [data-o]{flex:1}}.libn{margin:0 0 6px;font-size:13px;color:var(--mute)}
 .csave{display:flex;gap:6px;margin:6px 0 0}.csave input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);padding:0 10px;font-size:15px}
 .cmsg{min-height:1em;margin:4px 0 8px;font-size:13px;color:var(--mute)}
+.crow.scr{background:color-mix(in srgb,var(--gold) 7%,transparent)}.crow .btn[disabled]{opacity:.45}
 .crow .st{flex:1;min-width:0;color:inherit;font-size:15px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:520px){#clist .crow{flex-wrap:wrap;row-gap:6px}#clist .crow .st{flex:1 1 100%;max-width:100%;white-space:normal}#clist .crow [data-co]{flex:1}}.crow.act{border-color:var(--gold)}.crow .btn{padding:0 10px;min-width:42px}
 .crow input{width:100%;height:38px;border-radius:8px;border:1px solid var(--gold);background:var(--key);color:var(--ink);padding:0 8px;font-size:15px}
@@ -702,6 +703,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li>Μπορείς να έχεις ανοιχτά όσα βιβλία θέλεις, και το καθένα θυμάται πού είχες μείνει. Το κουμπί <b>Λίστα βιβλίων</b> πάνω αριστερά δείχνει ποιο διαβάζεις. Πατώντας το βλέπεις όλα τα ανοιχτά: πάτα ένα για να έρθει μπροστά, ✕ για να κλείσει, και σύρε το ⠿ για να αλλάξεις σειρά. Από κάτω αλλάζεις και συλλογή με ένα πάτημα.</li>
       <li><b>Φάκελος βιβλίων:</b> στη Βιβλιοθήκη, το «Σύνδεση φακέλου» συνδέει τον φάκελο όπου έχεις τα pdf σου. Τα βιβλία φαίνονται με τους υποφακέλους τους και ανοίγουν απευθείας από εκεί, χωρίς αντιγραφή. Πατάς έναν υποφάκελο για να μπεις και τη διαδρομή πάνω για να γυρίσεις πίσω. Η αναζήτηση ψάχνει σε όλους τους υποφακέλους. Με το «+ Φάκελος» συνδέεις κι άλλους φακέλους· η αναζήτηση ψάχνει σε όλους. Αν προσθέσεις νέα βιβλία, πάτα ⟳. Ο φάκελος «Download» του Android δεν επιτρέπεται να συνδεθεί· μπορείς όμως να φτιάξεις μέσα του έναν υποφάκελο και να συνδέσεις εκείνον. Για ένα pdf που μόλις κατέβασες, πάτα στη Λίστα βιβλίων «Άνοιγμα pdf από τη συσκευή»: το Android δείχνει πρώτα τις πρόσφατες λήψεις. Η εφαρμογή δεν αλλάζει και δεν σβήνει τίποτα στον φάκελο. Κάποιες συσκευές ζητούν ξανά άδεια όταν ξανανοίγει η εφαρμογή: ένα πάτημα στο «Επίτρεψε πρόσβαση».</li>
       <li>Στη Βιβλιοθήκη, το <b>Προσθήκη σε…</b> δίπλα σε κάθε βιβλίο το βάζει σε μια συλλογή χωρίς να το ανοίξεις, ή φτιάχνει νέα συλλογή. Πατώντας ξανά μια συλλογή με ✓, το βιβλίο αφαιρείται από αυτήν.</li>
+      <li><b>Πρόχειρα:</b> κάθε βιβλίο που ανοίγεις και δεν ανήκει σε καμία συλλογή μπαίνει μόνο του στα «Πρόχειρα» (πρώτα στη λίστα των συλλογών). Έτσι δεν χάνεις όσα άνοιξες από λήψεις ή φακέλους, ακόμα κι αν μετά ανοίξεις άλλη συλλογή. Αν βάλεις ένα βιβλίο σε κανονική συλλογή, φεύγει από τα Πρόχειρα. Το «Απαλοιφή» τα αδειάζει, χωρίς να σβήσει κανένα βιβλίο.</li>
       <li><b>Συλλογές</b> (στο ☰): άνοιξε τα βιβλία που χρειάζεσαι, γράψε ένα όνομα, π.χ. «Μαθήματα», «Αναλόγιο», «Κυριακή», και πάτα «Αποθήκευση ανοιχτών». Αργότερα, με το «Άνοιγμα» ανοίγουν όλα μαζί, με τη σειρά τους και με το ίδιο βιβλίο μπροστά. Κάθε βιβλίο ανοίγει στη σελίδα όπου είχες μείνει. Για να αλλάξεις τη σειρά των βιβλίων, σύρε το ⠿ στη Λίστα βιβλίων. Το ⟳ βάζει στη συλλογή τα βιβλία που έχεις τώρα ανοιχτά, με τη σειρά που έχουν, το ✎ τη μετονομάζει και το ✕ τη διαγράφει (τα βιβλία μένουν στη βιβλιοθήκη).</li>
       <li>Μεγέθυνση με τα ⊖ ⊕ ή με δύο δάχτυλα.</li>
       <li>Το κουμπί <b>σελ.</b> δείχνει σε ποια σελίδα είσαι. Αν το πατήσεις, ανοίγουν οι σελιδοδείκτες του βιβλίου: πατάς έναν τίτλο και πας κατευθείαν εκεί, ή γράφεις αριθμό σελίδας. Οι σύνδεσμοι μέσα στις σελίδες λειτουργούν, π.χ. από τα περιεχόμενα στον κανόνα. Οι εξωτερικοί ανοίγουν στον browser.</li>
@@ -762,6 +764,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
   <p>Η παρούσα εφαρμογή δημιουργήθηκε για τις ανάγκες της εξάσκησης και εκμάθησης της βυζαντινής μουσικής από τον Πρωτοψάλτη του Ιερού Ναού Κοιμήσεως της Θεοτόκου Πηγαδίων Ξάνθης κ. Χρήστο Πέτσινα.</p>
   <p>Διανέμεται δωρεάν.</p>
   <p class="sig">Ξάνθη, Δεκέμβριος 2026</p>
+  <p class="sig" id="appver" style="opacity:.6;font-size:12px"></p>
   <button class="btn pri" id="aboutx">Κλείσιμο</button>
 </div></dialog>
 
@@ -1256,7 +1259,7 @@ async function fsAllow(r){if(!r)return false;try{r.ok=(await r.h.requestPermissi
 async function fsRead(id){const r=froot(id);if(!r)throw {gone:1};if(!r.ok){r.ok=(await r.h.queryPermission({mode:'read'}))==='granted';if(!r.ok)throw {perm:1,r}}
   const parts=fparse(id).path.split('/');let d=r.h;for(const p of parts.slice(0,-1))d=await d.getDirectoryHandle(p);const f=await (await d.getFileHandle(parts[parts.length-1])).getFile();return await f.arrayBuffer()}
 function drawFolder(){const box=$('fold');if(!box)return;$('fsec').hidden=!('showDirectoryPicker' in window);if($('fsec').hidden)return;
-  const L=Array.isArray(cfg.coll)?cfg.coll:[],note=id=>{const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);return inC.length?esc(inC.join(', ')):''};
+  const L=Array.isArray(cfg.coll)?cfg.coll:[],note=id=>{const inC=L.filter(c=>!c.scratch&&c.tabs.includes(id)).map(c=>c.n);return inC.length?esc(inC.join(', ')):''};
   const multi=FS.roots.length>1,where=f=>esc([multi?f.root:'',...(f.dir?f.dir.split('/'):[])].filter(Boolean).join(' › '));
   const row=(f,showDir)=>`<div class="row lrow"><span class="st" style="color:inherit;font-size:15px">${esc(f.name)}<br><small style="color:var(--mute)">${[showDir?where(f):'',note(f.id)].filter(Boolean).join(' · ')}</small></span><button class="btn pri" data-o="${esc(f.id)}">Άνοιγμα</button><button class="btn" data-a="${esc(f.id)}" aria-expanded="false">Προσθήκη σε…</button></div>`;
   const err=FS.err?'<p class="libn warn">'+esc(FS.err)+'</p>':'';
@@ -1289,13 +1292,13 @@ function drawBk(){const L=Array.isArray(cfg.coll)?cfg.coll:[];
   $('bkcol').textContent=cfg.collAct?'συλλογή «'+cfg.collAct+'»':'';
   $('bkl').innerHTML=cfg.tabs.length?cfg.tabs.map(id=>`<div class="bkr${id===cfg.tab?' act':''}" data-t="${id}"><span class="bkg" aria-label="Σύρε για αλλαγή σειράς" title="Σύρε για αλλαγή σειράς">⠿</span><button class="bkn">${esc(bookName(id))}</button><button class="bkx" data-x="${id}" aria-label="Κλείσιμο βιβλίου">✕</button></div>`).join('')
     :'<p style="padding:10px 14px;margin:0;color:var(--mute);font-size:14px">Δεν έχεις ανοιχτά βιβλία. Άνοιξε από τη βιβλιοθήκη ή μια συλλογή.</p>';
-  $('bkcs').innerHTML=L.map((c,i)=>`<button data-ci="${i}" class="${c.n===cfg.collAct?'on':''}">${esc(c.n)}</button>`).join('');
+  $('bkcs').innerHTML=L.map((c,i)=>c.scratch&&!c.tabs.length?'':`<button data-ci="${i}" class="${c.n===cfg.collAct?'on':''}">${c.scratch?'📝 ':''}${esc(c.n)}${c.scratch?' ('+c.tabs.length+')':''}</button>`).join('');
   $('bkl').querySelector('.act')?.scrollIntoView({block:'nearest'})}
 function bkOpen(on){$('bkp').hidden=!on;$('bkb').setAttribute('aria-expanded',on);if(on){$('outl').hidden=true;drawBk()}}
 function drawLib(){
   const ids=Object.keys(SC.meta).sort((a,b)=>(SC.meta[a].name||'').localeCompare(SC.meta[b].name||'','el'));
   const L=Array.isArray(cfg.coll)?cfg.coll:[];
-  $('plist').innerHTML=ids.length?ids.map(id=>{const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);
+  $('plist').innerHTML=ids.length?ids.map(id=>{const inC=L.filter(c=>!c.scratch&&c.tabs.includes(id)).map(c=>c.n);
     return `<div class="row lrow"><span class="st" style="color:inherit;font-size:15px">${esc(SC.meta[id].name)}<br><small style="color:var(--mute)">${(SC.meta[id].size/1048576).toFixed(1)} MB${inC.length?' · '+esc(inC.join(', ')):''}</small></span>
     <button class="btn pri" data-o="${id}">Άνοιγμα</button><button class="btn" data-a="${id}" aria-expanded="false">Προσθήκη σε…</button><button class="btn" data-d="${id}" aria-label="Διαγραφή">✕</button></div>`}).join(''):'<p>Δεν έχεις προσθέσει ακόμα παρτιτούρες.</p>';
 }
@@ -1373,7 +1376,7 @@ async function openOutline(){if(!SC.cur)return;const d=SC.cur.d;bkOpen(false);$(
 function relayout(){const v=$('view');if(HM()){const i=curPage();build();toPage(i,false);return}const f=v.scrollHeight?v.scrollTop/v.scrollHeight:0;build();v.scrollTop=f*v.scrollHeight}
 function setZoom(z){if(!SC.cur)return;SC.cur.z=Math.max(0.4,Math.min(4,z));relayout();keepPos()}
 function openDoc(id){
-  if(!cfg.tabs.includes(id))cfg.tabs.push(id);
+  if(!cfg.tabs.includes(id))cfg.tabs.push(id);toScratch(id);
   cfg.tab=id;save();drawTabs();showDoc(id);
 }
 function closeDocMem(id){const d=SC.docs[id];if(d){try{d.pdf.destroy()}catch(e){}delete SC.docs[id]}}
@@ -1419,10 +1422,18 @@ async function incoming(){
   if('launchQueue' in window)launchQueue.setConsumer(async p=>{const fs=[];for(const h of p.files||[])try{fs.push(await h.getFile())}catch(e){}openIncoming(fs)});
 }
 // ---- collections: named sets of open books (tabs and the one in front); each book still remembers its own page
-const colls=()=>Array.isArray(cfg.coll)?cfg.coll:(cfg.coll=[]);
+const colls=()=>{if(!Array.isArray(cfg.coll))cfg.coll=[];let i=cfg.coll.findIndex(c=>c.scratch);
+  if(i<0){cfg.coll.unshift({n:'Πρόχειρα',tabs:[],tab:null,scratch:true})}else if(i>0){cfg.coll.unshift(cfg.coll.splice(i,1)[0])}return cfg.coll};
+const scratch=()=>colls()[0];
+const inRealColl=id=>colls().some(c=>!c.scratch&&c.tabs.includes(id));
+// a book opened that belongs to no collection goes to "Πρόχειρα"; once it is put in a real collection it leaves it
+function toScratch(id){if(!id||inRealColl(id))return;const s=scratch();if(!s.tabs.includes(id))s.tabs.push(id);s.tab=id;save()}
+function leaveScratch(id){const s=scratch();if(s.tabs.includes(id)){s.tabs=s.tabs.filter(x=>x!==id);if(s.tab===id)s.tab=s.tabs[0]||null}}
 const cmsg=t=>{$('cmsg').textContent=t};
 function drawColl(){const L=colls(),same=c=>c.tabs.join()===cfg.tabs.join();
   $('clist').innerHTML=L.length?L.map((c,i)=>{const k=c.tabs.filter(hasBook).length,act=c.n===cfg.collAct;
+    if(c.scratch)return `<div class="row crow scr${act?' act':''}" data-ci="${i}"><span class="st">📝 Πρόχειρα<br><small style="color:var(--mute)">${k} ${k===1?'βιβλίο':'βιβλία'} · όσα ανοίγεις χωρίς συλλογή${act?' · ανοιχτή':''}</small></span>
+      <button class="btn pri" data-co="${i}" ${k?'':'disabled'}>Άνοιγμα</button><button class="btn" data-cclr="${i}" ${k?'':'disabled'}>Απαλοιφή</button></div>`;
     return `<div class="row crow${act?' act':''}" data-ci="${i}"><span class="st">${esc(c.n)}<br><small style="color:var(--mute)">${k} ${k===1?'βιβλίο':'βιβλία'}${act?(same(c)?' · ανοιχτή':' · ανοιχτή, με αλλαγές'):''}</small></span>
     <button class="btn pri" data-co="${i}">Άνοιγμα</button><button class="btn" data-cu="${i}" title="Βάλε σε αυτή τα βιβλία που έχεις τώρα ανοιχτά" aria-label="Ενημέρωση με τα ανοιχτά βιβλία">⟳</button><button class="btn" data-cr="${i}" aria-label="Μετονομασία">✎</button><button class="btn" data-cd="${i}" aria-label="Διαγραφή συλλογής">✕</button></div>`}).join('')
     :'<p class="libn">Δεν έχεις αποθηκεύσει ακόμα συλλογές.</p>'}
@@ -1436,11 +1447,14 @@ function saveColl(name,i){name=(name||'').trim();
   const L=colls(),c={n:name,tabs:[...cfg.tabs],tab:cfg.tab};
   if(i==null){if(!name){cmsg('Γράψε ένα όνομα για τη συλλογή.');$('cname').focus();return}i=L.findIndex(x=>x.n===name)}
   else c.n=L[i].n;
-  if(i>=0&&i<L.length)L[i]=c;else L.push(c);cfg.collAct=c.n;save();drawColl();
+  if(L[i]?.scratch){c.scratch=true;c.n='Πρόχειρα'}
+  if(i>=0&&i<L.length)L[i]=c;else L.push(c);if(!c.scratch)c.tabs.forEach(leaveScratch);cfg.collAct=c.n;save();drawColl();
   cmsg(`Η συλλογή «${c.n}» κρατά τώρα ${c.tabs.length} ${c.tabs.length===1?'βιβλίο':'βιβλία'}.`);$('cname').value=''}
 $('csv').onclick=()=>saveColl($('cname').value);
 $('cname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveColl($('cname').value)}};
 $('clist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=colls();
+  if(d.cclr!=null){if(d.sure!=='1'){d.sure='1';b.textContent='Σίγουρα;';setTimeout(()=>{if(b.isConnected){d.sure='';b.textContent='Απαλοιφή'}},3000);return}
+    const s=scratch();s.tabs=[];s.tab=null;save();drawColl();drawTabs();cmsg('Τα Πρόχειρα άδειασαν. Τα βιβλία έμειναν στη βιβλιοθήκη και στους φακέλους.');return}
   if(d.co!=null)openColl(+d.co);
   else if(d.cu!=null)saveColl('',+d.cu);
   else if(d.cr!=null){const i=+d.cr,row=b.closest('.crow'),st=row.querySelector('.st');
@@ -1454,7 +1468,7 @@ $('clist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 // "Add to…": put a book into one of the collections (or a new one) without opening it
 function addToPanel(id,btn){const old=$('lib').querySelector('.addto');const same=old&&old.dataset.for===id;if(old){old.remove();$('lib').querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-expanded','false'))}if(same)return;
   const L=Array.isArray(cfg.coll)?cfg.coll:(cfg.coll=[]),p=document.createElement('div');p.className='addto';p.dataset.for=id;
-  p.innerHTML=`<div class="ath"><p>Πρόσθεσε το «${esc(bookName(id))}» σε:</p><button class="atx" data-aclose aria-label="Κλείσιμο">✕</button></div><div class="atc">${L.map((c,i)=>`<button data-ac="${i}" class="${c.tabs.includes(id)?'on':''}">${c.tabs.includes(id)?'✓ ':''}${esc(c.n)}</button>`).join('')||'<small>Δεν έχεις ακόμα συλλογές.</small>'}</div>
+  p.innerHTML=`<div class="ath"><p>Πρόσθεσε το «${esc(bookName(id))}» σε:</p><button class="atx" data-aclose aria-label="Κλείσιμο">✕</button></div><div class="atc">${L.map((c,i)=>c.scratch?'':`<button data-ac="${i}" class="${c.tabs.includes(id)?'on':''}">${c.tabs.includes(id)?'✓ ':''}${esc(c.n)}</button>`).join('')||'<small>Δεν έχεις ακόμα συλλογές.</small>'}</div>
     <div class="csave"><input type="text" maxlength="40" placeholder="Νέα συλλογή" aria-label="Όνομα νέας συλλογής"><button class="btn pri" data-anew>Δημιουργία</button></div><p class="atm"></p><button class="btn atdone" data-aclose>Τέλος</button>`;
   btn.closest('.row').after(p);btn.setAttribute('aria-expanded','true');requestAnimationFrame(()=>p.scrollIntoView({block:'nearest',behavior:'smooth'}));
   const msg=t=>p.querySelector('.atm').textContent=t;
@@ -1463,12 +1477,12 @@ function addToPanel(id,btn){const old=$('lib').querySelector('.addto');const sam
   p.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
     if(b.hasAttribute('data-aclose')){close();return}
     if(b.dataset.ac!=null){const c=L[+b.dataset.ac];if(c.tabs.includes(id)){c.tabs=c.tabs.filter(x=>x!==id);if(c.tab===id)c.tab=c.tabs[0]||null;b.classList.remove('on');b.textContent=c.n;msg('Αφαιρέθηκε από τη συλλογή «'+c.n+'».')}
-      else{c.tabs.push(id);if(!c.tab)c.tab=id;b.classList.add('on');b.textContent='✓ '+c.n;msg('Προστέθηκε στη συλλογή «'+c.n+'».')}save();drawColl();refreshLibNote(id);soon()}
+      else{c.tabs.push(id);if(!c.tab)c.tab=id;leaveScratch(id);b.classList.add('on');b.textContent='✓ '+c.n;msg('Προστέθηκε στη συλλογή «'+c.n+'».')}save();drawColl();refreshLibNote(id);soon()}
     else if(b.hasAttribute('data-anew')){const inp=p.querySelector('input'),n=inp.value.trim();if(!n){msg('Γράψε ένα όνομα.');inp.focus();return}
-      let c=L.find(x=>x.n===n);if(c){if(!c.tabs.includes(id))c.tabs.push(id)}else{c={n,tabs:[id],tab:id};L.push(c)}save();drawColl();const keep=id;p.remove();drawLib();drawFolder();
+      let c=L.find(x=>x.n===n&&!x.scratch);if(c){if(!c.tabs.includes(id))c.tabs.push(id)}else{c={n,tabs:[id],tab:id};L.push(c)}leaveScratch(id);save();drawColl();const keep=id;p.remove();drawLib();drawFolder();
       const nb=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===keep);if(nb){addToPanel(keep,nb);const np=$('lib').querySelector('.addto');np._t=setTimeout(()=>{if(np.isConnected)np.remove()},1600);np.querySelector('.atm').textContent='Φτιάχτηκε η συλλογή «'+n+'» με αυτό το βιβλίο.'}}});
   p.querySelector('input').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();p.querySelector('[data-anew]').click()}};p.querySelector('input').onfocus=()=>clearTimeout(p._t)}
-function refreshLibNote(id){const L=cfg.coll||[],row=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===id)?.closest('.row');if(!row)return;const inC=L.filter(c=>c.tabs.includes(id)).map(c=>c.n);
+function refreshLibNote(id){const L=cfg.coll||[],row=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===id)?.closest('.row');if(!row)return;const inC=L.filter(c=>!c.scratch&&c.tabs.includes(id)).map(c=>c.n);
   if(isF(id)){const f=fall().find(x=>x.id===id),multi=FS.roots.length>1;row.querySelector('small').textContent=[FS.q&&f?[multi?f.root:'',...(f.dir?f.dir.split('/'):[])].filter(Boolean).join(' › '):'',inC.join(', ')].filter(Boolean).join(' · ');return}
   row.querySelector('small').textContent=(SC.meta[id].size/1048576).toFixed(1)+' MB'+(inC.length?' · '+inC.join(', '):'')}
 $('plist').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){addToPanel(a.dataset.a,a);return}});
@@ -1860,7 +1874,18 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 }
 </script>
 <script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// updates: check at every start and whenever the app comes back to the screen; a new version found
+// in the first seconds reloads at once, later it offers a button so nothing is interrupted
+(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();let reloading=false,had=!!navigator.serviceWorker.controller;
+  function bar(){if(document.getElementById('updbar'))return;const b=document.createElement('button');b.id='updbar';b.textContent='Νέα έκδοση — Ανανέωση';
+    b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:24px;border:0;background:#8e1d2c;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.35)';
+    b.onclick=()=>{reloading=true;location.reload()};document.body.appendChild(b)}
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(reloading)return;if(Date.now()-t0<12000){reloading=true;location.reload()}else bar()});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    const chk=()=>reg.update().catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,30*60*1000)}).catch(()=>{}));
+  // show the running version in "About"
+  addEventListener('load',()=>{try{caches.keys().then(ks=>{const k=ks.filter(x=>/^(isotuner|isostudio)-/.test(x)).pop();const e=document.getElementById('appver');if(e&&k)e.textContent='Έκδοση '+k.split('-').pop()})}catch(e){}});
+})();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 </body>

@@ -284,6 +284,7 @@ select,input[type=text],input[type=number]{min-height:40px;border-radius:9px;bor
     <h3>Σχετικά</h3>
     <p>Το IsoStudio δημιουργήθηκε για την ηχογράφηση και μίξη ψαλμωδιών από τον Πρωτοψάλτη του ιερού ναού Κοιμήσεως της Θεοτόκου Πηγαδίων Ξάνθης κ. Χρήστο Πέτσινα. Διανέμεται δωρεάν. Ξάνθη, Δεκέμβριος 2026.</p>
     <p>Τα έργα και οι ηχογραφήσεις μένουν μόνο σε αυτή τη συσκευή.</p>
+    <p id="appver" style="opacity:.7;font-size:12px"></p>
   </div>
 </dialog>
 
@@ -798,7 +799,18 @@ window.claude?.hot?.(()=>{})
 }
 </script>
 <script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// updates: check at every start and whenever the app comes back to the screen; a new version found
+// in the first seconds reloads at once, later it offers a button so nothing is interrupted
+(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();let reloading=false,had=!!navigator.serviceWorker.controller;
+  function bar(){if(document.getElementById('updbar'))return;const b=document.createElement('button');b.id='updbar';b.textContent='Νέα έκδοση — Ανανέωση';
+    b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:24px;border:0;background:#8e1d2c;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.35)';
+    b.onclick=()=>{reloading=true;location.reload()};document.body.appendChild(b)}
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(reloading)return;if(Date.now()-t0<12000){reloading=true;location.reload()}else bar()});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    const chk=()=>reg.update().catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,30*60*1000)}).catch(()=>{}));
+  // show the running version in "About"
+  addEventListener('load',()=>{try{caches.keys().then(ks=>{const k=ks.filter(x=>/^(isotuner|isostudio)-/.test(x)).pop();const e=document.getElementById('appver');if(e&&k)e.textContent='Έκδοση '+k.split('-').pop()})}catch(e){}});
+})();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 </body>
