@@ -229,7 +229,7 @@ body.mini .seg3{display:none}
 @media (max-width:375px){body:not(.mini) .top{gap:4px;padding-left:8px;padding-right:8px}body:not(.mini) #dn,body:not(.mini) #up{min-width:42px;height:48px;font-size:21px}
   body:not(.mini) .tv{min-width:40px}body:not(.mini) .tv b{font-size:24px}.seg3 button{min-width:32px;height:48px;font-size:17px}body:not(.mini) #gear{min-width:42px;height:46px;font-size:20px}}
 @media (max-width:335px){body:not(.mini) .top{gap:3px;padding-left:6px;padding-right:6px}body:not(.mini) #dn,body:not(.mini) #up{min-width:38px}.seg3 button{min-width:29px}body:not(.mini) #gear{min-width:38px}}
-html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+html{overflow:hidden;overscroll-behavior:none}   /* the screen itself never scrolls, in either direction; inner panels scroll on their own */
 .tv{min-width:58px;padding:0;text-align:center;line-height:1.1}
 .tv b{display:block;font-size:26px;font-weight:600}
 .tv span{font-size:12px;color:var(--mute)}
