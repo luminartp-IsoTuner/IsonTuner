@@ -20,6 +20,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bgx,var(--bg));color:var(--ink);font:16px/1.45 "Noto Sans",system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+/* no text selection or copy menu on long press; typing fields keep it */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -1703,6 +1706,7 @@ function boot(d){
   for(let p=0;p<3;p++)clearLockedTune(p);save();
   applySH();applySkin();drawPresets();showCfg();drawKeys();drawLays();drawSlots();paintMet();layout();loadPreset();incoming();
 }
+addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable],a[href]'))e.preventDefault()});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

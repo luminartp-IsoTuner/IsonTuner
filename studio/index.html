@@ -18,7 +18,8 @@
   font:15px/1.35 "Noto Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 .serif{font-family:"GFS Didot",Georgia,serif}
@@ -792,6 +793,7 @@ new ResizeObserver(()=>{clampScroll();redraw()}).observe($('lanes'));
     try{history.replaceState(null,'',location.pathname)}catch(e){}if(got.length)importFiles(got)}
   if('launchQueue' in window)launchQueue.setConsumer(async q=>{const fs=[];for(const h of q.files||[])try{fs.push(await h.getFile())}catch(e){}if(fs.length)importFiles(fs)});
 })();
+addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,a[href]'))e.preventDefault()});
 window.claude?.hot?.(()=>{})
 }
 </script>
