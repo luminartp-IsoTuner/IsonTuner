@@ -499,6 +499,16 @@ body.edit .k{border-style:dashed}
 .hum2 b{color:var(--gold);font-size:20px;font-variant-numeric:tabular-nums}
 .hum2 .btn{min-height:36px;margin-left:auto;flex:none}
 .hum2{flex-wrap:wrap}
+#hf,#hold{cursor:pointer;border-radius:8px;padding:0 4px;transition:background .15s}#hf:hover,#hold:hover{background:var(--key)}
+#hf.gon,#hold.gon{background:var(--red);color:#fff}
+.hzs button{border:1px solid var(--keyb);background:var(--key);color:var(--ink);border-radius:14px;padding:3px 9px;margin:2px 2px 0 0;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+.hzs button.gon{background:var(--red);border-color:var(--red);color:#fff}
+.gen{margin-top:10px;padding:10px 12px;border:1px solid var(--keyb);border-radius:14px;background:color-mix(in srgb,var(--key) 70%,transparent)}
+.gen.on{border-color:var(--red)}
+.genh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.genh small{color:var(--mute);font-size:12.5px}
+.genr{display:flex;align-items:center;gap:6px;margin-top:6px}.genr .btn{flex:1;min-height:42px;padding:0 4px}.genr .go{flex:1.4;min-height:44px}
+.gfw{flex:2;display:flex;align-items:center;gap:4px;min-width:0}.gfw input{width:100%;min-width:0;min-height:42px;text-align:center;font:600 19px "Noto Sans",sans-serif;font-variant-numeric:tabular-nums;border:1px solid var(--keyb);border-radius:10px;background:var(--key);color:var(--ink)}
+.gfw span{font-size:13px;color:var(--mute)}.genr input[type=range]{flex:1}.genr .gl{font-size:13px;color:var(--mute);min-width:34px}
 #hspec{width:100%;height:90px;display:block;margin-top:6px;border-radius:8px;background:var(--key);border:1px solid var(--keyb)}
 .recbar{display:flex;align-items:center;gap:12px;margin-top:8px}
 .ov{margin-top:8px;padding:6px 10px 8px;border:1px solid var(--keyb);border-radius:12px}
@@ -566,11 +576,19 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
   <div id="ph" hidden>
     <div class="humv"><b id="hf">— Hz</b><span id="hlv"></span></div>
     <div class="hum2"><span>Κορυφή: <b id="hold">—</b></span><button class="btn" id="hreset">Μηδενισμός</button></div>
-    <div class="msg" id="hoct"></div>
+    <div class="msg hzs" id="hoct"></div>
     <canvas id="hspec" height="90" aria-label="Φάσμα συχνοτήτων"></canvas>
-    <div class="msg" id="htop"></div>
+    <div class="msg hzs" id="htop"></div>
+    <div class="gen" id="gen">
+      <div class="genh"><b>Γεννήτρια ημιτόνου</b><small>Πάτα μια συχνότητα (Κορυφή, κορυφές, οκτάβες) για να την ακούσεις.</small></div>
+      <div class="genr"><button class="btn" data-gs="-1">−1</button><button class="btn" data-gs="-0.1">−0,1</button>
+        <label class="gfw"><input id="gf" type="text" inputmode="decimal" value="100,0" aria-label="Συχνότητα γεννήτριας"><span>Hz</span></label>
+        <button class="btn" data-gs="0.1">+0,1</button><button class="btn" data-gs="1">+1</button></div>
+      <div class="genr"><button class="btn" data-gm="0.5">÷2 οκτάβα</button><button class="btn" data-gm="2">×2 οκτάβα</button><button class="go" id="gplay">▶ Ήχος</button></div>
+      <div class="genr"><span class="gl">Ένταση</span><input type="range" id="gvol" min="1" max="100" value="30" aria-label="Ένταση γεννήτριας"><span id="gvv" class="gl">30%</span></div>
+    </div>
     <button class="go" id="hgo" style="width:100%;margin-top:6px">▶ Ακρόαση χώρου</button>
-    <p class="msg" id="hmsg">Ακούει τον χώρο και δείχνει τη δυνατότερη σταθερή συχνότητα (40 Hz – 8 kHz).</p>
+    <p class="msg" id="hmsg">Ακούει τον χώρο και δείχνει τη δυνατότερη σταθερή συχνότητα (40 Hz – 8 kHz). Όσο παίζει η γεννήτρια, η «Κορυφή» δεν αλλάζει.</p>
   </div>
 </div>
 
@@ -782,6 +800,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li><b>Ισοκράτημα πάνω σε ηχογράφηση</b> (στην ίδια καρτέλα): διαλέγεις μια φωνή από τη λίστα ή φορτώνεις αρχείο ήχου και πατάς «▶ Έναρξη». Η φωνή παίζει και εσύ ισοκρατείς ζωντανά με τα πλήκτρα. Το ισοκράτημα ηχογραφείται ψηφιακά, καθαρό, χωρίς μικρόφωνο, και τελειώνει μόνο του μαζί με τη φωνή ή με «■ Τέλος». Μόλις ξεκινήσει, το πάνελ κλείνει για να έχεις όλα τα πλήκτρα, και πάνω τους φαίνεται μια κόκκινη μπάρα με τον χρόνο και το «■ Τέλος». Το ✕ του πάνελ δεν σταματά ποτέ ηχογράφηση. Μετά πατάς «▶ Ακρόαση μίξης» και ακούς φωνή και ίσο μαζί. Όσο ακούς, κουνάς τους slider Φωνή και Ίσο μέχρι να σου αρέσει η ισορροπία, και πατάς «Δημιουργία μίξης». Αν δεν σου αρέσει το ισοκράτημα, το «Απόρριψη» το σβήνει, για να το ξανακάνεις. Στη λίστα μπαίνει νέα ηχογράφηση με τα δύο μαζί, που την παίρνεις ως MP3 ή WAV. Με το κουμπί «Μίξη» στο ισοκράτημα, ξανακάνεις τη μίξη με άλλη ισορροπία.</li>
       <li>Με ακουστικά, το μικρόφωνο δεν μπερδεύεται με το ίσο.</li>
       <li>Στην καρτέλα <b>Βουητό χώρου</b>, το IsoTuner ακούει απευθείας τον χώρο, χωρίς να ψάλλεις, και δείχνει τη δυνατότερη σταθερή συχνότητα από 40 Hz έως 8 kHz: ένα βουητό, έναν συντονισμό ή ένα feedback. Η «Κορυφή» κρατά τη συχνότητα αφού σταματήσει ο ήχος, για να τη βάλεις στο equalizer της κονσόλας. Κρατά μόνο τόνο που ακούγεται σταθερά για μισό δευτερόλεπτο τουλάχιστον, και καθαρίζει με το «Μηδενισμός». Από κάτω φαίνονται οι κάτω οκτάβες της, για σύγκριση με όσα ψάλλεις, και οι άλλες κορυφές, αν βουίζουν περισσότερες συχνότητες μαζί.</li>
+      <li><b>Γεννήτρια ημιτόνου</b> (στο Βουητό): πάτα πάνω στη συχνότητα που βρήκε (την τρέχουσα, την «Κορυφή», τις άλλες κορυφές ή τις οκτάβες) και ακούγεται καθαρό ημίτονο σε αυτή τη συχνότητα. Ξαναπατάς για να σταματήσει. Με −1/−0,1/+0,1/+1 και ÷2/×2 τη ρυθμίζεις, ή γράφεις μόνος σου τον αριθμό. Οι πολύ χαμηλές συχνότητες (κάτω από ~100 Hz) δεν ακούγονται από το μεγάφωνο του κινητού· βάλε ακουστικά ή ηχείο, ή πάτα ×2.</li>
       <li>Στην Ανάλυση και στο Βουητό η επεξεργασία του μικροφώνου είναι κλειστή, για να ακούγεται ο ήχος όπως είναι. Η συχνότητα είναι ακριβής, αλλά τα μικρόφωνα κινητών δεν είναι μετρητικά, οπότε οι εντάσεις είναι ενδεικτικές.</li>
       <li>Μέσα στην εφαρμογή Claude το μικρόφωνο δεν επιτρέπεται. Άνοιξε το IsoTuner στον browser (Chrome, Safari) ή την offline έκδοση.</li>
           <li><b>Άνοιγμα pdf από άλλη εφαρμογή</b> (μόνο στην εγκατεστημένη εφαρμογή): στο Android πατάς <b>Κοινοποίηση</b> σε ένα pdf και διαλέγεις IsoTuner. Σε υπολογιστή κάνεις δεξί κλικ στο pdf → <b>Άνοιγμα με</b> → IsoTuner. Το βιβλίο μπαίνει στη βιβλιοθήκη και ανοίγει κατευθείαν στην προβολή παρτιτούρας. Αν το έχεις ήδη, ανοίγει το ίδιο χωρίς να αποθηκευτεί δεύτερη φορά.</li>
@@ -1829,15 +1848,40 @@ function humTick(){if(!PR.hum_on)return;PR.hraf=requestAnimationFrame(humTick);c
   if(top[0]){const p=top[0];$('hf').textContent=fhz(p.f);$('hlv').textContent=`${Math.round(p.pr)} dB πάνω από τον περίγυρο`;
     // hold only a tone that stays put for ~0.5 s (a real hum or feedback, not a passing noise)
     if(PR.cand&&Math.abs(PR.cand.f-p.f)/p.f<0.015)PR.cand.n++;else PR.cand={f:p.f,n:1};
-    if(PR.cand.n>=5&&p.pr>=12&&(!PR.hold||p.db+p.pr>PR.hold.db+PR.hold.pr-1)){PR.hold=p;$('hold').textContent=fhz(p.f);
-      const oc=[];for(let f=p.f/2;f>=55&&oc.length<4;f/=2)oc.push(fz(f,1));$('hoct').textContent=oc.length?'Κάτω οκτάβες: '+oc.join(' · ')+' Hz':''}}
+    if(!SG.on&&PR.cand.n>=5&&p.pr>=12&&(!PR.hold||p.db+p.pr>PR.hold.db+PR.hold.pr-1)){PR.hold=p;$('hold').textContent=fhz(p.f);
+      const oc=[];for(let f=p.f/2;f>=40&&oc.length<4;f/=2)oc.push(f);$('hoct').innerHTML=oc.length?'Κάτω οκτάβες: '+oc.map(f=>`<button data-hz="${f}">${fz(f,1)} Hz</button>`).join(''):'';genMark()}}
   else{$('hf').textContent='— Hz';$('hlv').textContent='δεν ακούγεται σταθερός τόνος'}
-  $('htop').textContent=top.length>1?'Άλλες κορυφές: '+top.slice(1).map(p=>fhz(p.f)).join(' · '):''}
+  const ht=top.slice(1).map(p=>p.f.toFixed(1)).join('|');if(ht!==PR.htk){PR.htk=ht;$('htop').innerHTML=top.length>1?'Άλλες κορυφές: '+top.slice(1).map(p=>`<button data-hz="${p.f}">${fhz(p.f)}</button>`).join(''):'';genMark()}}
 $('hgo').onclick=async()=>{
   if(PR.hum_on){PR.hum_on=false;cancelAnimationFrame(PR.hraf);$('hgo').textContent='▶ Ακρόαση χώρου';$('hgo').classList.remove('run');micOffIfIdle();return}
   PR.hum_on=true;if(!await micOn(true)){PR.hum_on=false;return}humNode();PR.ht=0;$('hgo').textContent='■ Σταμάτημα';$('hgo').classList.add('run');humTick()};
-$('hreset').onclick=()=>{PR.hold=null;PR.cand=null;$('hold').textContent='—';$('hoct').textContent='';const b=$('hreset');b.textContent='Μηδενισμός ✓';setTimeout(()=>b.textContent='Μηδενισμός',1200)};
-function ptab(k){for(const[t,p]of[['ptv','pv'],['pth','ph'],['ptr','pr']]){$(t).setAttribute('aria-selected',t===k);$(p).hidden=t!==k}if(k==='ptr')recLoad()}
+$('hreset').onclick=()=>{PR.hold=null;PR.cand=null;$('hold').textContent='—';$('hoct').innerHTML='';const b=$('hreset');b.textContent='Μηδενισμός ✓';setTimeout(()=>b.textContent='Μηδενισμός',1200)};
+// sine generator: plays the chosen frequency through the speaker (straight out, not through the equaliser)
+const SG={on:false,f:100,osc:null,g:null};
+try{const v=+cfg.genv;if(v>0)$('gvol').value=v}catch(e){}
+const gLevel=()=>{const v=+$('gvol').value/100;return 0.5*v*v};
+const pf=t=>{const v=parseFloat(String(t).replace(',','.'));return isFinite(v)?v:NaN};
+function genShow(){$('gf').value=fz(SG.f,1);$('gvv').textContent=$('gvol').value+'%';$('gplay').textContent=SG.on?'■ Σταμάτημα':'▶ Ήχος';$('gen').classList.toggle('on',SG.on);genMark()}
+function genMark(){const near=t=>SG.on&&isFinite(t)&&Math.abs(t-SG.f)<0.06;
+  for(const b of document.querySelectorAll('#ph [data-hz]'))b.classList.toggle('gon',near(+b.dataset.hz));
+  $('hold').classList.toggle('gon',near(PR.hold?+PR.hold.f.toFixed(1):NaN));}
+function genSet(f){f=Math.max(20,Math.min(8000,Math.round(f*10)/10));SG.f=f;if(SG.osc)SG.osc.frequency.setTargetAtTime(f,ac().currentTime,0.01);genShow()}
+function genStart(){const c=ac();if(SG.osc)return;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=SG.f;g.gain.value=0;o.connect(g).connect(c.destination);o.start();
+  g.gain.setTargetAtTime(gLevel(),c.currentTime,0.02);SG.osc=o;SG.g=g;SG.on=true;genShow()}
+function genStop(){const o=SG.osc,g=SG.g;SG.on=false;SG.osc=SG.g=null;if(o){const c=ac();g.gain.setTargetAtTime(0,c.currentTime,0.02);setTimeout(()=>{try{o.stop();o.disconnect();g.disconnect()}catch(e){}},200)}genShow()}
+// tap a frequency: it plays; tap the same one again: it stops
+function genTap(f){if(!isFinite(f)||f<=0)return;f=Math.round(f*10)/10;if(SG.on&&Math.abs(f-SG.f)<0.06){genStop();return}genSet(f);genStart()}
+$('ph').addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(b){genTap(+b.dataset.hz);return}
+  if(e.target.closest('#hold')&&PR.hold){genTap(PR.hold.f);return}
+  if(e.target.closest('#hf')){const v=pf($('hf').textContent);if(isFinite(v))genTap(v);return}
+  const s=e.target.closest('[data-gs]');if(s){genSet(SG.f+(+s.dataset.gs));return}
+  const m=e.target.closest('[data-gm]');if(m){genSet(SG.f*(+m.dataset.gm));return}});
+$('gplay').onclick=()=>SG.on?genStop():genStart();
+$('gf').addEventListener('change',()=>{const v=pf($('gf').value);if(isFinite(v))genSet(v);else genShow()});
+$('gf').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('gf').blur()}});
+$('gvol').addEventListener('input',()=>{$('gvv').textContent=$('gvol').value+'%';cfg.genv=+$('gvol').value;save();if(SG.g)SG.g.gain.setTargetAtTime(gLevel(),ac().currentTime,0.03)});
+new MutationObserver(()=>{if($('prac').hidden&&SG.on)genStop()}).observe($('prac'),{attributes:true,attributeFilter:['hidden']});   // closing the panel silences it
+function ptab(k){if(k!=='pth'&&SG.on)genStop();for(const[t,p]of[['ptv','pv'],['pth','ph'],['ptr','pr']]){$(t).setAttribute('aria-selected',t===k);$(p).hidden=t!==k}if(k==='ptr')recLoad()}
 $('ptv').onclick=()=>ptab('ptv');$('pth').onclick=()=>ptab('pth');$('ptr').onclick=()=>ptab('ptr');
 $('tana').onclick=async()=>{
   if(PR.an_on){PR.an_on=false;PR.dur=(Date.now()-PR.at0)/1000;cancelAnimationFrame(PR.araf);$('tana').textContent='∿ Ανάλυση';$('tana').classList.remove('run');anShow();micOffIfIdle();return}
