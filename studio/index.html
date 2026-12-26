@@ -801,11 +801,13 @@ window.claude?.hot?.(()=>{})
 <script>
 // updates: check at every start and whenever the app comes back to the screen; a new version found
 // in the first seconds reloads at once, later it offers a button so nothing is interrupted
-(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();let reloading=false,had=!!navigator.serviceWorker.controller;
+(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();let reloading=false,wasHidden=false,had=!!navigator.serviceWorker.controller;
+  // never reload by itself once the app went to the background (a file or folder picker may be waiting to answer) or while a window is open
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)wasHidden=true});
   function bar(){if(document.getElementById('updbar'))return;const b=document.createElement('button');b.id='updbar';b.textContent='Νέα έκδοση — Ανανέωση';
     b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:24px;border:0;background:#8e1d2c;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.35)';
     b.onclick=()=>{reloading=true;location.reload()};document.body.appendChild(b)}
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(reloading)return;if(Date.now()-t0<12000){reloading=true;location.reload()}else bar()});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(reloading)return;if(Date.now()-t0<12000&&!wasHidden&&!document.querySelector('dialog[open]')&&!window.__picking){reloading=true;location.reload()}else bar()});
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     const chk=()=>reg.update().catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,30*60*1000)}).catch(()=>{}));
   // show the running version in "About"

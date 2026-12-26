@@ -1315,14 +1315,16 @@ async function fsLoad(){if(!('showDirectoryPicker' in window))return;try{let arr
       if(arr.length){await sput('s',FKEY,arr)}for(const k of['0:folders','folders','0:folder','folder'])sdel('s',k)}
     FS.roots=arr.filter(r=>r&&r.h&&r.h.queryPermission).map(r=>({k:r.k,h:r.h,ok:false,tree:null,all:[]}));
     for(const r of FS.roots){r.ok=(await r.h.queryPermission({mode:'read'}))==='granted';if(r.ok)await fsScan(r,true)}}catch(e){}}
-async function fsScan(r,quiet){r.busy=true;if(!quiet)drawFolder();const all=[];
+async function fsScan(r,quiet){r.busy=true;r.cnt=0;r.dirsSeen=0;if(!quiet)drawFolder();const all=[];let shown=0;
+  const tick=()=>{if(quiet||Date.now()-shown<400)return;shown=Date.now();const p=document.getElementById('fprog');if(p)p.textContent=`βρέθηκαν ${r.cnt} pdf σε ${r.dirsSeen} φακέλους…`};
   const walk=async(dir,path)=>{const node={dirs:[],files:[],n:0};
-    for await(const [name,h] of dir.entries()){if(name.startsWith('.'))continue;
+    r.dirsSeen++;tick();for await(const [name,h] of dir.entries()){if(name.startsWith('.'))continue;
       if(h.kind==='directory'){const sub=await walk(h,path+name+'/');if(sub.n){node.dirs.push({name,node:sub});node.n+=sub.n}}
-      else if(/\.pdf$/i.test(name)){const f={name:name.replace(/\.pdf$/i,''),id:fid(r,path+name),dir:path.replace(/\/$/,''),root:r.h.name};node.files.push(f);all.push(f);node.n++}}
+      else if(/\.pdf$/i.test(name)){const f={name:name.replace(/\.pdf$/i,''),id:fid(r,path+name),dir:path.replace(/\/$/,''),root:r.h.name};node.files.push(f);all.push(f);node.n++;r.cnt++;tick()}}
     const cmp=(a,b)=>a.name.localeCompare(b.name,'el',{numeric:true,sensitivity:'base'});node.dirs.sort(cmp);node.files.sort(cmp);return node};
-  try{r.tree=await walk(r.h,'');r.all=all}catch(e){r.ok=false}r.busy=false;drawFolder();drawTabs();drawLib()}
-async function fsLink(replace){try{const h=await window.showDirectoryPicker({id:'isotuner-books',mode:'read'});
+  try{r.tree=await walk(r.h,'');r.all=all}catch(e){r.ok=false;if(!quiet)FS.err=`Δεν μπόρεσα να διαβάσω τον φάκελο «${r.h.name}» (${e&&e.name||'σφάλμα'}). Δοκίμασε «Επίτρεψε πρόσβαση» ή διάλεξε έναν υποφάκελο.`}r.busy=false;drawFolder();drawTabs();drawLib();if(cfg.score&&isHome())drawHome()}
+async function fsLink(replace){try{window.__picking=true;let h;try{h=await window.showDirectoryPicker({id:'isotuner-books',mode:'read'})}finally{window.__picking=false}
+    FS.err='';
     for(const r of FS.roots){try{if(await r.h.isSameEntry(h)){FS.err='Αυτός ο φάκελος είναι ήδη συνδεδεμένος.';drawFolder();return}}catch(e){}}
     const r={k:FS.roots.length?fuid():'',h,ok:true,tree:null,all:[]};
     FS.roots.push(r);FS.err='';FS.q='';FS.cwd=FS.roots.length>1?[FS.roots.length-1]:[];await fsSave();await fsScan(r)}
@@ -1343,7 +1345,7 @@ function drawFolder(){const box=$('fold');if(!box)return;$('fsec').hidden=!('sho
     <div class="flist">${FS.roots.map((x,i)=>x.ok?`<button class="fdir" data-root="${i}"><span>📁</span>${esc(x.h.name)}<small>${x.busy?'…':(x.all||[]).length}</small></button>`
       :`<div class="row lrow"><span class="st" style="color:inherit;font-size:15px">📁 ${esc(x.h.name)}<br><small style="color:var(--mute)">χρειάζεται άδεια</small></span><button class="btn pri" data-allow="${i}">Επίτρεψε</button><button class="btn" data-unlink="${i}" aria-label="Αποσύνδεση φακέλου">✕</button></div>`).join('')}</div>`;bindQ();return}
   if(r&&!r.ok){box.innerHTML=`<p class="libn">Φάκελος «${esc(r.h.name)}». Η συσκευή ζητά ξανά άδεια για να τον διαβάσει η εφαρμογή.</p><div class="fbar"><button class="btn pri" data-allow="${cw[0]}" style="flex:1">Επίτρεψε πρόσβαση</button><button class="btn" data-unlink="${cw[0]}">Αποσύνδεση</button>${multi?'<button class="btn" data-cd="-1">Πίσω</button>':''}</div>`;return}
-  if(r&&(r.busy||!r.tree)){box.innerHTML=`<p class="libn">Διαβάζω τον φάκελο «${esc(r.h.name)}»…</p>`;return}
+  if(r&&(r.busy||!r.tree)){box.innerHTML=`<p class="libn">Διαβάζω τον φάκελο «${esc(r.h.name)}»… <span id="fprog">${r.busy?`βρέθηκαν ${r.cnt||0} pdf`:''}</span></p>${r.busy?'<p class="libn">Σε μεγάλους φακέλους στο κινητό αυτό μπορεί να πάρει λίγο χρόνο. Περίμενε μέχρι να εμφανιστούν τα βιβλία.</p>':''}`;return}
   let h=r?`<div class="fbar"><b>📁 ${esc(r.h.name)} <small>${r.all.length} βιβλία</small></b><button class="btn" data-fs="rescan" title="Ξαναδιάβασε τον φάκελο" aria-label="Ξαναδιάβασε τον φάκελο">⟳</button><button class="btn" data-fs="link">+ Φάκελος</button><button class="btn" data-unlink="${cw[0]}" aria-label="Αποσύνδεση αυτού του φακέλου">✕</button></div>`
     :`<div class="fbar"><b>${FS.roots.length} φάκελοι <small>${fall().length} βιβλία</small></b><button class="btn" data-fs="link">+ Φάκελος</button></div>`;
   h+=`<input type="search" id="fsq" placeholder="Αναζήτηση βιβλίου σε όλους τους φακέλους" value="${esc(FS.q)}" aria-label="Αναζήτηση βιβλίου">${err}`;
@@ -2052,11 +2054,13 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 <script>
 // updates: check at every start and whenever the app comes back to the screen; a new version found
 // in the first seconds reloads at once, later it offers a button so nothing is interrupted
-(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();let reloading=false,had=!!navigator.serviceWorker.controller;
+(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();let reloading=false,wasHidden=false,had=!!navigator.serviceWorker.controller;
+  // never reload by itself once the app went to the background (a file or folder picker may be waiting to answer) or while a window is open
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)wasHidden=true});
   function bar(){if(document.getElementById('updbar'))return;const b=document.createElement('button');b.id='updbar';b.textContent='Νέα έκδοση — Ανανέωση';
     b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:24px;border:0;background:#8e1d2c;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.35)';
     b.onclick=()=>{reloading=true;location.reload()};document.body.appendChild(b)}
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(reloading)return;if(Date.now()-t0<12000){reloading=true;location.reload()}else bar()});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(reloading)return;if(Date.now()-t0<12000&&!wasHidden&&!document.querySelector('dialog[open]')&&!window.__picking){reloading=true;location.reload()}else bar()});
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     const chk=()=>reg.update().catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,30*60*1000)}).catch(()=>{}));
   // show the running version in "About"
