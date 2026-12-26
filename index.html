@@ -125,6 +125,8 @@ body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:
 .bkg{flex:none;width:38px;height:46px;display:grid;place-items:center;color:var(--mute);font-size:18px;cursor:grab;touch-action:none}
 .bkn{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:start;padding:12px 6px;font-size:15px;line-height:1.25;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
 .bkx{flex:none;width:42px;height:42px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;border-radius:10px}
+.bksv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--keyb);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.bksv[hidden]{display:none}.bksv small{flex:1 1 100%;color:var(--mute);font-size:13px}.bksv .btn{flex:1;min-height:42px}
 .bkf{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px solid var(--keyb)}
 .bkcs{display:flex;gap:6px;flex-wrap:wrap}.bkcs:empty{display:none}.bkfb{display:flex;gap:8px}.bkfb .btn{flex:1;min-height:42px}
 .bkcs button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font-size:13px;cursor:pointer}.bkcs button.on{border-color:var(--gold);color:var(--gold)}
@@ -208,6 +210,7 @@ body.score #full{display:none!important}
   <div class="bkp" id="bkp" hidden role="dialog" aria-label="Λίστα βιβλίων">
     <div class="bkh"><b>Ανοιχτά βιβλία</b><small id="bkcol"></small></div>
     <div class="bkl" id="bkl"></div>
+    <div class="bksv" id="bksv" hidden></div>
     <div class="bkf"><div class="bkcs" id="bkcs"></div><div class="bkfb"><button class="btn" id="bkdev">Άνοιγμα pdf από τη συσκευή</button><button class="btn" id="bklib">Βιβλιοθήκη</button></div></div>
   </div>
   <div class="more" id="more" hidden role="menu" aria-label="Περισσότερα">
@@ -1398,11 +1401,24 @@ function drawTabs(){const n=cfg.tabs.length;
   $('bkc').textContent='Λίστα βιβλίων'+(n?' · '+n:'')+(cfg.collAct?' · '+cfg.collAct:'');
   if(!$('bkp').hidden)drawBk()}
 function drawBk(){const L=Array.isArray(cfg.coll)?cfg.coll:[];
-  $('bkcol').textContent=cfg.collAct?'συλλογή «'+cfg.collAct+'»':'';
+  $('bkcol').textContent=cfg.collAct?'λίστα «'+cfg.collAct+'»':'';
+  // the open list: a Save button when the books open differ from what the list holds; Πρόχειρα also has Clear
+  const ci=L.findIndex(c=>c.n===cfg.collAct),c=L[ci],held=c?c.tabs.filter(hasBook):[],dirty=c&&held.join('|')!==cfg.tabs.join('|');
+  $('bksv').hidden=!c||(!dirty&&!(c.scratch&&held.length));
+  $('bksv').innerHTML=c?(dirty?`<small>Άλλαξαν τα βιβλία της λίστας «${esc(c.n)}». Πάτα Αποθήκευση για να μείνει έτσι.</small><button class="btn pri" data-bs="1">Αποθήκευση</button>`:'')+
+    (c.scratch&&held.length?`<button class="btn" data-bclr="1">Απαλοιφή Πρόχειρων</button>`:''):'';
   $('bkl').innerHTML=cfg.tabs.length?cfg.tabs.map(id=>`<div class="bkr${id===cfg.tab?' act':''}" data-t="${id}"><span class="bkg" aria-label="Σύρε για αλλαγή σειράς" title="Σύρε για αλλαγή σειράς">⠿</span><button class="bkn">${esc(bookName(id))}</button><button class="bkx" data-x="${id}" aria-label="Κλείσιμο βιβλίου">✕</button></div>`).join('')
     :'<p style="padding:10px 14px;margin:0;color:var(--mute);font-size:14px">Δεν έχεις ανοιχτά βιβλία. Άνοιξε από τη βιβλιοθήκη ή μια συλλογή.</p>';
   $('bkcs').innerHTML=L.map((c,i)=>c.scratch&&!c.tabs.length?'':`<button data-ci="${i}" class="${c.n===cfg.collAct?'on':''}">${c.scratch?'📝 ':''}${esc(c.n)}${c.scratch?' ('+c.tabs.length+')':''}</button>`).join('');
   $('bkl').querySelector('.act')?.scrollIntoView({block:'nearest'})}
+$('bksv').addEventListener('click',e=>{const L=colls(),c=L.find(x=>x.n===cfg.collAct);if(!c)return;
+  if(e.target.closest('[data-bs]')){c.tabs=[...cfg.tabs];c.tab=cfg.tabs.includes(cfg.tab)?cfg.tab:(cfg.tabs[0]||null);if(!c.scratch)c.tabs.forEach(leaveScratch);save();drawColl();drawBk();
+    const n=c.tabs.length;$('bkcol').textContent='Αποθηκεύτηκε: '+n+(n===1?' βιβλίο':' βιβλία');return}
+  const b=e.target.closest('[data-bclr]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Σίγουρα; Πάτα ξανά';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Απαλοιφή Πρόχειρων'}},3000);return}
+  // empty Πρόχειρα and close its books; nothing is deleted from the library or the folders
+  const old=[...c.tabs];c.tabs=[];c.tab=null;save();for(const id of old)if(cfg.tabs.includes(id))closeTab(id);
+  drawColl();drawTabs();if(!cfg.tabs.length){bkOpen(false);showHome()}else drawBk()});
 function bkOpen(on){$('bkp').hidden=!on;$('bkb').setAttribute('aria-expanded',on);if(on){$('outl').hidden=true;drawBk()}}
 // the same book found in a linked folder (by name, ignoring accents and capitals)
 const nrm=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\.pdf$/,'').replace(/[\s_]+/g,' ').trim();
