@@ -503,9 +503,13 @@ body.edit .k{border-style:dashed}
 .ptabs .ts{display:none}
 @media (max-width:440px){.ptabs button{padding:0 7px;font-size:13.5px}}
 @media (max-width:400px){.ptabs .tl{display:none}.ptabs .ts{display:inline}.ptabs button{padding:0 6px}}
-.hgen{margin-top:6px;font-size:14px}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
-.hgo2{display:flex;gap:8px;margin-top:6px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}
-#prac{max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+.hgen{margin-top:6px;font-size:14px}
+body.aux #viz{display:none!important}
+body.nopad .pad{display:none!important}
+body.nopad{justify-content:flex-start}body.nopad #prac{margin-top:auto}
+#pgen,#ph{max-width:680px;margin-inline:auto}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
+.hgo2{display:flex;gap:8px;margin-top:8px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}
+#prac{max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
 @media (max-height:820px){#hspec{height:56px!important}.humv b{font-size:32px}.humv{margin-top:2px}}
 .gbig{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:8px 0 2px}.gbig b{font:600 46px/1 "Noto Sans",sans-serif;font-variant-numeric:tabular-nums}.gbig span{color:var(--mute)}
 #pgen.on .gbig b{color:var(--red)}
@@ -592,13 +596,13 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
     <p class="msg">Καθαρό ημίτονο στη συχνότητα που ρυθμίζεις. Κάτω από ~100 Hz το μεγάφωνο του κινητού δεν το αποδίδει· βάλε ακουστικά ή ηχείο, ή ×2.</p>
   </div>
   <div id="ph" hidden>
+    <div class="hgo2"><button class="go" id="hgo">▶ Ακρόαση χώρου</button><button class="go gen2" id="hgenb" hidden>▶ Στη γεννήτρια</button></div>
     <div class="humv"><b id="hf">— Hz</b><span id="hlv"></span></div>
     <div class="hum2"><span>Κορυφή: <b id="hold">—</b></span><button class="btn" id="hreset">Μηδενισμός</button></div>
     <div class="msg" id="hoct"></div>
     <canvas id="hspec" height="90" aria-label="Φάσμα συχνοτήτων"></canvas>
     <div class="msg" id="htop"></div>
     <div class="hgen" id="hgen" hidden>Κύρια συχνότητα (μέσος όρος): <b id="hgf">—</b></div>
-    <div class="hgo2"><button class="go" id="hgo">▶ Ακρόαση χώρου</button><button class="go gen2" id="hgenb" hidden>▶ Στη γεννήτρια</button></div>
     <p class="msg" id="hmsg">Ακούει τον χώρο και δείχνει τη δυνατότερη σταθερή συχνότητα (40 Hz – 8 kHz).</p>
   </div>
 </div>
@@ -811,7 +815,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li><b>Ισοκράτημα πάνω σε ηχογράφηση</b> (στην ίδια καρτέλα): διαλέγεις μια φωνή από τη λίστα ή φορτώνεις αρχείο ήχου και πατάς «▶ Έναρξη». Η φωνή παίζει και εσύ ισοκρατείς ζωντανά με τα πλήκτρα. Το ισοκράτημα ηχογραφείται ψηφιακά, καθαρό, χωρίς μικρόφωνο, και τελειώνει μόνο του μαζί με τη φωνή ή με «■ Τέλος». Μόλις ξεκινήσει, το πάνελ κλείνει για να έχεις όλα τα πλήκτρα, και πάνω τους φαίνεται μια κόκκινη μπάρα με τον χρόνο και το «■ Τέλος». Το ✕ του πάνελ δεν σταματά ποτέ ηχογράφηση. Μετά πατάς «▶ Ακρόαση μίξης» και ακούς φωνή και ίσο μαζί. Όσο ακούς, κουνάς τους slider Φωνή και Ίσο μέχρι να σου αρέσει η ισορροπία, και πατάς «Δημιουργία μίξης». Αν δεν σου αρέσει το ισοκράτημα, το «Απόρριψη» το σβήνει, για να το ξανακάνεις. Στη λίστα μπαίνει νέα ηχογράφηση με τα δύο μαζί, που την παίρνεις ως MP3 ή WAV. Με το κουμπί «Μίξη» στο ισοκράτημα, ξανακάνεις τη μίξη με άλλη ισορροπία.</li>
       <li>Με ακουστικά, το μικρόφωνο δεν μπερδεύεται με το ίσο.</li>
       <li>Στην καρτέλα <b>Βουητό χώρου</b>, το IsoTuner ακούει απευθείας τον χώρο, χωρίς να ψάλλεις, και δείχνει τη δυνατότερη σταθερή συχνότητα από 40 Hz έως 8 kHz: ένα βουητό, έναν συντονισμό ή ένα feedback. Η «Κορυφή» κρατά τη συχνότητα αφού σταματήσει ο ήχος, για να τη βάλεις στο equalizer της κονσόλας. Κρατά μόνο τόνο που ακούγεται σταθερά για μισό δευτερόλεπτο τουλάχιστον, και καθαρίζει με το «Μηδενισμός». Από κάτω φαίνονται οι κάτω οκτάβες της, για σύγκριση με όσα ψάλλεις, και οι άλλες κορυφές, αν βουίζουν περισσότερες συχνότητες μαζί.</li>
-      <li><b>Γεννήτρια</b> (καρτέλα στο παράθυρο της φωνής): καθαρό ημίτονο από 20 Hz έως 8 kHz. Ρυθμίζεις τη συχνότητα με τη μπάρα, με −1/−0,1/+0,1/+1, με ÷2/×2 ή γράφοντας τον αριθμό, και πατάς Έναρξη/Σταμάτημα. Αν έχει βρεθεί βουητό, το κουμπί «Βουητό …» βάζει αυτή τη συχνότητα. Στην καρτέλα Βουητό, όσο ακούει, εμφανίζεται η «Κύρια συχνότητα (μέσος όρος)»: ο τόνος που ακούστηκε πιο δυνατός και πιο σταθερός σε όλη την ακρόαση (όχι ένας δυνατός ήχος που πέρασε για λίγο). Το «▶ Στη γεννήτρια» σταματά την ακρόαση, πηγαίνει στη Γεννήτρια και την παίζει. Συνεχίζει να ηχεί όταν αλλάζεις καρτέλα και σταματά όταν κλείσεις το παράθυρο.</li>
+      <li><b>Γεννήτρια</b> (καρτέλα στο παράθυρο της φωνής): καθαρό ημίτονο από 20 Hz έως 8 kHz. Ρυθμίζεις τη συχνότητα με τη μπάρα, με −1/−0,1/+0,1/+1, με ÷2/×2 ή γράφοντας τον αριθμό, και πατάς Έναρξη/Σταμάτημα. Αν έχει βρεθεί βουητό, το κουμπί «Βουητό …» βάζει την κύρια συχνότητά του. Στην καρτέλα Βουητό (όπου, όπως και στη Γεννήτρια, τα πλήκτρα του ίσου κρύβονται για να υπάρχει χώρος), όσο ακούει, εμφανίζεται η «Κύρια συχνότητα (μέσος όρος)»: ο τόνος που ακούστηκε πιο δυνατός και πιο σταθερός σε όλη την ακρόαση (όχι ένας δυνατός ήχος που πέρασε για λίγο). Το «▶ Στη γεννήτρια» σταματά την ακρόαση, πηγαίνει στη Γεννήτρια και την παίζει. Συνεχίζει να ηχεί όταν αλλάζεις καρτέλα και σταματά όταν κλείσεις το παράθυρο.</li>
       <li>Στην Ανάλυση και στο Βουητό η επεξεργασία του μικροφώνου είναι κλειστή, για να ακούγεται ο ήχος όπως είναι. Η συχνότητα είναι ακριβής, αλλά τα μικρόφωνα κινητών δεν είναι μετρητικά, οπότε οι εντάσεις είναι ενδεικτικές.</li>
       <li>Μέσα στην εφαρμογή Claude το μικρόφωνο δεν επιτρέπεται. Άνοιξε το IsoTuner στον browser (Chrome, Safari) ή την offline έκδοση.</li>
           <li><b>Άνοιγμα pdf από άλλη εφαρμογή</b> (μόνο στην εγκατεστημένη εφαρμογή): στο Android πατάς <b>Κοινοποίηση</b> σε ένα pdf και διαλέγεις IsoTuner. Σε υπολογιστή κάνεις δεξί κλικ στο pdf → <b>Άνοιγμα με</b> → IsoTuner. Το βιβλίο μπαίνει στη βιβλιοθήκη και ανοίγει κατευθείαν στην προβολή παρτιτούρας. Αν το έχεις ήδη, ανοίγει το ίδιο χωρίς να αποθηκευτεί δεύτερη φορά.</li>
@@ -1882,14 +1886,14 @@ const pf=t=>{const v=parseFloat(String(t).replace(',','.'));return isFinite(v)?v
 const g2s=f=>Math.round(Math.log(f/20)/Math.log(400)*1000),s2g=v=>20*Math.pow(400,v/1000);
 function genShow(){$('gfv').textContent=fz(SG.f,1);if(document.activeElement!==$('gf'))$('gf').value=fz(SG.f,1);if(document.activeElement!==$('gsl'))$('gsl').value=g2s(SG.f);
   $('gvv').textContent=$('gvol').value+'%';$('gplay').textContent=SG.on?'■ Σταμάτημα':'▶ Έναρξη';$('gplay').classList.toggle('run',SG.on);$('pgen').classList.toggle('on',SG.on);
-  const h=PR.hold;$('ghum').hidden=!h;if(h)$('ghum').textContent='Βουητό '+fhz(h.f)}
+  const h=humBest()||PR.hold;$('ghum').hidden=!h;if(h)$('ghum').textContent='Βουητό '+fhz(h.f)}
 function genSet(f,keepSlider){f=Math.max(20,Math.min(8000,Math.round(f*10)/10));SG.f=f;cfg.genf=f;save();if(SG.osc)SG.osc.frequency.setTargetAtTime(f,ac().currentTime,0.01);genShow()}
 function genStart(){const c=ac();if(SG.osc)return;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=SG.f;g.gain.value=0;o.connect(g).connect(c.destination);o.start();
   g.gain.setTargetAtTime(gLevel(),c.currentTime,0.02);SG.osc=o;SG.g=g;SG.on=true;genShow()}
 function genStop(){const o=SG.osc,g=SG.g;SG.on=false;SG.osc=SG.g=null;if(o){const c=ac();g.gain.setTargetAtTime(0,c.currentTime,0.02);setTimeout(()=>{try{o.stop();o.disconnect();g.disconnect()}catch(e){}},200)}genShow()}
 $('pgen').addEventListener('click',e=>{const s=e.target.closest('[data-gs]');if(s){genSet(SG.f+(+s.dataset.gs));return}
   const m=e.target.closest('[data-gm]');if(m){genSet(SG.f*(+m.dataset.gm));return}
-  if(e.target.closest('#ghum')&&PR.hold)genSet(PR.hold.f)});
+  if(e.target.closest('#ghum')){const h=humBest()||PR.hold;if(h)genSet(h.f)}});
 $('gsl').addEventListener('input',()=>genSet(s2g(+$('gsl').value)));
 $('gplay').onclick=()=>SG.on?genStop():genStart();
 $('gf').addEventListener('change',()=>{const v=pf($('gf').value);if(isFinite(v))genSet(v);else genShow()});
@@ -1900,7 +1904,11 @@ genShow();
 // from the hum tab: stop listening (or the microphone would hear the generator), go to the generator and play the main frequency
 $('hgenb').onclick=()=>{const b=humBest();if(!b)return;if(PR.hum_on)$('hgo').click();ptab('ptg');genSet(b.f);genStart()};
 new MutationObserver(()=>{if($('prac').hidden&&SG.on)genStop()}).observe($('prac'),{attributes:true,attributeFilter:['hidden']});   // closing the panel silences it
-function ptab(k){for(const[t,p]of[['ptv','pv'],['pth','ph'],['ptr','pr'],['ptg','pgen']]){$(t).setAttribute('aria-selected',t===k);$(p).hidden=t!==k}if(k==='ptr')recLoad();if(k==='ptg')genShow()}
+// the lantern is only for the main screen; with the hum or generator tab open, the ison keys step aside too
+function auxUI(){const pr=!$('prac').hidden,mt=!$('met').hidden,k=pr&&['pth','ptg'].includes(document.querySelector('.ptabs [aria-selected=true]')?.id);
+  const was=document.body.className;document.body.classList.toggle('aux',pr||mt);document.body.classList.toggle('nopad',!!k);if(document.body.className!==was)dispatchEvent(new Event('resize'))}
+for(const id of['prac','met'])new MutationObserver(auxUI).observe($(id),{attributes:true,attributeFilter:['hidden']});
+function ptab(k){for(const[t,p]of[['ptv','pv'],['pth','ph'],['ptr','pr'],['ptg','pgen']]){$(t).setAttribute('aria-selected',t===k);$(p).hidden=t!==k}if(k==='ptr')recLoad();if(k==='ptg')genShow();auxUI()}
 $('ptv').onclick=()=>ptab('ptv');$('pth').onclick=()=>ptab('pth');$('ptr').onclick=()=>ptab('ptr');$('ptg').onclick=()=>ptab('ptg');
 $('tana').onclick=async()=>{
   if(PR.an_on){PR.an_on=false;PR.dur=(Date.now()-PR.at0)/1000;cancelAnimationFrame(PR.araf);$('tana').textContent='∿ Ανάλυση';$('tana').classList.remove('run');anShow();micOffIfIdle();return}
