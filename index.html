@@ -504,11 +504,14 @@ body.edit .k{border-style:dashed}
 @media (max-width:440px){.ptabs button{padding:0 7px;font-size:13.5px}}
 @media (max-width:400px){.ptabs .tl{display:none}.ptabs .ts{display:inline}.ptabs button{padding:0 6px}}
 .hgen{margin-top:6px;font-size:14px}
+#ph .humv{min-height:44px;white-space:nowrap;overflow:hidden}#ph #hlv{overflow:hidden;text-overflow:ellipsis}
+#hoct,#htop,#hgen{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.5em;line-height:1.5em}
+#hgen.empty{visibility:hidden}
 body.aux #viz{display:none!important}
 body.nopad .pad{display:none!important}
-body.nopad{justify-content:flex-start}body.nopad #prac{margin-top:auto}
+body.nopad{justify-content:flex-start}body.nopad #prac{flex:1 1 auto;margin-top:0}
 #pgen,#ph{max-width:680px;margin-inline:auto}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
-.hgo2{display:flex;gap:8px;margin-top:8px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}
+.hgo2{display:flex;gap:8px;margin-top:8px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}.hgo2 .gen2:disabled{opacity:.35}
 #prac{max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
 @media (max-height:820px){#hspec{height:56px!important}.humv b{font-size:32px}.humv{margin-top:2px}}
 .gbig{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:8px 0 2px}.gbig b{font:600 46px/1 "Noto Sans",sans-serif;font-variant-numeric:tabular-nums}.gbig span{color:var(--mute)}
@@ -551,7 +554,12 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
 .tunrow .nm{width:84px;font-size:20px}
 .tunrow .tval{min-width:84px;font-weight:600;border-style:dashed}
 .tunrow .tval.moved{border:2px solid var(--gold);color:var(--gold)}
-.tunrow .btn{min-height:40px;min-width:44px}
+.tunrow .btn{min-height:40px;min-width:40px;padding:0 6px}
+.tunrow .tg{display:flex;align-items:center;gap:3px}.tunrow .tg+.tg{margin-left:6px;padding-left:6px;border-left:1px solid var(--keyb)}
+.tunh{border-bottom:0;font-size:12px;color:var(--mute);padding-bottom:0}.tunh .tg{justify-content:center;width:var(--tgw,140px)}
+.tunrow .tg:not(.tunh .tg){width:var(--tgw,140px)}.tunrow .tg .btn{flex:none}.tunrow .tg .tval,.tunrow .tg .gval{flex:1;min-width:0}
+.tunrow .gval{font-weight:600;border-style:dashed}.tunrow .gval.moved{border:2px solid var(--gold);color:var(--gold)}
+@media (max-width:430px){#tunes{--tgw:118px}.tunrow .nm{width:auto;min-width:44px;font-size:17px}.tunrow .nm small{display:block;line-height:1}.tunrow .btn{min-width:32px;min-height:38px;padding:0 2px}.tunrow .tg+.tg{margin-left:3px;padding-left:3px}}
 </style>
 <div class="metp" id="prac" hidden aria-label="Άσκηση φωνής">
   <div class="hd"><div class="ptabs" role="tablist"><button role="tab" id="ptv" aria-selected="true">Φωνή</button><button role="tab" id="pth" aria-selected="false">Βουητό</button><button role="tab" id="ptr" aria-selected="false" aria-label="Ηχογραφήσεις"><span class="tl">Ηχογραφήσεις</span><span class="ts">Ηχογρ.</span></button><button role="tab" id="ptg" aria-selected="false">Γεννήτρια</button></div><span style="flex:1"></span><button class="ib" id="pclose" aria-label="Κλείσιμο">✕</button></div>
@@ -596,13 +604,13 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
     <p class="msg">Καθαρό ημίτονο στη συχνότητα που ρυθμίζεις. Κάτω από ~100 Hz το μεγάφωνο του κινητού δεν το αποδίδει· βάλε ακουστικά ή ηχείο, ή ×2.</p>
   </div>
   <div id="ph" hidden>
-    <div class="hgo2"><button class="go" id="hgo">▶ Ακρόαση χώρου</button><button class="go gen2" id="hgenb" hidden>▶ Στη γεννήτρια</button></div>
+    <div class="hgo2"><button class="go" id="hgo">▶ Ακρόαση χώρου</button><button class="go gen2" id="hgenb" disabled>▶ Στη γεννήτρια</button></div>
     <div class="humv"><b id="hf">— Hz</b><span id="hlv"></span></div>
     <div class="hum2"><span>Κορυφή: <b id="hold">—</b></span><button class="btn" id="hreset">Μηδενισμός</button></div>
     <div class="msg" id="hoct"></div>
     <canvas id="hspec" height="90" aria-label="Φάσμα συχνοτήτων"></canvas>
     <div class="msg" id="htop"></div>
-    <div class="hgen" id="hgen" hidden>Κύρια συχνότητα (μέσος όρος): <b id="hgf">—</b></div>
+    <div class="hgen empty" id="hgen">Κύρια συχνότητα (μέσος όρος): <b id="hgf">—</b></div>
     <p class="msg" id="hmsg">Ακούει τον χώρο και δείχνει τη δυνατότερη σταθερή συχνότητα (40 Hz – 8 kHz).</p>
   </div>
 </div>
@@ -773,7 +781,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 
     <h3 id="h-tune">Κούρδισμα φθόγγων</h3>
     <ul>
-      <li>Στο ⚙ → Κούρδισμα φθόγγων μετακινείς όποιον φθόγγο θέλεις με βήμα 0,1 μορίου, ακόμα κι ενώ ηχεί.</li>
+      <li>Στο ⚙ → Κούρδισμα φθόγγων μετακινείς όποιον φθόγγο θέλεις με βήμα 0,1 μορίου, ακόμα κι ενώ ηχεί. Δίπλα, στη στήλη «Ένταση», κάνεις κάθε φθόγγο πιο δυνατό ή πιο σιγανό κατά 1 dB (από −15 έως +9). Η ένταση κρατιέται για κάθε σετ χωριστά. Πάτα μια τιμή για να γυρίσει στο 0.</li>
       <li>Ισχύει για το σετ και την κλίμακα που είναι επιλεγμένα τότε. Ο μετατοπισμένος φθόγγος δείχνει την τιμή του πάνω στο πλήκτρο, π.χ. «+0,3».</li>
       <li>Πάτα την τιμή για να γυρίσει μόνο αυτός ο φθόγγος στο 0.</li>
       <li>Στα σετ 4–6 το κούρδισμα μένει αποθηκευμένο. Στα σετ 1–3 είναι προσωρινό: κάθε φορά που διαλέγεις το σετ από τη λίστα, ή ανοίγεις ξανά το IsoTuner, γυρνά στις αρχικές θέσεις.</li>
@@ -902,7 +910,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <label class="f">Μετάβαση ίσου: <b id="xtv"></b><input type="range" id="xt" min="0.05" max="1.5" step="0.05" value="0.25"></label>
 
     <h3>Κούρδισμα φθόγγων</h3>
-    <p>Βήμα 0,1 μορίου, για: <b id="tunfor"></b>. Πάτα την τιμή για επαναφορά.</p>
+    <p>Τονικό ύψος: βήμα 0,1 μορίου. Ένταση (🔊): βήμα 1 dB, για κάθε φθόγγο χωριστά. Για: <b id="tunfor"></b>. Πάτα μια τιμή για επαναφορά στο 0.</p>
     <div id="tunes"></div>
     <button class="btn" id="tunereset" style="margin-top:8px">Επαναφορά όλων στο 0</button>
 
@@ -972,6 +980,8 @@ const M=s=>{const g=scale();if(s.alt==='ga')return g.ga+ +cfg.ga;if(s.alt==='zo'
   const lo={di_:'di',ke_:'ke',zo_:'zo'}[s.id];return lo?g[lo]-72:g[s.id]};
 const tkey=()=>cfg.preset+':'+cfg.mode;
 const tun=s=>+((cfg.tune||{})[tkey()]||{})[s.id]||0;
+const ngain=id=>+((cfg.ngain||{})[String(cfg.preset)]||{})[id]||0;
+const fmtDb=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const Mt=s=>M(s)+tun(s);
 const BUILTIN={"0":{"di_":"sounds/1/g3.mp3","ke_":"sounds/1/a3.mp3","zo_":"sounds/1/b3.mp3","ni":"sounds/1/c4.mp3","pa":"sounds/1/d4.mp3","vou":"sounds/1/e4.mp3","ga":"sounds/1/f4.mp3","di":"sounds/1/g4.mp3","ke":"sounds/1/a4.mp3"},"1":{"di_":"sounds/1/g3.mp3","ke_":"sounds/1/a3.mp3","zo_":"sounds/5/b3.mp3","ni":"sounds/1/c4.mp3","pa":"sounds/1/d4.mp3","vou":"sounds/5/e4.mp3","ga":"sounds/1/f4.mp3","di":"sounds/1/g4.mp3","ke":"sounds/1/a4.mp3"},"2":{"di_":"sounds/1/g3.mp3","ke_":"sounds/1/a3.mp3","zo_":"sounds/1/b3.mp3","ni":"sounds/1/c4.mp3","pa":"sounds/1/d4.mp3","vou":"sounds/1/e4.mp3","ga":"sounds/1/f4.mp3","di":"sounds/1/g4.mp3","ke":"sounds/1/a4.mp3"}};
 // sets 1-3 are fixed; set 3 plays set 1 in equal temperament (Βου = Γα − ημιτόνιο, Ζω = Νη − ημιτόνιο)
@@ -1051,20 +1061,20 @@ function start(s){
   const sw=cfg.mono&&Object.keys(voices).length>0,T=sw?Math.max(0.05,+cfg.xt):0.06;
   if(cfg.mono)for(const id in voices)stop(id,sw?T:0.12);
   const t=ctx.currentTime,g=ctx.createGain();
-  g.gain.setValueAtTime(0,t);g.gain.setValueCurveAtTime(CIN,t,0.03);g.connect(master);
+  g.gain.setValueAtTime(0,t);g.gain.setValueCurveAtTime(CIN,t,0.03);const ng=ctx.createGain();ng.gain.value=10**(ngain(s.id)/20);g.connect(ng).connect(master);
   const o=srcFor(s);let v;
   if(o){
     const L=loops[o.id],n=ctx.createBufferSource();
     n.buffer=L.buf;n.loop=true;n.loopStart=0;n.loopEnd=L.buf.duration;
     const r=2**((Mt(s)-Mrec(o))/72);n.playbackRate.value=r*trf();
     n.connect(g);n.start(t,L.off%L.buf.duration);
-    v={g,n,r,o,s,k:'s'};
+    v={g,ng,n,r,o,s,k:'s'};
   }else{
     const n=ctx.createOscillator(),f=ctx.createBiquadFilter(),g2=ctx.createGain();
     n.setPeriodicWave(wave);const f0=cfg.base*2**(Mt(s)/72);n.frequency.value=f0*trf();
     f.type='lowpass';f.frequency.value=2400;g2.gain.value=0.32;
     n.connect(f).connect(g2).connect(g);n.start(t);
-    v={g,n,f0,s,k:'o'};
+    v={g,ng,n,f0,s,k:'o'};
   }
   voices[s.id]=v;paint();
 }
@@ -1747,14 +1757,21 @@ $('pre').addEventListener('change',()=>setTimeout(()=>{retune();paint()}));
 // ---- per-note tuning ----
 function drawTunes(){const t=(cfg.tune||{})[tkey()]||{};
   $('tunfor').textContent=cfg.pnames[cfg.preset]+' · '+curMode().n;
-  $('tunes').innerHTML=[...NOTES].sort((a,b)=>M(a)-M(b)).map(s=>{const v=+t[s.id]||0;
+  $('tunes').innerHTML='<div class="tunrow tunh"><span class="nm"></span><span style="flex:1"></span><span class="tg">Ύψος (μόρια)</span><span class="tg">Ένταση (dB)</span></div>'+[...NOTES].sort((a,b)=>M(a)-M(b)).map(s=>{const v=+t[s.id]||0;
     return `<div class="tunrow"><span class="nm">${s.n}${s.tag?`<small style="font:12px 'Noto Sans',sans-serif;color:var(--mute)"> ${s.tag==='χαμηλός'?'χαμ.':s.tag}</small>`:''}</span><span style="flex:1"></span>
-    <button class="btn" data-tu="${s.id}" data-d="-0.1" aria-label="Χαμήλωμα 0,1 μορίου">−</button><button class="btn tval${v?' moved':''}" data-tz="${s.id}" aria-label="Επαναφορά στο 0">${v?fmtM(v):'0'} μ</button><button class="btn" data-tu="${s.id}" data-d="0.1" aria-label="Ανέβασμα 0,1 μορίου">+</button></div>`}).join('')}
+    <span class="tg"><button class="btn" data-tu="${s.id}" data-d="-0.1" aria-label="Χαμήλωμα 0,1 μορίου">−</button><button class="btn tval${v?' moved':''}" data-tz="${s.id}" aria-label="Επαναφορά στο 0">${v?fmtM(v):'0'}</button><button class="btn" data-tu="${s.id}" data-d="0.1" aria-label="Ανέβασμα 0,1 μορίου">+</button></span>
+    <span class="tg"><button class="btn" data-gu="${s.id}" data-d="-1" aria-label="Πιο σιγά 1 dB">−</button><button class="btn gval${ngain(s.id)?' moved':''}" data-gz="${s.id}" aria-label="Ένταση στο 0">${fmtDb(ngain(s.id))}</button><button class="btn" data-gu="${s.id}" data-d="1" aria-label="Πιο δυνατά 1 dB">+</button></span></div>`}).join('')}
 function setTune(id,v){cfg.tune=cfg.tune||{};const k=tkey(),t=cfg.tune[k]=cfg.tune[k]||{};v=Math.round(Math.max(-12,Math.min(12,v))*10)/10;
   if(v)t[id]=v;else delete t[id];if(!Object.keys(t).length)delete cfg.tune[k];save();drawTunes();retune();paint()}
-$('tunes').onclick=e=>{const b=e.target.closest('[data-tu]'),z=e.target.closest('[data-tz]');
-  if(b)setTune(b.dataset.tu,tun(byId(b.dataset.tu))+ +b.dataset.d);else if(z)setTune(z.dataset.tz,0)};
-$('tunereset').onclick=()=>{if(cfg.tune)delete cfg.tune[tkey()];save();drawTunes();retune();paint()};
+// per-note volume (dB), kept per set: evens out a note that sounds louder or softer than the others
+function setNgain(id,v){cfg.ngain=cfg.ngain||{};const k=String(cfg.preset),t=cfg.ngain[k]=cfg.ngain[k]||{};v=Math.round(Math.max(-15,Math.min(9,v)));
+  if(v)t[id]=v;else delete t[id];if(!Object.keys(t).length)delete cfg.ngain[k];save();drawTunes();
+  const vo=voices[id];if(vo&&vo.ng&&ctx)vo.ng.gain.setTargetAtTime(10**(v/20),ctx.currentTime,0.03)}
+$('tunes').onclick=e=>{const b=e.target.closest('[data-tu]'),z=e.target.closest('[data-tz]'),gu=e.target.closest('[data-gu]'),gz=e.target.closest('[data-gz]');
+  if(b)setTune(b.dataset.tu,tun(byId(b.dataset.tu))+ +b.dataset.d);else if(z)setTune(z.dataset.tz,0);
+  else if(gu)setNgain(gu.dataset.gu,ngain(gu.dataset.gu)+ +gu.dataset.d);else if(gz)setNgain(gz.dataset.gz,0)};
+$('tunereset').onclick=()=>{if(cfg.tune)delete cfg.tune[tkey()];if(cfg.ngain)delete cfg.ngain[String(cfg.preset)];save();drawTunes();retune();paint();
+  for(const id in voices)if(voices[id].ng&&ctx)voices[id].ng.gain.setTargetAtTime(1,ctx.currentTime,0.03)};
 $('pre').addEventListener('change',()=>setTimeout(drawTunes));$('pre2').addEventListener('change',()=>setTimeout(drawTunes));
 $('xt').oninput=e=>{cfg.xt=+e.target.value;$('xtv').textContent=(+cfg.xt).toFixed(2).replace('.',',')+' δ';save()};
 
@@ -1869,7 +1886,7 @@ const fhz=f=>(f>=1000?String(Math.round(f)):fz(f,1))+' Hz';
 function humAvg(top){const A=PR.avg||(PR.avg={n:0,cl:[]});A.n++;
   for(const p of top){if(p.pr<6)continue;let c=A.cl.find(c=>Math.abs(c.f-p.f)/c.f<0.015);
     if(!c){c={f:p.f,w:0,s:0,k:0};A.cl.push(c)}const w=p.pr;c.f=(c.f*c.w+p.f*w)/(c.w+w);c.w+=w;c.s+=p.pr;c.k++}
-  if(A.n%5)return;const best=humBest();$('hgen').hidden=!best;$('hgenb').hidden=!best;if(best)$('hgf').textContent=fhz(best.f)}
+  if(A.n%5)return;const best=humBest();$('hgen').classList.toggle('empty',!best);$('hgenb').disabled=!best;if(best)$('hgf').textContent=fhz(best.f)}
 function humBest(){const A=PR.avg;if(!A||A.n<8)return null;let b=null;for(const c of A.cl)if(c.k>=5&&(!b||c.s>b.s))b=c;return b}
 function humTick(){if(!PR.hum_on)return;PR.hraf=requestAnimationFrame(humTick);const now=performance.now();if(now-PR.ht<90)return;PR.ht=now;
   const top=humPeaks();humDraw(top);humAvg(top);
@@ -1882,8 +1899,8 @@ function humTick(){if(!PR.hum_on)return;PR.hraf=requestAnimationFrame(humTick);c
   $('htop').textContent=top.length>1?'Άλλες κορυφές: '+top.slice(1).map(p=>fhz(p.f)).join(' · '):''}
 $('hgo').onclick=async()=>{
   if(PR.hum_on){PR.hum_on=false;cancelAnimationFrame(PR.hraf);$('hgo').textContent='▶ Ακρόαση χώρου';$('hgo').classList.remove('run');micOffIfIdle();return}
-  PR.hum_on=true;if(!await micOn(true)){PR.hum_on=false;return}humNode();PR.ht=0;PR.avg=null;$('hgen').hidden=$('hgenb').hidden=true;$('hgo').textContent='■ Σταμάτημα';$('hgo').classList.add('run');humTick()};
-$('hreset').onclick=()=>{PR.hold=null;PR.cand=null;PR.avg=null;$('hgen').hidden=$('hgenb').hidden=true;$('hold').textContent='—';$('hoct').textContent='';const b=$('hreset');b.textContent='Μηδενισμός ✓';setTimeout(()=>b.textContent='Μηδενισμός',1200)};
+  PR.hum_on=true;if(!await micOn(true)){PR.hum_on=false;return}humNode();PR.ht=0;PR.avg=null;$('hgen').classList.add('empty');$('hgenb').disabled=true;$('hgo').textContent='■ Σταμάτημα';$('hgo').classList.add('run');humTick()};
+$('hreset').onclick=()=>{PR.hold=null;PR.cand=null;PR.avg=null;$('hgen').classList.add('empty');$('hgenb').disabled=true;$('hold').textContent='—';$('hoct').textContent='';const b=$('hreset');b.textContent='Μηδενισμός ✓';setTimeout(()=>b.textContent='Μηδενισμός',1200)};
 // sine generator, its own tab: start/stop, frequency slider (20 Hz – 8 kHz, logarithmic), fine steps and octaves
 const SG={on:false,f:+cfg.genf>0?+cfg.genf:100,osc:null,g:null};
 try{const v=+cfg.genv;if(v>0)$('gvol').value=v}catch(e){}
