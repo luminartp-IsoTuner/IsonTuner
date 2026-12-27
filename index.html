@@ -510,7 +510,31 @@ body.edit .k{border-style:dashed}
 body.aux #viz{display:none!important}
 body.nopad .pad{display:none!important}
 body.nopad{justify-content:flex-start}body.nopad #prac{flex:1 1 auto;margin-top:0}
-#pgen,#ph{max-width:680px;margin-inline:auto}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
+#pgen,#ph{max-width:680px;margin-inline:auto}
+/* ---- helper panel: a measuring instrument (black screen, glowing amber digits, green spectrum), same on every skin ---- */
+#prac{--card:#0d0f0e;--key:#161a18;--keyb:#28322b;--ink:#d3dcd3;--mute:#7c8a7f;--gold:#ffb347;--red:#d9534f;--onink:#111;--amb:#ffb347;--grn:#7fd68b;
+  background:#0d0f0e;color:var(--ink);border-top:1px solid #28322b;color-scheme:dark}
+#prac .hd{align-items:stretch}#prac .hd>span[style]{display:none}#prac .ptabs button{min-width:0}#prac .ptabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#prac .ptabs{flex:1;display:flex;gap:6px;border:0;border-radius:0;overflow:visible;background:none}
+#prac .ptabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 2px;border-radius:14px;background:#1b201d;color:#8e9a90;font-size:12px;line-height:1.1}
+#prac .ptabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#prac .ptabs svg .fill{fill:currentColor;stroke:none}
+#prac .ptabs button[aria-selected=true]{background:var(--amb);color:#111;font-weight:700;box-shadow:0 0 14px rgb(255 179 71/.35)}
+#prac .ptabs .tl{display:none}#prac .ptabs .ts{display:inline}
+#prac .hd .ib{min-height:54px;border-radius:14px;background:#1b201d;border-color:#28322b;color:var(--ink)}
+#prac .btn,#prac .ib{color:var(--ink)}#prac input,#prac select,#prac textarea{color:var(--ink)}
+#prac .go{background:var(--amb);color:#111;border:1px solid var(--amb);font-weight:700}
+#prac .go.run,#prac .go.rec{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 12px rgb(217 83 79/.35)}
+#prac .hgo2 .gen2{background:transparent;color:var(--amb);border:1px solid var(--amb)}
+#prac #hf,#prac #gfv,#prac .tun b{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--amb);text-shadow:0 0 14px rgb(255 179 71/.5);letter-spacing:-1px}
+#prac .tun b{font-family:"GFS Didot",Georgia,serif;letter-spacing:0}
+#prac #hlv,#prac .tun small{color:var(--grn)}
+#prac #hspec{background:#050605;border-color:#28322b;color:var(--grn);box-shadow:inset 0 0 20px rgb(255 179 71/.06)}
+#prac .meter{background:#050605;border-color:#28322b}#prac .needle{background:var(--amb);box-shadow:0 0 8px var(--amb)}
+#prac .hum2 b,#prac .hgen b{font-family:"DejaVu Sans Mono",ui-monospace,monospace;color:var(--amb)}
+#prac .gen.on,#prac #pgen.on .gbig b{color:var(--amb)}
+#prac .gfw input{background:#050605;color:var(--amb);border-color:#28322b;font-family:"DejaVu Sans Mono",ui-monospace,monospace}
+#prac .gbig{background:#050605;border:1px solid #28322b;border-radius:12px;padding:10px 0;box-shadow:inset 0 0 22px rgb(255 179 71/.08)}
+#prac .msg{color:var(--mute)}#prac input[type=range]{accent-color:var(--amb)}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
 .hgo2{display:flex;gap:8px;margin-top:8px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}.hgo2 .gen2:disabled{opacity:.35}
 #prac{max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
 @media (max-height:820px){#hspec{height:56px!important}.humv b{font-size:32px}.humv{margin-top:2px}}
@@ -562,7 +586,7 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
 @media (max-width:430px){#tunes{--tgw:118px}.tunrow .nm{width:auto;min-width:44px;font-size:17px}.tunrow .nm small{display:block;line-height:1}.tunrow .btn{min-width:32px;min-height:38px;padding:0 2px}.tunrow .tg+.tg{margin-left:3px;padding-left:3px}}
 </style>
 <div class="metp" id="prac" hidden aria-label="Άσκηση φωνής">
-  <div class="hd"><div class="ptabs" role="tablist"><button role="tab" id="ptv" aria-selected="true">Φωνή</button><button role="tab" id="pth" aria-selected="false">Βουητό</button><button role="tab" id="ptr" aria-selected="false" aria-label="Ηχογραφήσεις"><span class="tl">Ηχογραφήσεις</span><span class="ts">Ηχογρ.</span></button><button role="tab" id="ptg" aria-selected="false">Γεννήτρια</button></div><span style="flex:1"></span><button class="ib" id="pclose" aria-label="Κλείσιμο">✕</button></div>
+  <div class="hd"><div class="ptabs" role="tablist"><button role="tab" id="ptv" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span>Φωνή</span></button><button role="tab" id="pth" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-6 3 12 3-14 3 16 2-8h4"/></svg><span>Βουητό</span></button><button role="tab" id="ptr" aria-selected="false" aria-label="Ηχογραφήσεις"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" class="fill"/></svg><span class="tl">Ηχογραφήσεις</span><span class="ts">Ηχογρ.</span></button><button role="tab" id="ptg" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-8 5.5-8 8 0s5.5 8 8 0 3-4 4-4"/></svg><span>Γεννήτρια</span></button></div><span style="flex:1"></span><button class="ib" id="pclose" aria-label="Κλείσιμο">✕</button></div>
   <div id="pv">
   <div class="tun"><b id="tn">—</b><span id="td"></span><small id="tf"></small></div>
   <div class="meter" aria-hidden="true"><div class="needle" id="ndl"></div></div>
@@ -1877,8 +1901,9 @@ function humDraw(top){const c=$('hspec'),dpr=devicePixelRatio||1,W=c.clientWidth
   g.clearRect(0,0,W,H);const INK=getComputedStyle($('hf')).color,GOLD=getComputedStyle($('hold')).color,MUTE=getComputedStyle($('hoct')).color;g.strokeStyle=MUTE;g.globalAlpha=.35;g.lineWidth=dpr;
   for(const f of[100,250,500,1000,2000,4000]){g.beginPath();g.moveTo(X(f),0);g.lineTo(X(f),H);g.stroke()}
   g.globalAlpha=1;g.fillStyle=MUTE;g.font=`${10*dpr}px sans-serif`;for(const[f,t]of[[100,'100'],[1000,'1k'],[4000,'4k']])g.fillText(t,X(f)+3*dpr,11*dpr);
-  g.strokeStyle=INK;g.lineWidth=1.2*dpr;g.beginPath();let first=true;
+  const SP=getComputedStyle(c).color||INK;g.strokeStyle=SP;g.lineWidth=1.3*dpr;g.beginPath();let first=true;
   for(let x=0;x<W;x+=dpr){const f=40*Math.pow(200,x/W),i=Math.round(f/bw);const v=Math.max(d[i]||-140,d[i+1]||-140);first?g.moveTo(x,Y(v)):g.lineTo(x,Y(v));first=false}g.stroke();
+  g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.globalAlpha=.16;g.fillStyle=SP;g.fill();g.globalAlpha=1;
   g.fillStyle=GOLD;for(const p of top){g.beginPath();g.arc(X(p.f),Y(p.db),4*dpr,0,7);g.fill()}}
 const fhz=f=>(f>=1000?String(Math.round(f)):fz(f,1))+' Hz';
 // average over the whole listening: every steady tone gets the sum of how far it stands above the background, divided by all the moments heard;
