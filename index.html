@@ -19,7 +19,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bgx,var(--bg));color:var(--ink);font:16px/1.45 "Noto Sans",system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{margin:0;background:var(--bgx,var(--bg));color:var(--ink);font:16px/1.45 "Noto Sans",system-ui,sans-serif;height:100dvh;height:var(--appH,100dvh);display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 /* no text selection or copy menu on long press; typing fields keep it */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -1315,7 +1315,13 @@ $('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.leng
   if(taps.length>1)setBpm(60000*(taps.length-1)/(taps[taps.length-1]-taps[0]))};
 
 function layout(){const sc=!!cfg.score,m=!!cfg.mini||sc||innerHeight<460;document.body.classList.toggle('vzon',cfg.viz!==false&&innerWidth>=340&&innerHeight>=(innerWidth>=600?540:700));document.body.classList.toggle('vzc',innerHeight<780);document.body.classList.toggle('score',sc);document.body.classList.toggle('mini',m);vizPaint();$('full').classList.toggle('show',!!cfg.mini);if(sc)scoreShow()}
-let rz;addEventListener('resize',()=>{layout();clearTimeout(rz);rz=setTimeout(()=>{if(cfg.score&&SC.cur)relayout()},200)});
+// the screen height, measured: when the installed app starts, Android sometimes reports the height before the system bars settle,
+// and the bottom row (metronome, reader, microphone) ends up under the navigation bar until something redraws the page
+function appH(noLayout){const h=innerHeight;if(!h)return;const v=h+'px';if(document.documentElement.style.getPropertyValue('--appH')!==v){document.documentElement.style.setProperty('--appH',v);if(noLayout!==true)try{layout()}catch(e){}}}
+appH(true);for(const t of[50,250,700,1500,3000])setTimeout(appH,t);
+addEventListener('pageshow',()=>{appH();setTimeout(appH,300)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){appH();setTimeout(appH,300)}});
+window.visualViewport?.addEventListener('resize',()=>setTimeout(appH,50));addEventListener('orientationchange',()=>setTimeout(appH,300));
+let rz;addEventListener('resize',()=>{appH();layout();clearTimeout(rz);rz=setTimeout(()=>{if(cfg.score&&SC.cur)relayout()},200)});
 
 // ---- scores (pdf) ----
 async function sput(st,k,v){try{const d=await db();await new Promise((r,j)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=r;t.onerror=()=>j(t.error)});return true}catch(e){return false}}
