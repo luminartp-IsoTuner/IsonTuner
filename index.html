@@ -503,8 +503,10 @@ body.edit .k{border-style:dashed}
 .ptabs .ts{display:none}
 @media (max-width:440px){.ptabs button{padding:0 7px;font-size:13.5px}}
 @media (max-width:400px){.ptabs .tl{display:none}.ptabs .ts{display:inline}.ptabs button{padding:0 6px}}
-.hgen{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px 10px;border:1px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--gold) 9%,transparent);font-size:14px}
-.hgen[hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}.hgen .btn{margin-left:auto;min-height:40px}
+.hgen{margin-top:6px;font-size:14px}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
+.hgo2{display:flex;gap:8px;margin-top:6px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}
+#prac{max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:820px){#hspec{height:56px!important}.humv b{font-size:32px}.humv{margin-top:2px}}
 .gbig{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:8px 0 2px}.gbig b{font:600 46px/1 "Noto Sans",sans-serif;font-variant-numeric:tabular-nums}.gbig span{color:var(--mute)}
 #pgen.on .gbig b{color:var(--red)}
 .gsl{width:100%;margin:8px 0 0}.gscale{position:relative;height:16px;font-size:11.5px;color:var(--mute);margin:0 8px}.gscale span{position:absolute;top:0;transform:translateX(-50%)}.gscale span[style*='left:0'],.gscale span[style*='right:0']{transform:none}
@@ -595,8 +597,8 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
     <div class="msg" id="hoct"></div>
     <canvas id="hspec" height="90" aria-label="Φάσμα συχνοτήτων"></canvas>
     <div class="msg" id="htop"></div>
-    <div class="hgen" id="hgen" hidden><span>Κύρια συχνότητα (μέσος όρος): <b id="hgf">—</b></span><button class="btn pri" id="hgenb">▶ Παίξε στη γεννήτρια</button></div>
-    <button class="go" id="hgo" style="width:100%;margin-top:6px">▶ Ακρόαση χώρου</button>
+    <div class="hgen" id="hgen" hidden>Κύρια συχνότητα (μέσος όρος): <b id="hgf">—</b></div>
+    <div class="hgo2"><button class="go" id="hgo">▶ Ακρόαση χώρου</button><button class="go gen2" id="hgenb" hidden>▶ Στη γεννήτρια</button></div>
     <p class="msg" id="hmsg">Ακούει τον χώρο και δείχνει τη δυνατότερη σταθερή συχνότητα (40 Hz – 8 kHz).</p>
   </div>
 </div>
@@ -809,7 +811,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li><b>Ισοκράτημα πάνω σε ηχογράφηση</b> (στην ίδια καρτέλα): διαλέγεις μια φωνή από τη λίστα ή φορτώνεις αρχείο ήχου και πατάς «▶ Έναρξη». Η φωνή παίζει και εσύ ισοκρατείς ζωντανά με τα πλήκτρα. Το ισοκράτημα ηχογραφείται ψηφιακά, καθαρό, χωρίς μικρόφωνο, και τελειώνει μόνο του μαζί με τη φωνή ή με «■ Τέλος». Μόλις ξεκινήσει, το πάνελ κλείνει για να έχεις όλα τα πλήκτρα, και πάνω τους φαίνεται μια κόκκινη μπάρα με τον χρόνο και το «■ Τέλος». Το ✕ του πάνελ δεν σταματά ποτέ ηχογράφηση. Μετά πατάς «▶ Ακρόαση μίξης» και ακούς φωνή και ίσο μαζί. Όσο ακούς, κουνάς τους slider Φωνή και Ίσο μέχρι να σου αρέσει η ισορροπία, και πατάς «Δημιουργία μίξης». Αν δεν σου αρέσει το ισοκράτημα, το «Απόρριψη» το σβήνει, για να το ξανακάνεις. Στη λίστα μπαίνει νέα ηχογράφηση με τα δύο μαζί, που την παίρνεις ως MP3 ή WAV. Με το κουμπί «Μίξη» στο ισοκράτημα, ξανακάνεις τη μίξη με άλλη ισορροπία.</li>
       <li>Με ακουστικά, το μικρόφωνο δεν μπερδεύεται με το ίσο.</li>
       <li>Στην καρτέλα <b>Βουητό χώρου</b>, το IsoTuner ακούει απευθείας τον χώρο, χωρίς να ψάλλεις, και δείχνει τη δυνατότερη σταθερή συχνότητα από 40 Hz έως 8 kHz: ένα βουητό, έναν συντονισμό ή ένα feedback. Η «Κορυφή» κρατά τη συχνότητα αφού σταματήσει ο ήχος, για να τη βάλεις στο equalizer της κονσόλας. Κρατά μόνο τόνο που ακούγεται σταθερά για μισό δευτερόλεπτο τουλάχιστον, και καθαρίζει με το «Μηδενισμός». Από κάτω φαίνονται οι κάτω οκτάβες της, για σύγκριση με όσα ψάλλεις, και οι άλλες κορυφές, αν βουίζουν περισσότερες συχνότητες μαζί.</li>
-      <li><b>Γεννήτρια</b> (καρτέλα στο παράθυρο της φωνής): καθαρό ημίτονο από 20 Hz έως 8 kHz. Ρυθμίζεις τη συχνότητα με τη μπάρα, με −1/−0,1/+0,1/+1, με ÷2/×2 ή γράφοντας τον αριθμό, και πατάς Έναρξη/Σταμάτημα. Αν έχει βρεθεί βουητό, το κουμπί «Βουητό …» βάζει αυτή τη συχνότητα. Στην καρτέλα Βουητό, όσο ακούει, εμφανίζεται η «Κύρια συχνότητα (μέσος όρος)»: ο τόνος που ακούστηκε πιο δυνατός και πιο σταθερός σε όλη την ακρόαση (όχι ένας δυνατός ήχος που πέρασε για λίγο). Το «▶ Παίξε στη γεννήτρια» σταματά την ακρόαση, πηγαίνει στη Γεννήτρια και την παίζει. Συνεχίζει να ηχεί όταν αλλάζεις καρτέλα και σταματά όταν κλείσεις το παράθυρο.</li>
+      <li><b>Γεννήτρια</b> (καρτέλα στο παράθυρο της φωνής): καθαρό ημίτονο από 20 Hz έως 8 kHz. Ρυθμίζεις τη συχνότητα με τη μπάρα, με −1/−0,1/+0,1/+1, με ÷2/×2 ή γράφοντας τον αριθμό, και πατάς Έναρξη/Σταμάτημα. Αν έχει βρεθεί βουητό, το κουμπί «Βουητό …» βάζει αυτή τη συχνότητα. Στην καρτέλα Βουητό, όσο ακούει, εμφανίζεται η «Κύρια συχνότητα (μέσος όρος)»: ο τόνος που ακούστηκε πιο δυνατός και πιο σταθερός σε όλη την ακρόαση (όχι ένας δυνατός ήχος που πέρασε για λίγο). Το «▶ Στη γεννήτρια» σταματά την ακρόαση, πηγαίνει στη Γεννήτρια και την παίζει. Συνεχίζει να ηχεί όταν αλλάζεις καρτέλα και σταματά όταν κλείσεις το παράθυρο.</li>
       <li>Στην Ανάλυση και στο Βουητό η επεξεργασία του μικροφώνου είναι κλειστή, για να ακούγεται ο ήχος όπως είναι. Η συχνότητα είναι ακριβής, αλλά τα μικρόφωνα κινητών δεν είναι μετρητικά, οπότε οι εντάσεις είναι ενδεικτικές.</li>
       <li>Μέσα στην εφαρμογή Claude το μικρόφωνο δεν επιτρέπεται. Άνοιξε το IsoTuner στον browser (Chrome, Safari) ή την offline έκδοση.</li>
           <li><b>Άνοιγμα pdf από άλλη εφαρμογή</b> (μόνο στην εγκατεστημένη εφαρμογή): στο Android πατάς <b>Κοινοποίηση</b> σε ένα pdf και διαλέγεις IsoTuner. Σε υπολογιστή κάνεις δεξί κλικ στο pdf → <b>Άνοιγμα με</b> → IsoTuner. Το βιβλίο μπαίνει στη βιβλιοθήκη και ανοίγει κατευθείαν στην προβολή παρτιτούρας. Αν το έχεις ήδη, ανοίγει το ίδιο χωρίς να αποθηκευτεί δεύτερη φορά.</li>
@@ -1857,7 +1859,7 @@ const fhz=f=>(f>=1000?String(Math.round(f)):fz(f,1))+' Hz';
 function humAvg(top){const A=PR.avg||(PR.avg={n:0,cl:[]});A.n++;
   for(const p of top){if(p.pr<6)continue;let c=A.cl.find(c=>Math.abs(c.f-p.f)/c.f<0.015);
     if(!c){c={f:p.f,w:0,s:0,k:0};A.cl.push(c)}const w=p.pr;c.f=(c.f*c.w+p.f*w)/(c.w+w);c.w+=w;c.s+=p.pr;c.k++}
-  if(A.n%5)return;const best=humBest();$('hgen').hidden=!best;if(best)$('hgf').textContent=fhz(best.f)}
+  if(A.n%5)return;const best=humBest();$('hgen').hidden=!best;$('hgenb').hidden=!best;if(best)$('hgf').textContent=fhz(best.f)}
 function humBest(){const A=PR.avg;if(!A||A.n<8)return null;let b=null;for(const c of A.cl)if(c.k>=5&&(!b||c.s>b.s))b=c;return b}
 function humTick(){if(!PR.hum_on)return;PR.hraf=requestAnimationFrame(humTick);const now=performance.now();if(now-PR.ht<90)return;PR.ht=now;
   const top=humPeaks();humDraw(top);humAvg(top);
@@ -1870,8 +1872,8 @@ function humTick(){if(!PR.hum_on)return;PR.hraf=requestAnimationFrame(humTick);c
   $('htop').textContent=top.length>1?'Άλλες κορυφές: '+top.slice(1).map(p=>fhz(p.f)).join(' · '):''}
 $('hgo').onclick=async()=>{
   if(PR.hum_on){PR.hum_on=false;cancelAnimationFrame(PR.hraf);$('hgo').textContent='▶ Ακρόαση χώρου';$('hgo').classList.remove('run');micOffIfIdle();return}
-  PR.hum_on=true;if(!await micOn(true)){PR.hum_on=false;return}humNode();PR.ht=0;PR.avg=null;$('hgen').hidden=true;$('hgo').textContent='■ Σταμάτημα';$('hgo').classList.add('run');humTick()};
-$('hreset').onclick=()=>{PR.hold=null;PR.cand=null;PR.avg=null;$('hgen').hidden=true;$('hold').textContent='—';$('hoct').textContent='';const b=$('hreset');b.textContent='Μηδενισμός ✓';setTimeout(()=>b.textContent='Μηδενισμός',1200)};
+  PR.hum_on=true;if(!await micOn(true)){PR.hum_on=false;return}humNode();PR.ht=0;PR.avg=null;$('hgen').hidden=$('hgenb').hidden=true;$('hgo').textContent='■ Σταμάτημα';$('hgo').classList.add('run');humTick()};
+$('hreset').onclick=()=>{PR.hold=null;PR.cand=null;PR.avg=null;$('hgen').hidden=$('hgenb').hidden=true;$('hold').textContent='—';$('hoct').textContent='';const b=$('hreset');b.textContent='Μηδενισμός ✓';setTimeout(()=>b.textContent='Μηδενισμός',1200)};
 // sine generator, its own tab: start/stop, frequency slider (20 Hz – 8 kHz, logarithmic), fine steps and octaves
 const SG={on:false,f:+cfg.genf>0?+cfg.genf:100,osc:null,g:null};
 try{const v=+cfg.genv;if(v>0)$('gvol').value=v}catch(e){}
