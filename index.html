@@ -1286,7 +1286,10 @@ const GEN={dia:{ni:0,pa:12,vou:22,ga:30,di:42,ke:54,zo:64},soft:{ni:0,pa:8,vou:2
 const GNAME={dia:'διατονικό',soft:'μαλακό χρωματικό',hard:'σκληρό χρωματικό',enh:'εναρμόνιο'};
 const MODES=[{n:'Διατονική (χωρίς ήχο)',g:'dia',b:[]},{n:'Α΄ ήχος',g:'dia',b:['pa']},{n:'Β΄ ήχος',g:'soft',b:['di','vou']},
   {n:'Γ΄ ήχος',g:'enh',b:['ga']},{n:'Δ΄ ήχος',g:'dia',b:['di','vou']},{n:'Πλ. Α΄ ήχος',g:'dia',b:['pa','ke_']},
-  {n:'Πλ. Β΄ ήχος',g:'hard',b:['pa']},{n:'Βαρύς ήχος',g:'enh',b:['ga']},{n:'Πλ. Δ΄ ήχος',g:'dia',b:['ni']}];
+  {n:'Πλ. Β΄ ήχος',g:'hard',b:['pa']},{n:'Βαρύς ήχος',g:'enh',b:['ga']},{n:'Πλ. Δ΄ ήχος',g:'dia',b:['ni']},
+  {n:'Βαρύς ήχος (από τον Ζω)',g:'dia',b:['zo_','ga']}];
+// order in the list (the index stays the saved value, so older settings keep their meaning)
+const MODE_ORDER=[0,1,2,3,4,5,6,7,9,8];
 const curMode=()=>MODES[cfg.mode]||MODES[0];
 // below Πα the book's scales run by pentachord/triphony, not by octave (Θεωρητικό Ευθυμιάδη § 240–241); the plain diatonic is never touched
 const LOWB={hard:{ni:0,zo_:-4,ke_:-24,di_:-30},enh:{zo_:-6}};
@@ -2131,7 +2134,7 @@ $('full').onclick=()=>{cfg.mini=false;save();layout()};
 
 
 // ---- scale select ----
-$('mode').innerHTML=MODES.map((m,i)=>`<option value="${i}">${m.n}${i?' · '+GNAME[m.g]:''}</option>`).join('');
+$('mode').innerHTML=MODE_ORDER.map(i=>{const m=MODES[i];return`<option value="${i}">${m.n}${i?' · '+GNAME[m.g]:''}</option>`}).join('');
 $('mode').onchange=e=>{cfg.mode=+e.target.value;save();retune();paint();drawTunes();drawSlots()};
 $('pre').addEventListener('change',()=>setTimeout(()=>{retune();paint()}));
 
