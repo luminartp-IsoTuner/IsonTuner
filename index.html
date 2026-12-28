@@ -827,7 +827,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li>Στη Βιβλιοθήκη, το <b>Προσθήκη σε…</b> δίπλα σε κάθε βιβλίο το βάζει σε μια συλλογή χωρίς να το ανοίξεις, ή φτιάχνει νέα συλλογή. Πατώντας ξανά μια συλλογή με ✓, το βιβλίο αφαιρείται από αυτήν.</li>
       <li><b>Αρχική του αναγνώστη:</b> κάθε φορά που μπαίνεις στον αναγνώστη βλέπεις πρώτα την αρχική του: «Συνέχεια» για το βιβλίο και τη σελίδα όπου έμεινες, τις λίστες σου, και άνοιγμα από τους φακέλους, από τη συσκευή ή από τα αποθηκευμένα αντίγραφα. Το ⌂ πάνω αριστερά σε φέρνει πάντα εκεί.</li>
       <li><b>Μέσα στο βιβλίο</b> η πάνω γραμμή έχει το όνομα του βιβλίου (ανοίγει τη λίστα βιβλίων), τη σελίδα (ανοίγει τα περιεχόμενα) και το <b>⋯</b>, με γύρισμα σελίδας κάθετα/οριζόντια, μεγέθυνση, «Προσθήκη σε λίστα», κοινοποίηση του pdf και τη Βιβλιοθήκη.</li>
-      <li><b>Βιβλιοθήκη:</b> τρεις καρτέλες. «Λίστες»: αποθηκεύεις με ένα όνομα όσα βιβλία έχεις ανοιχτά και τα ξανανοίγεις όλα μαζί. «Φάκελοι»: οι φάκελοι της συσκευής σου με τα βιβλία. «Αντίγραφα»: τα pdf που κράτησε η εφαρμογή, όσα άνοιξες από λήψεις ή κοινοποίηση.</li>
+      <li><b>Βιβλιοθήκη:</b> τρεις καρτέλες. «Λίστες»: αποθηκεύεις με ένα όνομα όσα βιβλία έχεις ανοιχτά και τα ξανανοίγεις όλα μαζί. Όσο μια λίστα είναι ανοιχτή, ό,τι κάνεις αποθηκεύεται μόνο του: ένα βιβλίο που ανοίγεις μπαίνει στη λίστα, το ✕ το βγάζει, και η μετακίνηση αλλάζει τη σειρά. «Φάκελοι»: οι φάκελοι της συσκευής σου με τα βιβλία. «Αντίγραφα»: τα pdf που κράτησε η εφαρμογή, όσα άνοιξες από λήψεις ή κοινοποίηση.</li>
       <li><b>Πρόχειρα:</b> κάθε βιβλίο που ανοίγεις και δεν ανήκει σε καμία συλλογή μπαίνει μόνο του στα «Πρόχειρα» (πρώτα στη λίστα των συλλογών). Έτσι δεν χάνεις όσα άνοιξες από λήψεις ή φακέλους, ακόμα κι αν μετά ανοίξεις άλλη συλλογή. Αν βάλεις ένα βιβλίο σε κανονική συλλογή, φεύγει από τα Πρόχειρα. Το «Απαλοιφή» τα αδειάζει, χωρίς να σβήσει κανένα βιβλίο.</li>
       <li><b>Συλλογές</b> (στο ☰): άνοιξε τα βιβλία που χρειάζεσαι, γράψε ένα όνομα, π.χ. «Μαθήματα», «Αναλόγιο», «Κυριακή», και πάτα «Αποθήκευση ανοιχτών». Αργότερα, με το «Άνοιγμα» ανοίγουν όλα μαζί, με τη σειρά τους και με το ίδιο βιβλίο μπροστά. Κάθε βιβλίο ανοίγει στη σελίδα όπου είχες μείνει. Για να αλλάξεις τη σειρά των βιβλίων, σύρε το ⠿ στη Λίστα βιβλίων. Το ⟳ βάζει στη συλλογή τα βιβλία που έχεις τώρα ανοιχτά, με τη σειρά που έχουν, το ✎ τη μετονομάζει και το ✕ τη διαγράφει (τα βιβλία μένουν στη βιβλιοθήκη).</li>
       <li>Μεγέθυνση με τα ⊖ ⊕ ή με δύο δάχτυλα.</li>
@@ -1471,8 +1471,8 @@ function drawAddBox(){const id=SC.shown;if(!id)return;const L=colls();
   $('addbox').querySelectorAll('[data-al]').forEach(b=>b.textContent=L[+b.dataset.al].n)}
 $('addl').onclick=()=>{const o=$('addbox').hidden;$('addbox').hidden=!o;$('addl').setAttribute('aria-expanded',o?'true':'false');if(o)drawAddBox()};
 $('addbox').addEventListener('click',e=>{const id=SC.shown;if(!id)return;const L=colls();const m=t=>{$('almsg').textContent=t};
-  const b=e.target.closest('[data-al]');if(b){const c=L[+b.dataset.al];if(c.tabs.includes(id)){c.tabs=c.tabs.filter(x=>x!==id);if(c.tab===id)c.tab=c.tabs[0]||null;save();drawAddBox();m('Βγήκε από τη λίστα «'+c.n+'».')}
-    else{c.tabs.push(id);if(!c.tab)c.tab=id;leaveScratch(id);save();drawAddBox();m('Μπήκε στη λίστα «'+c.n+'».')}drawColl();return}
+  const b=e.target.closest('[data-al]');if(b){const c=L[+b.dataset.al];if(c.tabs.includes(id)){c.tabs=c.tabs.filter(x=>x!==id);if(c.tab===id)c.tab=c.tabs[0]||null;save();const was=c.n===cfg.collAct;actTouch(c,id,false);if(was){moreOpen(false);return}drawAddBox();m('Βγήκε από τη λίστα «'+c.n+'».')}
+    else{c.tabs.push(id);if(!c.tab)c.tab=id;leaveScratch(id);save();actTouch(c,id,true);drawAddBox();m('Μπήκε στη λίστα «'+c.n+'».')}drawColl();return}
   if(e.target.closest('[data-aln]')){const n=$('alnew').value.trim();if(!n){$('alnew').focus();return}let c=L.find(x=>x.n===n&&!x.scratch);
     if(c){if(!c.tabs.includes(id))c.tabs.push(id)}else{c={n,tabs:[id],tab:id};L.push(c)}leaveScratch(id);save();drawAddBox();drawColl();m('Μπήκε στη λίστα «'+n+'».')}});
 $('addbox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='alnew'){e.preventDefault();$('addbox').querySelector('[data-aln]').click()}});
@@ -1486,9 +1486,9 @@ function drawBk(){const L=Array.isArray(cfg.coll)?cfg.coll:[];
   $('bkcol').textContent=cfg.collAct?'λίστα «'+cfg.collAct+'»':'';
   // the open list: a Save button when the books open differ from what the list holds; Πρόχειρα also has Clear
   const ci=L.findIndex(c=>c.n===cfg.collAct),c=L[ci],held=c?c.tabs.filter(hasBook):[],dirty=c&&held.join('|')!==cfg.tabs.join('|');
-  $('bksv').hidden=!c||(!dirty&&!(c.scratch&&held.length));
-  $('bksv').innerHTML=c?(dirty?`<small>Άλλαξαν τα βιβλία της λίστας «${esc(c.n)}». Πάτα Αποθήκευση για να μείνει έτσι.</small><button class="btn pri" data-bs="1">Αποθήκευση</button>`:'')+
-    (c.scratch&&held.length?`<button class="btn" data-bclr="1">Απαλοιφή Πρόχειρων</button>`:''):'';
+  $('bksv').hidden=!(c&&c.scratch&&held.length);
+  $('bksv').innerHTML=c&&c.scratch&&held.length?`<button class="btn" data-bclr="1">Απαλοιφή Πρόχειρων</button>`:'';
+  if(c&&!c.scratch)$('bkcol').textContent='λίστα «'+cfg.collAct+'» · οι αλλαγές αποθηκεύονται μόνες τους';
   $('bkl').innerHTML=cfg.tabs.length?cfg.tabs.map(id=>`<div class="bkr${id===cfg.tab?' act':''}" data-t="${id}"><span class="bkg" aria-label="Σύρε για αλλαγή σειράς" title="Σύρε για αλλαγή σειράς">⠿</span><button class="bkn">${esc(bookName(id))}</button><button class="bkx" data-x="${id}" aria-label="Κλείσιμο βιβλίου">✕</button></div>`).join('')
     :'<p style="padding:10px 14px;margin:0;color:var(--mute);font-size:14px">Δεν έχεις ανοιχτά βιβλία. Άνοιξε από τη βιβλιοθήκη ή μια συλλογή.</p>';
   $('bkcs').innerHTML=L.map((c,i)=>c.scratch&&!c.tabs.length?'':`<button data-ci="${i}" class="${c.n===cfg.collAct?'on':''}">${c.scratch?'📝 ':''}${esc(c.n)}${c.scratch?' ('+c.tabs.length+')':''}</button>`).join('');
@@ -1612,12 +1612,17 @@ async function oPages(){const d=SC.cur?.d;if(!d)return;for(const r of $('olist')
     if(x.pg||!x.dest)continue;try{const q=await resolveDest(x.dest);if(q){x.pg=q.idx+1;const g=r.querySelector('.og');if(g)g.textContent='σ. '+x.pg}}catch(e){}if(SC.cur?.d!==d)return}}
 function relayout(){const v=$('view');if(HM()){const i=curPage();build();toPage(i,false);return}const f=v.scrollHeight?v.scrollTop/v.scrollHeight:0;build();v.scrollTop=f*v.scrollHeight}
 function setZoom(z){if(!SC.cur)return;SC.cur.z=Math.max(0.4,Math.min(4,z));relayout();keepPos()}
+// the open list follows what you do: a book you open joins it, ✕ takes it out, moving changes its order; saved at once
+function actTouch(c,id,added){if(!c||c.n!==cfg.collAct)return;
+  if(added){if(!cfg.tabs.includes(id)){cfg.tabs.push(id);drawTabs()}}else if(cfg.tabs.includes(id))closeTab(id)}
+function syncAct(){const c=colls().find(x=>x.n===cfg.collAct);if(!c)return;if(c.tabs.join('|')===cfg.tabs.join('|')&&c.tab===cfg.tab)return;
+  c.tabs=[...cfg.tabs];c.tab=cfg.tabs.includes(cfg.tab)?cfg.tab:(cfg.tabs[0]||null);if(!c.scratch)c.tabs.forEach(leaveScratch);save();if($('lib').open)drawColl()}
 function openDoc(id){hideHome();
   if(!cfg.tabs.includes(id))cfg.tabs.push(id);toScratch(id);
-  cfg.tab=id;save();drawTabs();showDoc(id);
+  cfg.tab=id;syncAct();save();drawTabs();showDoc(id);
 }
 function closeDocMem(id){const d=SC.docs[id];if(d){try{d.pdf.destroy()}catch(e){}delete SC.docs[id]}}
-function closeTab(id){const i=cfg.tabs.indexOf(id);if(i<0)return;if(id===SC.shown)keepPos();cfg.tabs.splice(i,1);closeDocMem(id);
+function closeTab(id){const i=cfg.tabs.indexOf(id);if(i<0)return;if(id===SC.shown)keepPos();cfg.tabs.splice(i,1);closeDocMem(id);queueMicrotask(syncAct);
   if(cfg.tab===id)cfg.tab=cfg.tabs[Math.min(i,cfg.tabs.length-1)]||null;save();drawTabs();if(SC.shown!==cfg.tab)showDoc(cfg.tab)}
 let LTAB='c';
 function libTab(t){const canF='showDirectoryPicker' in window;$('ltf').hidden=false;if(!['c','f','p'].includes(t))t='c';LTAB=t;
@@ -1640,7 +1645,7 @@ $('bkl').addEventListener('click',e=>{if(Date.now()-($('bkl')._noclick||0)<400)r
   B.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.pid)return;const b=B.getBoundingClientRect();if(e.clientY<b.top+24)B.scrollTop-=8;else if(e.clientY>b.bottom-24)B.scrollTop+=8;
     st.r.style.transform=`translateY(${e.clientY-st.y0+B.scrollTop-st.s0}px)`;st.ly=e.clientY});
   const end=()=>{if(!st)return;const y=st.ly??st.y0,others=[...B.querySelectorAll('.bkr')].filter(c=>c!==st.r);let i=others.findIndex(c=>{const q=c.getBoundingClientRect();return y<q.top+q.height/2});if(i<0)i=others.length;
-    const ids=others.map(c=>c.dataset.t);ids.splice(i,0,st.id);if(ids.join()!==cfg.tabs.join()){cfg.tabs=ids;save()}B._noclick=Date.now();st=null;drawTabs();drawBk();if($('lib').open)drawColl()};
+    const ids=others.map(c=>c.dataset.t);ids.splice(i,0,st.id);if(ids.join()!==cfg.tabs.join()){cfg.tabs=ids;syncAct();save()}B._noclick=Date.now();st=null;drawTabs();drawBk();if($('lib').open)drawColl()};
   B.addEventListener('pointerup',end);B.addEventListener('pointercancel',end)})();
 $('libb').onclick=()=>{moreOpen(false);openLib()};$('libx').onclick=()=>$('lib').close();
 $('zin').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('zout').onclick=()=>setZoom((SC.cur?.z||1)/1.25);
@@ -1721,8 +1726,8 @@ function addToPanel(id,btn){const old=$('lib').querySelector('.addto');const sam
   const soon=()=>{clearTimeout(p._t);p._t=setTimeout(()=>{if(p.isConnected)close()},1300)};
   p.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
     if(b.hasAttribute('data-aclose')){close();return}
-    if(b.dataset.ac!=null){const c=L[+b.dataset.ac];if(c.tabs.includes(id)){c.tabs=c.tabs.filter(x=>x!==id);if(c.tab===id)c.tab=c.tabs[0]||null;b.classList.remove('on');b.textContent=c.n;msg('Αφαιρέθηκε από τη συλλογή «'+c.n+'».')}
-      else{c.tabs.push(id);if(!c.tab)c.tab=id;leaveScratch(id);b.classList.add('on');b.textContent='✓ '+c.n;msg('Προστέθηκε στη συλλογή «'+c.n+'».')}save();drawColl();refreshLibNote(id);soon()}
+    if(b.dataset.ac!=null){const c=L[+b.dataset.ac];if(c.tabs.includes(id)){c.tabs=c.tabs.filter(x=>x!==id);if(c.tab===id)c.tab=c.tabs[0]||null;b.classList.remove('on');b.textContent=c.n;actTouch(c,id,false);msg('Αφαιρέθηκε από τη λίστα «'+c.n+'».')}
+      else{c.tabs.push(id);if(!c.tab)c.tab=id;leaveScratch(id);actTouch(c,id,true);b.classList.add('on');b.textContent='✓ '+c.n;msg('Προστέθηκε στη συλλογή «'+c.n+'».')}save();drawColl();refreshLibNote(id);soon()}
     else if(b.hasAttribute('data-anew')){const inp=p.querySelector('input'),n=inp.value.trim();if(!n){msg('Γράψε ένα όνομα.');inp.focus();return}
       let c=L.find(x=>x.n===n&&!x.scratch);if(c){if(!c.tabs.includes(id))c.tabs.push(id)}else{c={n,tabs:[id],tab:id};L.push(c)}leaveScratch(id);save();drawColl();const keep=id;p.remove();drawLib();drawFolder();
       const nb=[...$('lib').querySelectorAll('[data-a]')].find(x=>x.dataset.a===keep);if(nb){addToPanel(keep,nb);const np=$('lib').querySelector('.addto');np._t=setTimeout(()=>{if(np.isConnected)np.remove()},1600);np.querySelector('.atm').textContent='Φτιάχτηκε η συλλογή «'+n+'» με αυτό το βιβλίο.'}}});
