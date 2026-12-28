@@ -536,12 +536,12 @@ body.vzc .viz{height:92px}body.vzc .vzs{width:40px;height:88px}body.vzc .vzn b{f
   <button class="ib" id="gear" aria-label="Ρυθμίσεις">⚙</button>
   <button class="vstep v2" data-vs="-1" aria-label="Ένταση μείον 5%">−</button><input type="range" id="vol2" min="0" max="1.5" step="0.01" value="1" aria-label="Ένταση"><button class="vstep v2" data-vs="1" aria-label="Ένταση συν 5%">+</button><b class="volv" id="vol2v" aria-hidden="true">100%</b>
   <select id="pre3" aria-label="Σετ ήχων"></select>
-  <button class="ib" id="vox2" aria-label="Εναλλαγή ανδρικής ή γυναικείας φωνής">Ανδ</button>
+  <button class="ib" id="vox2" aria-label="Εναλλαγή ανδρικού ή γυναικείου τόνου">Ανδ</button>
   <button class="ib" id="mq" aria-label="Μετρονόμος έναρξη ή στοπ" title="Μετρονόμος">♩</button>
   <button class="ib" id="scb2" aria-label="Παρτιτούρα" title="Παρτιτούρα"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M8 10h5M8 13h5"/></svg></button>
   <button class="ib" id="full" aria-label="Μεγάλη διάταξη" title="Μεγάλη διάταξη">⤢</button>
 </div>
-<div class="pre"><label for="pre">Σετ</label><select id="pre"></select><span id="info"></span><button class="stp" id="vox" aria-pressed="false" style="height:44px;min-width:92px"><small>φωνή</small><b id="voxv">Ανδρική</b></button></div>
+<div class="pre"><label for="pre">Σετ</label><select id="pre"></select><span id="info"></span><button class="stp" id="vox" aria-pressed="false" style="height:44px;min-width:92px"><small>τόνος</small><b id="voxv">Ανδρικός</b></button></div>
 <div class="pre"><label for="mode">Κλίμακα</label><select id="mode" style="max-width:none"></select></div>
 
 <style>
@@ -755,7 +755,7 @@ body.vside.k3 .keys{width:100%;height:100%;grid-template-columns:repeat(4,1fr);g
 body.vside.k3 .k[data-id=gas]{order:0}body.vside.k3 .k[data-id=di]{order:1}body.vside.k3 .k[data-id=ke]{order:2}body.vside.k3 .k[data-id=zoh]{order:3}body.vside.k3 .k[data-id=ni]{order:4}body.vside.k3 .k[data-id=pa]{order:5}body.vside.k3 .k[data-id=vou]{order:6}body.vside.k3 .k[data-id=ga]{order:7}body.vside.k3 .k[data-id=di_]{order:8}body.vside.k3 .k[data-id=ke_]{order:9}body.vside.k3 .k[data-id=zob]{order:10}body.vside.k3 .k[data-id=zo_]{order:11}
 /* full screen: only the keys, the volume and the way back */
 body.score #fsb{display:none!important}
-#fsx{display:none}body.fs #fsx{display:inline-flex;align-items:center;gap:6px;padding:0 14px}
+#fsx{display:none}body.fs #fsx{display:inline-flex;align-items:center;gap:6px;padding:0 14px;position:fixed;z-index:40;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));min-height:46px}
 body.fs>.pre,body.fs>#viz,body.fs>#lant,body.fs .bot>.mchip:not(#fsx),body.fs>.metp{display:none!important}
 /* full screen keeps the transposition (▼ +0 ▲ and the step) on top */
 body.fs>.top>.sp,body.fs #fsb,body.fs #gear,body.fs .top .v2,body.fs #vol2,body.fs #vol2v,body.fs #pre3,body.fs #vox2,body.fs #mq{display:none!important}
@@ -1028,7 +1028,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
       <li>Πάτα έναν φθόγγο για να ηχεί συνεχώς. Ξαναπάτα τον για να σταματήσει.</li>
       <li>Κάθε φορά που ανοίγει, το IsoTuner ξεκινά με τις <b>ρυθμίσεις εκκίνησης</b>. Η προεπιλογή είναι Ήχος 2, ένταση 20%, Διατονική, μετατόπιση 0. Στο ⚙ → Ρυθμίσεις εκκίνησης, το «Αποθήκευση ως εκκίνηση» κρατά τις τρέχουσες ρυθμίσεις για τα επόμενα ανοίγματα, το «Εφαρμογή τώρα» τις επαναφέρει αμέσως και το «Επαναφορά προεπιλογών» γυρνά στην προεπιλογή. Εμφάνιση, διάταξη, βιβλία και δείγματα μένουν πάντα όπως τα άφησες.</li>
       <li>Αν πατήσεις άλλον φθόγγο, ο προηγούμενος σβήνει ομαλά και μπαίνει ο νέος. Τη διάρκεια της μετάβασης τη ρυθμίζεις στο «Μετάβαση ίσου».</li>
-      <li>Το κουμπί <b>φωνή</b> εναλλάσσει ανδρική και γυναικεία. Στη γυναικεία όλη η κλίμακα ανεβαίνει μια πέμπτη (42 μόρια).</li>
+      <li>Το κουμπί <b>τόνος</b> εναλλάσσει ανδρικό και γυναικείο τόνο. Στη γυναικεία όλη η κλίμακα ανεβαίνει μια πέμπτη (42 μόρια).</li>
       <li>Στην κάτω γραμμή: ένταση (έως 150%), μετρονόμος ♩, παρτιτούρες και άσκηση φωνής. Στην παρτιτούρα η ένταση είναι στη μπάρα πάνω από τα πλήκτρα.</li>
     </ul>
 
@@ -1060,7 +1060,8 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 
     <h3 id="h-tune">Κούρδισμα φθόγγων</h3>
     <ul>
-      <li><b>Πλήρης οθόνη</b> (το κουμπί με τις τέσσερις γωνίες, δίπλα στο ⚙): μένουν μόνο τα πλήκτρα και η ένταση, και κρύβονται οι γραμμές του συστήματος. Το «Έξοδος» κάτω δεξιά (ή το Πίσω της συσκευής) σε γυρίζει στην κανονική οθόνη.</li>
+      <li><b>Διπλό πάτημα στο κέντρο της σελίδας</b> στον αναγνώστη: όλη η σελίδα χωράει στην οθόνη. Ξανά διπλό πάτημα: πίσω στο πλήρες πλάτος.</li>
+      <li><b>Πλήρης οθόνη</b> (το κουμπί με τις τέσσερις γωνίες, δίπλα στο ⚙): μένουν μόνο τα πλήκτρα και η ένταση, και κρύβονται οι γραμμές του συστήματος. Το «Έξοδος» πάνω αριστερά (ή το Πίσω της συσκευής) σε γυρίζει στην κανονική οθόνη.</li>
       <li><b>Εμφάνιση</b> (⚙ → καρτέλα Εμφάνιση): διαλέγεις θέμα (κλασικά, τρισδιάστατα, μάρμαρα, επαγγελματικά), πώς γράφονται οι χαμηλοί φθόγγοι (▾δι, ↓δι ή «Δι χαμηλός»), αν τα χαμηλά πλήκτρα είναι πιο σκούρα ή «βαθουλωτά», το φανάρι (στο οριζόντιο τάμπλετ: ψηλό στο πλάι με την κλίμακα πάνω από τα πλήκτρα, ή σε λωρίδα επάνω, και τα πλήκτρα δίπλα του σε 2 ή 3 σειρές), τη διάταξη των πλήκτρων και αν στον αναγνώστη (όρθια οθόνη) τα πλήκτρα θα είναι κάτω ή πάνω από το βιβλίο.</li>
       <li>Στο ⚙ → καρτέλα Κούρδισμα μετακινείς όποιον φθόγγο θέλεις με βήμα 0,1 μορίου, ακόμα κι ενώ ηχεί. Δίπλα, στη στήλη «Ένταση», κάνεις κάθε φθόγγο πιο δυνατό ή πιο σιγανό κατά 1 dB (από −15 έως +9). Η ένταση κρατιέται για κάθε σετ χωριστά. Πάτα μια τιμή για να γυρίσει στο 0.</li>
       <li>Ισχύει για το σετ και την κλίμακα που είναι επιλεγμένα τότε. Ο μετατοπισμένος φθόγγος δείχνει την τιμή του πάνω στο πλήκτρο, π.χ. «+0,3».</li>
@@ -1468,7 +1469,7 @@ function showInfo(){
   $('info').textContent=loading?'φόρτωση…':!n?'συνθετικός ήχος':o?`${o} δικά σου δείγματα`:'';
 }
 function showCfg(){
-  $('voxv').textContent=cfg.fem?'Γυναικεία':'Ανδρική';$('vox').setAttribute('aria-pressed',!!cfg.fem);
+  $('voxv').textContent=cfg.fem?'Γυναικείος':'Ανδρικός';$('vox').setAttribute('aria-pressed',!!cfg.fem);
   $('vox2').textContent=cfg.fem?'Γυν':'Ανδ';$('vox2').setAttribute('aria-pressed',!!cfg.fem);
   $('trv').textContent=fmtM(cfg.tr);
   $('up').textContent='▲';$('dn').textContent='▼';
@@ -2165,8 +2166,15 @@ function pmLabel(){$('pmv').textContent=HM()?'↔ οριζόντια':'↕ κά�
 function setPmode(m){cfg.pmode=m==='h'?'h':'v';save();$('pmode').value=cfg.pmode;pmLabel();
   if(SC.cur){const i=curPage();build();if(HM())toPage(i,false);else goPage(i);setTimeout(()=>{keepPos();pgInfo()},80)}}
 $('pmb').onclick=()=>setPmode(HM()?'v':'h');$('pmode').onchange=e=>setPmode(e.target.value);
-$('view').addEventListener('click',e=>{if(!cfg.tapturn||!SC.cur||e.target.closest('.lk'))return;const r=$('view').getBoundingClientRect();
-  const t=HM()?(e.clientX-r.left)/r.width:(e.clientY-r.top)/r.height;if(t>0.66)turn(1);else if(t<0.34)turn(-1)});
+function fitPage(){const c=SC.cur;if(!c)return;const v=$('view'),VW=v.clientWidth-12,VH=v.clientHeight-12,i=curPage(),sz=c.d.sz[i]||c.d.sz[0],w=sz[0],h=sz[1];
+  const zf=HM()?1:Math.max(0.4,Math.min(1,VH*w/(h*VW)));c.z=Math.abs(c.z-zf)<0.02?1:zf;build();
+  if(HM())toPage(i,false);else{const el=$('pages').children[i];if(el)v.scrollTop=Math.max(0,el.offsetTop-Math.max(0,(v.clientHeight-el.offsetHeight)/2))}keepPos()}
+let lastMid=0;
+$('view').addEventListener('click',e=>{if(!SC.cur||e.target.closest('.lk'))return;const r=$('view').getBoundingClientRect();
+  const t=HM()?(e.clientX-r.left)/r.width:(e.clientY-r.top)/r.height,mx=(e.clientX-r.left)/r.width,my=(e.clientY-r.top)/r.height;
+  // double tap in the middle: the whole page fits the screen, or back to full width
+  if(mx>0.25&&mx<0.75&&my>0.25&&my<0.75){const now=Date.now();if(now-lastMid<380){lastMid=0;fitPage();return}lastMid=now;if(!cfg.tapturn)return}
+  if(!cfg.tapturn)return;if(t>0.66)turn(1);else if(t<0.34)turn(-1)});
 addEventListener('keydown',e=>{if(!cfg.score||!$('outl').hidden&&e.target===$('pgno')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||$('lib').open||$('set').open)return;
   if(['PageDown','ArrowDown','ArrowRight',' '].includes(e.key)){e.preventDefault();turn(1)}
   else if(['PageUp','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();turn(-1)}});
