@@ -1314,7 +1314,8 @@ const curMode=()=>MODES[cfg.mode]||MODES[0];
 const LOWB={hard:{ni:0,zo_:-4,ke_:-24,di_:-30},enh:{zo_:-6}};
 const TEMP={ni:0,pa:12,vou:24,ga:30,di:42,ke:54,zo:66};
 const scale=()=>TEMPER[cfg.preset]&&curMode().g==='dia'?TEMP:GEN[curMode().g];
-const zoAmt=()=>g0temper()?6:+cfg.zo;
+// in the enharmonic genus the scale already holds Ζω with ύφεση a semitone (6 μόρια) above Κε, so no extra lowering
+const zoAmt=()=>curMode().g==='enh'?0:g0temper()?6:+cfg.zo;
 const g0temper=()=>!!(TEMPER[cfg.preset]&&curMode().g==='dia');
 const M=s=>{const g=scale();if(s.mx!=null)return typeof s.mx==='string'?g[s.mx]:s.mx;if(s.alt==='ga')return g.ga+ +cfg.ga;if(s.alt==='zo')return g.zo-72-zoAmt();if(s.alt==='zoh')return g.zo-zoAmt();
   const ob=g0temper()?null:(LOWB[curMode().g]||{})[s.id];if(ob!=null)return ob;
