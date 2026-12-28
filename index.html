@@ -756,8 +756,11 @@ body.vside.k3 .k[data-id=gas]{order:0}body.vside.k3 .k[data-id=di]{order:1}body.
 /* full screen: only the keys, the volume and the way back */
 body.score #fsb{display:none!important}
 #fsx{display:none}body.fs #fsx{display:inline-flex;align-items:center;gap:6px;padding:0 14px}
-body.fs>.top,body.fs>.pre,body.fs>#viz,body.fs .bot>.mchip:not(#fsx),body.fs>.metp{display:none!important}
-body.fs .pad{padding-top:max(8px,env(safe-area-inset-top))}
+body.fs>.pre,body.fs>#viz,body.fs>#lant,body.fs .bot>.mchip:not(#fsx),body.fs>.metp{display:none!important}
+/* full screen keeps the transposition (▼ +0 ▲ and the step) on top */
+body.fs>.top>.sp,body.fs #fsb,body.fs #gear,body.fs .top .v2,body.fs #vol2,body.fs #vol2v,body.fs #pre3,body.fs #vox2,body.fs #mq{display:none!important}
+body.fs>.top{justify-content:center}
+
 /* reader, upright: the keys can sit above the book */
 @media (orientation:portrait){body.kup.score>#score{order:3}body.kup.score>.top{order:1}body.kup.score>.pad{order:2}}
 body.nopad .pad{display:none!important}
@@ -1639,7 +1642,7 @@ $('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.leng
 
 function layout(){const sc=!!cfg.score,m=!!cfg.mini||sc||innerHeight<460;document.body.classList.toggle('vzon',cfg.viz!==false&&innerWidth>=340&&innerHeight>=(innerWidth>=600?540:700));
   // the tall lantern at the side: landscape tablet, main screen only
-  const side=(cfg.vside||'side')==='side'&&document.body.classList.contains('vzon')&&innerWidth>innerHeight&&innerWidth>=900&&!m&&!sc&&!document.body.classList.contains('aux')&&!document.body.classList.contains('fs');
+  const side=(cfg.vside||'side')==='side'&&document.body.classList.contains('vzon')&&innerWidth>innerHeight&&innerWidth>=760&&innerHeight>=480&&!m&&!sc&&!document.body.classList.contains('aux')&&!document.body.classList.contains('fs');
   document.body.classList.toggle('vside',side);document.body.classList.toggle('k3',side&&cfg.krows==='3');
   const vz=document.querySelector('#viz .vzs,#lant .vzs');if(vz){const home=side?$('lant'):$('viz');if(vz.parentElement!==home)home.prepend(vz)}document.body.classList.toggle('vzc',innerHeight<780);document.body.classList.toggle('score',sc);document.body.classList.toggle('mini',m);vizPaint();$('full').classList.toggle('show',!!cfg.mini);if(sc)scoreShow()}
 // the screen height, measured: when the installed app starts, Android sometimes reports the height before the system bars settle,
