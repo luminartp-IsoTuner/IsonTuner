@@ -748,7 +748,7 @@ body.aux #viz{display:none!important}
 body.vside{display:grid;grid-template-columns:clamp(150px,15vw,200px) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
 body.vside>.top{grid-row:1}body.vside>.pre{grid-row:2}body.vside>.bot{grid-row:5}body.vside>.metp{grid-row:6}
 body.vside>.top,body.vside>.pre,body.vside>.bot,body.vside>.metp{grid-column:1/-1}
-body.vside>#viz{grid-column:2;grid-row:3;height:104px;margin-left:6px;padding-left:16px}
+body.vside>#viz{grid-column:2;grid-row:3;height:132px;margin-left:6px;padding-left:16px}
 body.vside>#lant{display:flex;grid-column:1;grid-row:3/5;height:auto;margin:4px 0 6px 10px;padding:0;justify-content:center;align-items:center}
 body.vside>#lant .vzs{width:calc(100% - 14px);height:auto;aspect-ratio:120/262;max-height:96%}
 body.vside>.pad{grid-column:2;grid-row:4}
@@ -1288,11 +1288,14 @@ const MODES=[{n:'Διατονική (χωρίς ήχο)',g:'dia',b:[]},{n:'Α΄ 
   {n:'Γ΄ ήχος',g:'enh',b:['ga']},{n:'Δ΄ ήχος',g:'dia',b:['di','vou']},{n:'Πλ. Α΄ ήχος',g:'dia',b:['pa','ke_']},
   {n:'Πλ. Β΄ ήχος',g:'hard',b:['pa']},{n:'Βαρύς ήχος',g:'enh',b:['ga']},{n:'Πλ. Δ΄ ήχος',g:'dia',b:['ni']}];
 const curMode=()=>MODES[cfg.mode]||MODES[0];
+// below Πα the book's scales run by pentachord/triphony, not by octave (Θεωρητικό Ευθυμιάδη § 240–241); the plain diatonic is never touched
+const LOWB={hard:{ni:0,zo_:-4,ke_:-24,di_:-30},enh:{zo_:-6}};
 const TEMP={ni:0,pa:12,vou:24,ga:30,di:42,ke:54,zo:66};
 const scale=()=>TEMPER[cfg.preset]&&curMode().g==='dia'?TEMP:GEN[curMode().g];
 const zoAmt=()=>g0temper()?6:+cfg.zo;
 const g0temper=()=>!!(TEMPER[cfg.preset]&&curMode().g==='dia');
 const M=s=>{const g=scale();if(s.alt==='ga')return g.ga+ +cfg.ga;if(s.alt==='zo')return g.zo-72-zoAmt();if(s.alt==='zoh')return g.zo-zoAmt();
+  const ob=g0temper()?null:(LOWB[curMode().g]||{})[s.id];if(ob!=null)return ob;
   const lo={di_:'di',ke_:'ke',zo_:'zo'}[s.id];return lo?g[lo]-72:g[s.id]};
 const tkey=()=>cfg.preset+':'+cfg.mode;
 const tun=s=>+((cfg.tune||{})[tkey()]||{})[s.id]||0;
@@ -1407,7 +1410,29 @@ function niHz(){const f=refNi();if(PR.nh&&PR.nhf===f)return PR.nh;let h=f;const 
 new ResizeObserver(()=>vizPaint()).observe($('vzl'));
 const VZ=['di_','ke_','zo_','ni','pa','vou','ga','di','ke','zo_^','ni^','pa^','vou^'];
 // the upper Ζω΄ Νη΄ Πα΄ Βου΄ have no key of their own: they are the octave (72 μόρια) of Ζω Νη Πα Βου
-const vzM=id=>id.endsWith('^')?Mt(byId(id.slice(0,-1)))+72:Mt(byId(id));
+const vzM=id=>id==='ni^'?scale().ni+72+tun(byId('ni')):id==='zo_^'?scale().zo+tun(byId('zo_')):id.endsWith('^')?Mt(byId(id.slice(0,-1)))+72:Mt(byId(id));
+// martyries of the ladder, drawn as our own strokes after the traditional signs (Θεωρητικό Ευθυμιάδη § 39, 239–241)
+const MSIGN={
+ D:'<path d="M7.5 19.5a3.6 3.6 0 1 1 3.4-4.6M10.9 14.9C10.4 9 11.5 5.2 14.6 5.2c3 0 3.6 3.6 3.2 9.4-.2 2.8.4 4.6 3.2 5"/>',
+ A:'<circle cx="10.2" cy="10.4" r="4.4"/><path d="M14.6 7.2v13.3M12.4 20.5h4.4"/>',
+ L:'<path d="M6.5 5.2c1.6-1 3.2-.4 4.2 1.4l7.8 13.6c.4.7 1.2.9 2 .6M11.6 10.5 5.8 20.4"/>',
+ N:'<path d="M3.4 9.4c1-1.6 2.5-1.6 2.8.3v9.8M6.2 11.6c1-2.6 4.9-2.8 5.1.4v9.4c0 .8.6 1.2 1.3.9M12.8 9.4c1-1.6 2.5-1.6 2.8.3v9.8M15.6 11.6c1-2.6 4.9-2.8 5.1.4v9.4c0 .8.6 1.2 1.3.9"/>',
+ Z:'<path d="M2.5 13c1.6-4.6 5.6-4.6 8.6-.6 3.1 4.1 7.6 4.8 12.4.2"/><path d="M15 15.2c3.3-.4 6-1.8 8.5-4.1-1.4 3.8-4.2 5.6-8.5 4.1z" FILL/>',
+ HP:'<path d="M3.5 10.6c-1 3 .3 4.4 2.6 4.4h12.6c2.3 0 3.6-1.4 2.6-4.4"/>',
+ HD:'<circle cx="9.6" cy="15" r="4.2"/><path d="M12.6 12 19.6 5"/>',
+ SD:'<path d="M3.5 12.6c-1 3 .3 4.4 2.6 4.4h12.6c2.3 0 3.6-1.4 2.6-4.4"/><circle cx="10.2" cy="10.6" r="1.1" FILL/><circle cx="13.8" cy="10.6" r="1.1" FILL/>',
+ SK:'<circle cx="10.6" cy="13.6" r="4"/><path d="M5 19.2 17.6 6.6M16 4.4l4 4M20 4.4l-4 4"/>'};
+const MSET={dia:['D','A','Z','D','A','L','N','Dd','Ad','L','N','A','L'],
+ soft:['SK','SD','SK','SD','SK','SD','SK','SD','SK','SD','SK','SD','SK'],
+ hard:['HP','HD','HP','HD','HP','HD','HP','HD','HP','HD','HP','HD','HP'],
+ enh:['N','D','A','N','D','A','N','Dd','Ad','N','Dd','Ad','N']};
+const MLET=['Δ','ϰ','ζ','ν','π','ϐ','Γ','Δ','ϰ','ζ','ν','π','ϐ'];
+// i: index in VZ; s: sign size; top: upper edge; whole martyria is about 1.75·s tall
+function martyria(i,x,top,s,col){let k=MSET[curMode().g||'dia'][i];const below=i<2,prime=i>8,dots=k.endsWith('d');k=k.replace('d','');
+  const sc=s/24,sig=`<g transform="translate(${(x-12*sc).toFixed(1)} ${(below?top:top+s*.78).toFixed(1)}) scale(${sc.toFixed(3)})" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${MSIGN[k].replaceAll('FILL','fill="'+col+'"')}</g>`;
+  const lt=`<text x="${x}" y="${(below?top+s*1.66:top+s*.6).toFixed(1)}" text-anchor="middle" font-family="GFS Didot,Georgia,serif" font-style="italic" font-size="${(s*.66).toFixed(1)}" fill="${col}">${MLET[i]}${prime?'΄':''}</text>`;
+  const dt=dots?`<circle cx="${x-s*.13}" cy="${top+s*.74}" r="${s*.05}" fill="${col}"/><circle cx="${x+s*.13}" cy="${top+s*.74}" r="${s*.05}" fill="${col}"/>`:'';
+  return lt+dt+sig}
 const vzN=id=>id.endsWith('^')?byId(id.slice(0,-1)).n.replace('Ζω','Ζω').replace(/^(\S+)$/,'$1')+'΄':byId(id).n;
 function vizPaint(){if(!document.body.classList.contains('vzon'))return;
   const ids=Object.keys(voices),last=ids[ids.length-1],s=last&&byId(last),lit=!!s;$('viz').classList.toggle('lit',lit);$('lant').classList.toggle('lit',lit);
@@ -1416,9 +1441,15 @@ function vizPaint(){if(!document.body.classList.contains('vzon'))return;
     $('vzh').textContent=fz(f,1)+' Hz';$('vzm').textContent=fmtM(cfg.tr)+' μόρια'+(cfg.fem?' · γυναικεία':'')}
   else{$('vzn').textContent='—';$('vzh').textContent='';$('vzm').textContent='σιωπή'}
   // ladder: every natural phthong of the app, low Δι to high Κε, at its true distance in moria for the current scale and tuning
-  const big=!document.body.classList.contains('vzc'),SH=big?62:48,LY=big?24:17,NY=big?46:35,DY=big?55:42,IF=big?10.5:8.5;
+  const big=!document.body.classList.contains('vzc'),IF=big?10.5:8.5;
   const P=VZ.map(vzM),lo=P[0],hi=P[P.length-1],W=Math.max(200,Math.round($('vzl').clientWidth||300)),X=m=>16+(m-lo)/(hi-lo)*(W-32),gap=Math.min(...P.slice(1).map((m,i)=>X(m)-X(P[i]))),fs=Math.max(8.5,Math.min(big?15:12,gap*0.52));
+  // martyries row on top: size from the average spacing; signs that would touch are pushed apart a little
+  const avg=(X(hi)-X(lo))/(P.length-1),ms=Math.max(big?12:10,Math.min(big?21:15,avg*.62)),md=ms*.92,MX=P.map(X);
+  for(let r=0;r<40;r++){let mv=0;for(let i=1;i<MX.length;i++){const d=MX[i]-MX[i-1];if(d<md){const h=(md-d)/2;MX[i-1]-=h;MX[i]+=h;mv=1}}
+    MX[0]=Math.max(MX[0],ms*.5);MX[MX.length-1]=Math.min(MX[MX.length-1],W-ms*.5);if(!mv)break}
+  const MH=Math.round(ms*1.8)+3,SH=(big?62:48)+MH,LY=(big?24:17)+MH,NY=(big?46:35)+MH,DY=(big?55:42)+MH;
   let g=`<svg width="${W}" height="${SH}" viewBox="0 0 ${W} ${SH}"><line x1="${X(lo)}" y1="${LY}" x2="${X(hi)}" y2="${LY}" stroke="var(--keyb)" stroke-width="2" stroke-linecap="round"/>`;
+  VZ.forEach((id,i)=>{g+=martyria(i,+MX[i].toFixed(1),1,ms,voices[id]?'var(--gold)':'var(--ink)')});
   VZ.forEach((id,i)=>{const a=!!voices[id],x=X(P[i]),low=id.endsWith('_'),up=id.endsWith('^');
     if(i<VZ.length-1){const d=P[i+1]-P[i];g+=`<text x="${(x+X(P[i+1]))/2}" y="${LY-8}" text-anchor="middle" font-size="${IF}" fill="var(--mute)">${fz(d,d%1?1:0)}</text>`}
     g+=`<circle cx="${x}" cy="${LY}" r="${a?5.5:3.4}" fill="${a?'var(--gold)':(up?'var(--card)':'var(--key)')}" stroke="var(--gold)" stroke-width="1.5" ${up?'stroke-dasharray="2 1.6"':''}/>`;
