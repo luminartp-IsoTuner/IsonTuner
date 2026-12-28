@@ -510,7 +510,7 @@ html{overflow:hidden;overscroll-behavior:none}   /* the screen itself never scro
 @media (max-width:420px){.logo{display:none}}
 .stop{font-size:18px;background:var(--red);border-color:var(--red);color:#f6ead2}
 .pre{display:flex;align-items:center;gap:10px;padding:6px 12px 2px}
-.viz{display:none;flex:none;height:118px;margin:4px 10px 0;border-radius:14px;background:color-mix(in srgb,var(--card) 55%,transparent);border:1px solid color-mix(in srgb,var(--keyb) 70%,transparent);overflow:hidden;align-items:center;gap:8px;padding:0 10px 0 4px}
+.viz{display:none;flex:none;height:150px;margin:4px 10px 0;border-radius:14px;background:color-mix(in srgb,var(--card) 55%,transparent);border:1px solid color-mix(in srgb,var(--keyb) 70%,transparent);overflow:hidden;align-items:center;gap:8px;padding:0 10px 0 4px}
 body.vzon .viz{display:flex}body.mini .viz,body.score .viz{display:none!important}
 .vzs{position:relative;flex:none;width:52px;height:114px}.vzs svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s}
 .viz .vl{opacity:0}.viz.lit .vl{opacity:1}.viz.lit .vd{opacity:0}
@@ -520,10 +520,12 @@ body.vzon .viz{display:flex}body.mini .viz,body.score .viz{display:none!importan
 .vzn small{font:13px "Noto Sans",system-ui,sans-serif;color:var(--mute);margin-left:4px}
 #vzh{font-size:13px;color:var(--ink)}#vzm{font-size:12px;color:var(--mute)}#vzl{width:100%}
 /* shorter screens (tablet in landscape, small phones): a compact panel */
-body.vzc .viz{height:92px}body.vzc .vzs{width:40px;height:88px}body.vzc .vzn b{font-size:21px}body.vzc #vzl svg{margin-top:2px}#vzl svg{display:block;margin-top:2px}
+body.vzc .viz{height:112px}body.vzc .vzs{width:40px;height:88px}body.vzc .vzn b{font-size:21px}body.vzc #vzl svg{margin-top:2px}#vzl svg{display:block;margin-top:2px}
 .pre label{font-size:14px;color:var(--mute);width:58px;flex:none}
 .pre select{flex:1;max-width:280px;min-height:44px;font-size:16px;border:1px solid var(--keyb);border-radius:10px;background:var(--key);padding:0 10px}
 #info{font-size:13px;color:var(--mute);white-space:nowrap}
+.pre #mode{flex:1.3;max-width:none;min-width:0}.pre #pre{min-width:0}
+@media (max-width:560px){.pre label{display:none}.pre{gap:6px}.pre select{font-size:15px;padding:0 6px}.pre #vox{min-width:78px!important}#info{display:none}}
 </style>
 <div class="top">
   <button class="ib" id="dn" aria-label="Κατέβασμα">▼</button>
@@ -541,8 +543,7 @@ body.vzc .viz{height:92px}body.vzc .vzs{width:40px;height:88px}body.vzc .vzn b{f
   <button class="ib" id="scb2" aria-label="Παρτιτούρα" title="Παρτιτούρα"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M8 10h5M8 13h5"/></svg></button>
   <button class="ib" id="full" aria-label="Μεγάλη διάταξη" title="Μεγάλη διάταξη">⤢</button>
 </div>
-<div class="pre"><label for="pre">Σετ</label><select id="pre"></select><span id="info"></span><button class="stp" id="vox" aria-pressed="false" style="height:44px;min-width:92px"><small>τόνος</small><b id="voxv">Ανδρικός</b></button></div>
-<div class="pre"><label for="mode">Κλίμακα</label><select id="mode" style="max-width:none"></select></div>
+<div class="pre"><label for="pre">Σετ</label><select id="pre"></select><span id="info"></span><label for="mode" class="sr">Κλίμακα</label><select id="mode" title="Κλίμακα"></select><button class="stp" id="vox" aria-pressed="false" style="height:44px;min-width:92px"><small>τόνος</small><b id="voxv">Ανδρικός</b></button></div>
 
 <style>
 .pad{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;padding:6px 12px}
@@ -744,12 +745,13 @@ body.edit .k{border-style:dashed}
 body.aux #viz{display:none!important}
 /* landscape tablet: a tall lantern on the left, the scale above the keys */
 #lant{display:none}
-body.vside{display:grid;grid-template-columns:clamp(150px,15vw,200px) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+body.vside{display:grid;grid-template-columns:clamp(150px,15vw,200px) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
+body.vside>.top{grid-row:1}body.vside>.pre{grid-row:2}body.vside>.bot{grid-row:5}body.vside>.metp{grid-row:6}
 body.vside>.top,body.vside>.pre,body.vside>.bot,body.vside>.metp{grid-column:1/-1}
-body.vside>#viz{grid-column:2;grid-row:4;height:84px;margin-left:6px;padding-left:16px}
-body.vside>#lant{display:flex;grid-column:1;grid-row:4/6;height:auto;margin:4px 0 6px 10px;padding:0;justify-content:center;align-items:center}
+body.vside>#viz{grid-column:2;grid-row:3;height:104px;margin-left:6px;padding-left:16px}
+body.vside>#lant{display:flex;grid-column:1;grid-row:3/5;height:auto;margin:4px 0 6px 10px;padding:0;justify-content:center;align-items:center}
 body.vside>#lant .vzs{width:calc(100% - 14px);height:auto;aspect-ratio:120/262;max-height:96%}
-body.vside>.pad{grid-column:2;grid-row:5}
+body.vside>.pad{grid-column:2;grid-row:4}
 #lant.lit .vl{opacity:1}#lant.lit .vd{opacity:0}
 body.vside.k3 .keys{width:100%;height:100%;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:8px}
 body.vside.k3 .k[data-id=gas]{order:0}body.vside.k3 .k[data-id=di]{order:1}body.vside.k3 .k[data-id=ke]{order:2}body.vside.k3 .k[data-id=zoh]{order:3}body.vside.k3 .k[data-id=ni]{order:4}body.vside.k3 .k[data-id=pa]{order:5}body.vside.k3 .k[data-id=vou]{order:6}body.vside.k3 .k[data-id=ga]{order:7}body.vside.k3 .k[data-id=di_]{order:8}body.vside.k3 .k[data-id=ke_]{order:9}body.vside.k3 .k[data-id=zob]{order:10}body.vside.k3 .k[data-id=zo_]{order:11}
@@ -1403,7 +1405,10 @@ function niHz(){const f=refNi();if(PR.nh&&PR.nhf===f)return PR.nh;let h=f;const 
     for(let k=0;k<4;k++){const c=f*2**k;if(c*5>sr/2)break;const odd=G(c)+G(3*c)+G(5*c),ev=G(2*c)+G(4*c)+G(6*c)+1e-9;if(odd/ev>0.25){h=c;break}}}
   PR.nhf=f;return PR.nh=h}
 new ResizeObserver(()=>vizPaint()).observe($('vzl'));
-const VZ=['di_','ke_','zo_','ni','pa','vou','ga','di','ke'];
+const VZ=['di_','ke_','zo_','ni','pa','vou','ga','di','ke','zo_^','ni^','pa^','vou^'];
+// the upper Ζω΄ Νη΄ Πα΄ Βου΄ have no key of their own: they are the octave (72 μόρια) of Ζω Νη Πα Βου
+const vzM=id=>id.endsWith('^')?Mt(byId(id.slice(0,-1)))+72:Mt(byId(id));
+const vzN=id=>id.endsWith('^')?byId(id.slice(0,-1)).n.replace('Ζω','Ζω').replace(/^(\S+)$/,'$1')+'΄':byId(id).n;
 function vizPaint(){if(!document.body.classList.contains('vzon'))return;
   const ids=Object.keys(voices),last=ids[ids.length-1],s=last&&byId(last),lit=!!s;$('viz').classList.toggle('lit',lit);$('lant').classList.toggle('lit',lit);
   if(lit){const v=voices[last],f=v.k==='s'?niHz()*2**(Mt(s)/72)*trf():v.f0*trf();
@@ -1411,15 +1416,16 @@ function vizPaint(){if(!document.body.classList.contains('vzon'))return;
     $('vzh').textContent=fz(f,1)+' Hz';$('vzm').textContent=fmtM(cfg.tr)+' μόρια'+(cfg.fem?' · γυναικεία':'')}
   else{$('vzn').textContent='—';$('vzh').textContent='';$('vzm').textContent='σιωπή'}
   // ladder: every natural phthong of the app, low Δι to high Κε, at its true distance in moria for the current scale and tuning
-  const P=VZ.map(id=>Mt(byId(id))),lo=P[0],hi=P[P.length-1],W=Math.max(200,Math.round($('vzl').clientWidth||300)),X=m=>14+(m-lo)/(hi-lo)*(W-28),fs=W<300?10:11;
-  let g=`<svg width="${W}" height="46" viewBox="0 0 ${W} 46"><line x1="${X(lo)}" y1="16" x2="${X(hi)}" y2="16" stroke="var(--keyb)" stroke-width="2" stroke-linecap="round"/>`;
-  VZ.forEach((id,i)=>{const a=!!voices[id],x=X(P[i]),low=id.endsWith('_');
-    if(i<VZ.length-1){const d=P[i+1]-P[i];g+=`<text x="${(x+X(P[i+1]))/2}" y="8" text-anchor="middle" font-size="8.5" fill="var(--mute)">${fz(d,d%1?1:0)}</text>`}
-    g+=`<circle cx="${x}" cy="16" r="${a?5.5:3.2}" fill="${a?'var(--gold)':'var(--key)'}" stroke="var(--gold)" stroke-width="1.5"/>`;
-    g+=`<text x="${x}" y="35" text-anchor="middle" font-family="GFS Didot,Georgia,serif" font-size="${a?fs+1.5:fs}" font-weight="${a?700:400}" fill="${a?'var(--gold)':'var(--ink)'}" opacity="${low&&!a?.75:1}">${byId(id).n}</text>`;
-    if(low)g+=`<circle cx="${x}" cy="41" r="1.2" fill="var(--mute)"/>`});
+  const big=!document.body.classList.contains('vzc'),SH=big?62:48,LY=big?24:17,NY=big?46:35,DY=big?55:42,IF=big?10.5:8.5;
+  const P=VZ.map(vzM),lo=P[0],hi=P[P.length-1],W=Math.max(200,Math.round($('vzl').clientWidth||300)),X=m=>16+(m-lo)/(hi-lo)*(W-32),gap=Math.min(...P.slice(1).map((m,i)=>X(m)-X(P[i]))),fs=Math.max(8.5,Math.min(big?15:12,gap*0.52));
+  let g=`<svg width="${W}" height="${SH}" viewBox="0 0 ${W} ${SH}"><line x1="${X(lo)}" y1="${LY}" x2="${X(hi)}" y2="${LY}" stroke="var(--keyb)" stroke-width="2" stroke-linecap="round"/>`;
+  VZ.forEach((id,i)=>{const a=!!voices[id],x=X(P[i]),low=id.endsWith('_'),up=id.endsWith('^');
+    if(i<VZ.length-1){const d=P[i+1]-P[i];g+=`<text x="${(x+X(P[i+1]))/2}" y="${LY-8}" text-anchor="middle" font-size="${IF}" fill="var(--mute)">${fz(d,d%1?1:0)}</text>`}
+    g+=`<circle cx="${x}" cy="${LY}" r="${a?5.5:3.4}" fill="${a?'var(--gold)':(up?'var(--card)':'var(--key)')}" stroke="var(--gold)" stroke-width="1.5" ${up?'stroke-dasharray="2 1.6"':''}/>`;
+    g+=`<text x="${x}" y="${NY}" text-anchor="middle" font-family="GFS Didot,Georgia,serif" font-size="${a?fs+1.5:fs}" font-weight="${a?700:400}" fill="${a?'var(--gold)':'var(--ink)'}" opacity="${(low||up)&&!a?.8:1}">${vzN(id)}</text>`;
+    if(low)g+=`<circle cx="${x}" cy="${DY}" r="1.3" fill="var(--mute)"/>`});
   // altered phthongs (Γα♯, Ζω♭) appear only while they sound
-  for(const id of['gas','zob','zoh'])if(voices[id]){const x=X(Mt(byId(id)));g+=`<circle cx="${x}" cy="16" r="5" fill="var(--gold)"/><path d="M${x} 22 l3.5 4.5 h-7 z" fill="var(--gold)"/>`}
+  for(const id of['gas','zob','zoh'])if(voices[id]){const x=X(Mt(byId(id)));g+=`<circle cx="${x}" cy="${LY}" r="5" fill="var(--gold)"/><path d="M${x} ${LY+6} l3.5 4.5 h-7 z" fill="var(--gold)"/>`}
   $('vzl').innerHTML=g+'</svg>'}
 function stop(id,T=0.12){
   const v=voices[id];if(!v)return;
