@@ -1266,6 +1266,8 @@ const DEF={sh12:72,zo:4.5,sh:104,mode:0,wake:true,tapturn:true,xt:0.25,tune:{},m
 let cfg={...DEF};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('tonodotis-cfg')||'{}'))}catch(e){}
 if(!cfg.v2){if(cfg.vol==0.8)cfg.vol=1;cfg.v2=1}
+// the volume now follows the ear (gain = setting²): keep the loudness people had before, once
+if(!cfg.v3){const sq=v=>Math.round(Math.sqrt(Math.max(0,+v||0))*100)/100;cfg.vol=sq(cfg.vol);if(cfg.startup&&cfg.startup.vol!=null)cfg.startup.vol=sq(cfg.startup.vol);cfg.v3=1;try{save()}catch(e){}}
 if(!cfg.v3){if(+cfg.zo===6)cfg.zo=4.5;cfg.v3=1}
 if(![0.5,1,6].includes(+cfg.step))cfg.step=1;
 if(cfg.tune)for(const k of Object.keys(cfg.tune))if(!k.includes(':')){cfg.tune[k+':0']=cfg.tune[k];delete cfg.tune[k]}
@@ -1302,6 +1304,9 @@ const BREC={2:{vou:19.68,zo_:-10.12}};
 const LOCKNAMES=['Ήχος 1 (extreme tuning)','Ήχος 2 (βασικό κούρδισμα)','Ήχος 3 (συγκερασμένο)'];
 const raw={},loops={},names={},own={},voices={};let loading=false;
 let ctx,master,wave,mg,EQN=null,LIM=null;
+// the volume slider follows the ear: the gain grows with the square of the setting, so every step sounds like a similar change
+// (50% ≈ −12 dB, 25% ≈ −24 dB, 100% unchanged, 150% ≈ +7 dB, held by the limiter)
+const vg=v=>Math.max(0,+v||0)**2;
 const EQF=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const EQP={flat:{n:'Επίπεδο',g:[0,0,0,0,0,0,0,0,0,0]},
   tab:{n:'Ηχείο τάμπλετ / κινητού',g:[-12,-9,-4,0,2,2,1,0,-1,-2]},
@@ -1317,7 +1322,7 @@ function ac(){
   if(!ctx){
     try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){}
     ctx=new (window.AudioContext||window.webkitAudioContext)();
-    master=ctx.createGain();master.gain.value=cfg.vol;
+    master=ctx.createGain();master.gain.value=vg(cfg.vol);
     const lim=LIM=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=4;lim.ratio.value=20;lim.attack.value=0.003;lim.release.value=0.3;
     EQN=EQF.map((f,i)=>{const b=ctx.createBiquadFilter();b.type=i===0?'lowshelf':i===EQF.length-1?'highshelf':'peaking';b.frequency.value=f;b.Q.value=1.41;b.gain.value=eqGain(i);return b});
     for(let i=0;i<EQN.length-1;i++)EQN[i].connect(EQN[i+1]);
@@ -1588,7 +1593,7 @@ $('vol2').oninput=e=>{$('vol').value=e.target.value;$('vol').oninput({target:$('
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vs]');if(!b)return;const d=+b.dataset.vs,v=Math.round(cfg.vol*100);
   const n=d>0?Math.min(150,Math.floor(v/5+1e-6)*5+5):Math.max(0,Math.ceil(v/5-1e-6)*5-5);$('vol').value=n/100;$('vol').oninput({target:$('vol')})});
 function paintVol(){const t=Math.round(cfg.vol*100)+'%';$('volv').textContent=t;$('vol2v').textContent=t;$('vol').setAttribute('aria-valuetext',t);$('vol2').setAttribute('aria-valuetext',t)}
-$('vol').oninput=e=>{cfg.vol=+e.target.value;$('vol2').value=cfg.vol;paintVol();if(master)master.gain.setTargetAtTime(cfg.vol,ctx.currentTime,0.02);save()};
+$('vol').oninput=e=>{cfg.vol=+e.target.value;$('vol2').value=cfg.vol;paintVol();if(master)master.gain.setTargetAtTime(vg(cfg.vol),ctx.currentTime,0.02);save()};
 for(const k of['ga','zo','base'])$(k).onchange=e=>{cfg[k]=+e.target.value;save();drawSlots();showCfg();
   for(const id in voices){const s=byId(id);stop(id);start(s)}};
 let rt;for(const k of['xf','ts','te'])$(k).oninput=e=>{cfg[k]=+e.target.value;showCfg();save();clearTimeout(rt);rt=setTimeout(()=>{if(ctx){rebuild();
@@ -2448,12 +2453,12 @@ function applySH(){document.body.style.setProperty('--sh',Math.round(cfg.sh)+'px
 
 // ---- startup profile ----
 const START_KEYS=['preset','vol','mode','tr','step','fem','mono','xt','ga','zo','bpm','beats','mpre','msnd','mvol','cin'];
-const FACTORY={preset:1,vol:0.2,mode:0,tr:0,step:1,fem:false,mono:true,xt:0.25,ga:6,zo:4.5,bpm:72,beats:4,mpre:-1,msnd:'click',mvol:0.7,cin:false};
+const FACTORY={preset:1,vol:0.45,mode:0,tr:0,step:1,fem:false,mono:true,xt:0.25,ga:6,zo:4.5,bpm:72,beats:4,mpre:-1,msnd:'click',mvol:0.7,cin:false};
 const startSrc=()=>cfg.startup||FACTORY;
 function stSummary(){const p=startSrc(),nm=(p.preset<3?LOCKNAMES0[p.preset]:cfg.pnames[p.preset])||'';
   $('stsum').textContent=(cfg.startup?'Αποθηκευμένη εκκίνηση: ':'Προεπιλογή: ')+`${nm} · ένταση ${Math.round(p.vol*100)}% · ${(MODES[p.mode]||MODES[0]).n} · μετατόπιση ${fmtM(+p.tr||0)} μ · ${p.fem?'γυναικεία':'ανδρική'} φωνή`}
 function applyProfile(src){const oldP=cfg.preset;for(const k of START_KEYS)if(src[k]!==undefined)cfg[k]=src[k];save();
-  $('vol').value=$('vol2').value=cfg.vol;paintVol();if(master)master.gain.setTargetAtTime(cfg.vol,ctx.currentTime,0.02);
+  $('vol').value=$('vol2').value=cfg.vol;paintVol();if(master)master.gain.setTargetAtTime(vg(cfg.vol),ctx.currentTime,0.02);
   $('mode').value=cfg.mode;$('mono').checked=!!cfg.mono;for(const k of['ga','zo','xt'])$(k).value=cfg[k];$('xtv').textContent=(+cfg.xt).toFixed(2).replace('.',',')+' δ';
   showCfg();paintMet();
   if(cfg.preset!==oldP){clearLockedTune(cfg.preset);drawPresets();loadPreset()}else{retune();paint()}
