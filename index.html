@@ -1179,6 +1179,9 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <button class="btn pri" id="edgo" style="width:100%">Αλλαγή θέσεων με το χέρι</button>
     </section>
     <section id="setgen">
+    <h3>Έκδοση</h3>
+    <div class="row2" style="gap:8px;align-items:center"><span id="verx" style="flex:1;color:var(--mute);font-size:14px">—</span><button class="btn pri" id="updnow">Έλεγχος για ενημέρωση</button></div>
+    <p class="msg" id="updmsg" style="min-height:1.4em"></p>
     <h3>Ρυθμίσεις εκκίνησης</h3>
     <p id="stsum"></p>
     <div class="lays"><button class="btn pri" id="stsave">Αποθήκευση ως εκκίνηση</button><button class="btn" id="stload">Εφαρμογή τώρα</button><button class="btn" id="streset">Επαναφορά προεπιλογών</button></div>
@@ -2123,6 +2126,16 @@ async function wake(){if(!cfg.wake||wl||document.visibilityState!=='visible')ret
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 addEventListener('pointerdown',()=>wake(),{passive:true});
 document.querySelector('.settabs').onclick=e=>{const b=e.target.closest('[data-sett]');if(!b)return;for(const x of document.querySelectorAll('.settabs [data-sett]'))x.setAttribute('aria-selected',x===b);for(const k of['gen','snd','tun','app'])$('set'+k).hidden=b.dataset.sett!==k;$('set').querySelector('.db').scrollTop=0};
+// the running version, and a way to fetch the newest at once
+async function verShow(){try{const k=(await caches.keys()).filter(x=>/^isotuner-/.test(x)).pop();$('verx').textContent=k?'Έκδοση '+k.split('-').pop():'Έκδοση: εκτός εγκατεστημένης εφαρμογής'}catch(e){$('verx').textContent='—'}}
+$('gear').addEventListener('click',verShow);
+$('updnow').onclick=async()=>{const m=t=>$('updmsg').textContent=t;if(!('serviceWorker' in navigator)){m('Εδώ η εφαρμογή ανανεώνεται μόνη της σε κάθε άνοιγμα.');return}
+  m('Έλεγχος…');try{const reg=await navigator.serviceWorker.getRegistration();const before=(await caches.keys()).filter(x=>/^isotuner-/.test(x)).join();
+    let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!done){done=true;m('Βρέθηκε νέα έκδοση. Φορτώνω…');setTimeout(()=>location.reload(),300)}},{once:true});
+    if(reg)await reg.update();
+    setTimeout(async()=>{if(done)return;const now=(await caches.keys()).filter(x=>/^isotuner-/.test(x)).join();
+      if(reg&&(reg.installing||reg.waiting)){m('Κατεβαίνει η νέα έκδοση…');return}
+      if(now===before){m('Έχεις την πιο πρόσφατη έκδοση.');verShow()}else{done=true;location.reload()}},4000)}catch(e){m('Δεν έγινε ο έλεγχος. Έλεγξε τη σύνδεση στο ίντερνετ.')}};
 $('vizon').onchange=e=>{cfg.viz=e.target.checked;save();layout()};
 $('wake').onchange=e=>{cfg.wake=e.target.checked;save();if(!cfg.wake&&wl){wl.release().catch(()=>{});wl=null}else wake()};
 $('tapturn').onchange=e=>{cfg.tapturn=e.target.checked;save()};
