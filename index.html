@@ -1431,7 +1431,9 @@ function niHz(){const f=refNi();if(PR.nh&&PR.nhf===f)return PR.nh;let h=f;const 
     for(let k=0;k<4;k++){const c=f*2**k;if(c*5>sr/2)break;const odd=G(c)+G(3*c)+G(5*c),ev=G(2*c)+G(4*c)+G(6*c)+1e-9;if(odd/ev>0.25){h=c;break}}}
   PR.nhf=f;return PR.nh=h}
 new ResizeObserver(()=>vizPaint()).observe($('vzl'));
-const VZ=['zo_','ni','pa','vou','ga','di','ke','zo_^','ni^','pa^'],VZOFF=2;   // ζω – Πα΄ only, to give the martyries room; VZOFF: place of ζω in the martyria tables (which start at δι)
+const VZ0=['zo_','ni','pa','vou','ga','di','ke','zo_^','ni^','pa^'];   // ζω – Πα΄ only, to give the martyries room
+// Β΄ and Πλ. Β΄ start at Νη (no low ζω); VZOFF(): place of the first note in the martyria tables, which start at δι
+const VZL=()=>['soft','hard'].includes(curMode().g)?VZ0.slice(1):VZ0,VZOFF=()=>['soft','hard'].includes(curMode().g)?3:2;
 // the upper Ζω΄ Νη΄ Πα΄ Βου΄ have no key of their own: they are the octave (72 μόρια) of Ζω Νη Πα Βου
 const UPV={soft:{'pa^':84,'vou^':92}};   // Β΄ chromatic: the pentachord Δι – Πα΄ repeats Νη – Δι (8 14 8 12)
 const vzM=id=>UPV[curMode().g]?.[id]!=null?UPV[curMode().g][id]+tun(byId(id.slice(0,-1))):id==='ni^'?scale().ni+72+tun(byId('ni')):id==='zo_^'?scale().zo+tun(byId('zo_')):id.endsWith('^')?Mt(byId(id.slice(0,-1)))+72:Mt(byId(id));
@@ -1458,14 +1460,14 @@ function vizPaint(){if(!document.body.classList.contains('vzon'))return;
   else{$('vzn').textContent='—';$('vzh').textContent='';$('vzm').textContent='σιωπή'}
   // ladder: every natural phthong of the app, low Δι to high Κε, at its true distance in moria for the current scale and tuning
   const big=!document.body.classList.contains('vzc'),IF=big?10.5:8.5;
-  const P=VZ.map(vzM),lo=P[0],hi=P[P.length-1],W=Math.max(200,Math.round($('vzl').clientWidth||300)),X=m=>16+(m-lo)/(hi-lo)*(W-32),gap=Math.min(...P.slice(1).map((m,i)=>X(m)-X(P[i]))),fs=Math.max(8.5,Math.min(big?15:12,gap*0.52));
+  const VZ=VZL(),P=VZ.map(vzM),lo=P[0],hi=P[P.length-1],W=Math.max(200,Math.round($('vzl').clientWidth||300)),X=m=>16+(m-lo)/(hi-lo)*(W-32),gap=Math.min(...P.slice(1).map((m,i)=>X(m)-X(P[i]))),fs=Math.max(8.5,Math.min(big?15:12,gap*0.52));
   // martyries row on top: size from the average spacing; signs that would touch are pushed apart a little
   const avg=(X(hi)-X(lo))/(P.length-1),ms=Math.max(big?12:10,Math.min(big?21:15,avg*.62)),md=ms*.92,MX=P.map(X);
   for(let r=0;r<40;r++){let mv=0;for(let i=1;i<MX.length;i++){const d=MX[i]-MX[i-1];if(d<md){const h=(md-d)/2;MX[i-1]-=h;MX[i]+=h;mv=1}}
     MX[0]=Math.max(MX[0],ms*.5);MX[MX.length-1]=Math.min(MX[MX.length-1],W-ms*.5);if(!mv)break}
   const MH=Math.round(ms*1.8)+3,SH=(big?62:48)+MH,LY=(big?24:17)+MH,NY=(big?46:35)+MH,DY=(big?55:42)+MH;
   let g=`<svg width="${W}" height="${SH}" viewBox="0 0 ${W} ${SH}"><line x1="${X(lo)}" y1="${LY}" x2="${X(hi)}" y2="${LY}" stroke="var(--keyb)" stroke-width="2" stroke-linecap="round"/>`;
-  VZ.forEach((id,i)=>{g+=martyria(i+VZOFF,+MX[i].toFixed(1),1,ms,voices[id]?'var(--gold)':'var(--ink)')});
+  VZ.forEach((id,i)=>{g+=martyria(i+VZOFF(),+MX[i].toFixed(1),1,ms,voices[id]?'var(--gold)':'var(--ink)')});
   VZ.forEach((id,i)=>{const a=!!voices[id]||Object.values(voices).some(v=>v.s.vz===id),x=X(P[i]),low=id.endsWith('_'),up=id.endsWith('^');
     if(i<VZ.length-1){const d=P[i+1]-P[i];g+=`<text x="${(x+X(P[i+1]))/2}" y="${LY-8}" text-anchor="middle" font-size="${IF}" fill="var(--mute)">${fz(d,d%1?1:0)}</text>`}
     g+=`<circle cx="${x}" cy="${LY}" r="${a?5.5:3.4}" fill="${a?'var(--gold)':(up?'var(--card)':'var(--key)')}" stroke="var(--gold)" stroke-width="1.5" ${up?'stroke-dasharray="2 1.6"':''}/>`;
