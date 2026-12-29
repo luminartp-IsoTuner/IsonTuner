@@ -798,7 +798,9 @@ body.nopad{justify-content:flex-start}body.nopad #prac{flex:1 1 auto;margin-top:
 #psch .sc h3{margin:0;font:600 15px "GFS Didot",Georgia,serif;color:#3a2a17;display:flex;align-items:center;gap:8px}#psch .sc h3 .pl{margin-left:auto;font:600 12px "Noto Sans",system-ui,sans-serif;color:#7a1c24;border:1px solid #c9a98a;border-radius:20px;padding:3px 10px;background:#fff8e8}
 #schc{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:9px;margin-bottom:8px}#psch .sc{margin:0}
 #psch .sc p{margin:2px 0 4px;font-size:12px;color:#6b5636;line-height:1.35}#psch .sc svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
-#psch [data-hz]{cursor:pointer}#psch .lit text,#psch .lit path{fill:#b3261e!important}#psch .schnote{font-size:11.5px;color:var(--mute);padding:0 2px}
+#psch [data-hz]{cursor:pointer}#psch .pk{cursor:pointer}#psch .pk.lit .w{fill:#f7d58c}#psch .pk.lit .b{fill:#b07a1e}
+#psch .ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}#psch .ctl b{font-size:12px;color:#6b5636}#psch .ctl button{padding:6px 11px;border-radius:18px;border:1px solid #c9a98a;background:#fff8e8;color:#3a2a17;font-size:13px}#psch .ctl button[aria-pressed=true]{background:#7a1c24;color:#fff;border-color:#7a1c24}
+#schc.pno{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}@media(min-width:900px){#schc.pno{grid-template-columns:1.6fr 1fr}}#psch .sc svg.pnos{max-width:none}#psch .lit text,#psch .lit path{fill:#b3261e!important}#psch .schnote{font-size:11.5px;color:var(--mute);padding:0 2px}
 #prac .gbig{background:#050605;border:1px solid #28322b;border-radius:12px;padding:10px 0;box-shadow:inset 0 0 22px rgb(255 179 71/.08)}
 #prac .msg{color:var(--mute)}#prac input[type=range]{accent-color:var(--amb)}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
 .hgo2{display:flex;gap:8px;margin-top:8px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}.hgo2 .gen2:disabled{opacity:.35}
@@ -881,7 +883,7 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
     </details>
     <div class="rlist" id="rlist"></div>
   </div>
-  <div id="psch" hidden><div class="schtabs" role="tablist"><button data-st="m" aria-selected="true">Μαρτυρίες</button><button data-st="f" aria-selected="false">Φθορές</button><button data-st="c" aria-selected="false">Χρόες</button></div><div id="schc"></div><div class="schnote">Τα σημάδια είναι από το Θεωρητικό Α. Ευθυμιάδη. Πάτημα σε φθόγγο: ακούς τη νότα.</div></div>
+  <div id="psch" hidden><div class="schtabs" role="tablist"><button data-st="m" aria-selected="true">Μαρτυρίες</button><button data-st="f" aria-selected="false">Φθορές</button><button data-st="c" aria-selected="false">Χρόες</button><button data-st="p" aria-selected="false">Πιάνο</button></div><div id="schc"></div><div class="schnote">Τα σημάδια είναι από το Θεωρητικό Α. Ευθυμιάδη. Πάτημα σε φθόγγο: ακούς τη νότα.</div></div>
   <div id="pgen" hidden>
     <div class="gbig"><b id="gfv">100,0</b><span>Hz</span></div>
     <input type="range" id="gsl" min="0" max="1000" step="1" aria-label="Συχνότητα" class="gsl">
@@ -1342,8 +1344,8 @@ const Mt=s=>M(s)+tun(s);
 const BUILTIN={"0": {"di_": "sounds/1/g3.mp3", "ke_": "sounds/1/a3.mp3", "zo_": "sounds/5/b3.mp3", "ni": "sounds/1/c4.mp3", "pa": "sounds/1/d4.mp3", "vou": "sounds/5/e4.mp3", "ga": "sounds/1/f4.mp3", "di": "sounds/1/g4.mp3", "ke": "sounds/1/a4.mp3"}, "1": {"di_": "sounds/2/g3.mp3", "ke_": "sounds/2/a3.mp3", "zo_": "sounds/2/b3.mp3", "ni": "sounds/2/c4.mp3", "pa": "sounds/2/d4.mp3", "vou": "sounds/2/e4.mp3", "ga": "sounds/2/f4.mp3", "di": "sounds/2/g4.mp3", "ke": "sounds/2/a4.mp3"}, "2": {"di_": "sounds/3/g3.mp3", "ke_": "sounds/3/a3.mp3", "zo_": "sounds/3/b3.mp3", "ni": "sounds/3/c4.mp3", "pa": "sounds/3/d4.mp3", "vou": "sounds/3/e4.mp3", "ga": "sounds/3/f4.mp3", "di": "sounds/3/g4.mp3", "ke": "sounds/3/a4.mp3"}, "3": {"di_": "sounds/4/g3.mp3", "ke_": "sounds/4/a3.mp3", "zo_": "sounds/4/b3.mp3", "ni": "sounds/4/c4.mp3", "pa": "sounds/4/d4.mp3", "vou": "sounds/4/e4.mp3", "ga": "sounds/4/f4.mp3", "di": "sounds/4/g4.mp3", "ke": "sounds/4/a4.mp3"}, "4": {"di_": "sounds/1/g3.mp3", "ke_": "sounds/1/a3.mp3", "zo_": "sounds/1/b3.mp3", "ni": "sounds/1/c4.mp3", "pa": "sounds/1/d4.mp3", "vou": "sounds/1/e4.mp3", "ga": "sounds/1/f4.mp3", "di": "sounds/1/g4.mp3", "ke": "sounds/1/a4.mp3"}, "5": {"di_": "sounds/6/g3.mp3", "ke_": "sounds/6/a3.mp3", "zo_": "sounds/6/b3.mp3", "ni": "sounds/6/c4.mp3", "pa": "sounds/6/d4.mp3", "vou": "sounds/6/e4.mp3", "ga": "sounds/6/f4.mp3", "di": "sounds/6/g4.mp3", "ke": "sounds/6/a4.mp3"}, "6": {"di_": "sounds/1/g3.mp3", "ke_": "sounds/1/a3.mp3", "zo_": "sounds/1/b3.mp3", "ni": "sounds/1/c4.mp3", "pa": "sounds/1/d4.mp3", "vou": "sounds/1/e4.mp3", "ga": "sounds/1/f4.mp3", "di": "sounds/1/g4.mp3", "ke": "sounds/1/a4.mp3"}};
 // sets 1-3 are fixed; set 3 plays set 1 in equal temperament (Βου = Γα − ημιτόνιο, Ζω = Νη − ημιτόνιο)
 const LOCKED=p=>p<NLOCK,TEMPER={4:true};
-// places kept but not shown (none for now)
-const PHIDE=new Set([]);
+// places kept but not shown: the old tempered set (4) — the piano in «Σχήματα» now does the European comparison
+const PHIDE=new Set([4]);
 // measured position (moria from Νη) of the set-1 samples that set 3 re-pitches
 // recorded pitch (μόρια from Νη) where a sample is not at its phthong; Extreme tuning (6) is left as recorded on purpose
 const BREC={4:{vou:19.68,zo_:-10.12},1:{"zo_": -9.72, "vou": 20.37},2:{"zo_": -9.52, "vou": 20.57},5:{"zo_": -9.31, "vou": 20.55}};
@@ -2420,6 +2422,30 @@ function schDraw(){const t=SCH.tab;let h='';const CARD=(title,sub,svg,pl)=>`<div
     h+=two('Μαλακό χρωματικό','Οι δύο φθορές εναλλάσσονται από φθόγγο σε φθόγγο',[['F_sb','Νη · Δι','βάση τετραχόρδου'],['F_sk','Γα · Νη΄','κορυφή']],'soft');
     h+=two('Σκληρό χρωματικό','Οι δύο φθορές εναλλάσσονται από φθόγγο σε φθόγγο',[['F_hb','Πα · Κε','βάση τετραχόρδου'],['F_hk','Δι · Πα΄','κορυφή']],'hard');
     h+=CARD('Εναρμόνια φθορά','Στην κορυφή εναρμονίου τετραχόρδου α΄ σχήματος (Ζω, Βου με ύφεση)',`<svg viewBox="0 0 350 64">${schSg(SCHG.F_en,60,32,48)}<text x="110" y="30" font-size="12.5" font-weight="600" fill="#3a2a17">Ζω · Βου</text><text x="110" y="47" font-size="11" fill="#8a6d3b">π.χ. Γα – Ζω΄ (12 · 12 · 6)</text></svg>`,'enh');
+  }else if(t==='p'){
+    const P=pnoCfg(),o=P.o,BYM=[0,12,22,30,42,54,64],ID=['ni','pa','vou','ga','di','ke','zo'],SEMI=[0,2,4,5,7,9,11],EN=['Ντο','Ντο#','Ρε','Ρε#','Μι','Φα','Φα#','Σολ','Σολ#','Λα','Λα#','Σι'],LET=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    const N1=['νη','πα','βου','γα','δι','κε','ζω'],N2=['Νη','Πα','Βου','Γα','Δι','Κε','Ζω'];
+    // phthongs on the 25 keys C3..C5: key k, byzantine μόρια from Νη (key 12+o)
+    const PH={};for(let oc=-1;oc<=1;oc++)for(let i=0;i<7;i++){const k=12+o+12*oc+SEMI[i];if(k<0||k>24||(oc===1&&i>0))continue;PH[k]={n:oc<0?N1[i]:oc===0?N2[i]:'Νη΄',m:GEN.dia[ID[i]]+72*oc}}
+    const isB=k=>[1,3,6,8,10].includes(k%12),wIdx=[];let wn=0;for(let k=0;k<25;k++){wIdx[k]=isB(k)?wn-.5:wn;if(!isB(k))wn++}
+    const KW=40,H=150,W=15*KW,cx=k=>isB(k)?(wIdx[k]+.5)*KW:wIdx[k]*KW+KW/2;
+    let sv=`<svg class="pnos" viewBox="0 0 ${W} ${H+72}">`;
+    for(let k=0;k<25;k++)if(!isB(k)){const x=wIdx[k]*KW;sv+=`<g class="pk" data-pk="${k}"><rect class="w" x="${x+1}" y="22" width="${KW-2}" height="${H}" rx="4" fill="#fbfbf7" stroke="#333"/><text x="${x+KW/2}" y="${22+H-9}" text-anchor="middle" font-size="11" fill="#666">${LET[k%12]}${3+Math.floor(k/12)}</text></g>`}
+    for(let k=0;k<25;k++)if(isB(k)){const x=(wIdx[k]+.5)*KW-KW*.31;sv+=`<g class="pk" data-pk="${k}"><rect class="b" x="${x}" y="22" width="${KW*.62}" height="${H*.62}" rx="3" fill="#1d1d1d"/></g>`}
+    for(const k in PH){const kk=+k,x=cx(kk),d=PH[k].m-6*(kk-12-o),xm=x+d/6*KW*.5;
+      sv+=isB(kk)?`<text x="${x}" y="${22+H*.62-8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f7d58c" pointer-events="none">${PH[k].n}</text>`:`<text x="${x}" y="${22+H+22}" text-anchor="middle" font-size="13" font-weight="700" fill="#9a5b12">${PH[k].n}</text>`;
+      if(Math.abs(d)>.3)sv+=`<path d="M${xm-5} 6 L${xm+5} 6 L${xm} 17Z" fill="#c0392b"/><text x="${xm}" y="${22+H+40}" text-anchor="middle" font-size="10.5" fill="#c0392b">${d>0?'+':'−'}${Math.abs(d)}</text>`}
+    sv+=`<text x="2" y="${22+H+62}" font-size="10.5" fill="#c0392b">▼ πού πέφτει ο βυζαντινός φθόγγος (μόρια από το πλήκτρο)</text></svg>`;
+    const btn=(k,v,l,on)=>`<button data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
+    const ctl=`<div class="ctl"><b>Ήχος</b>${btn('ps','app','Ήχος εφαρμογής',P.s==='app')}${btn('ps','pno','Πιάνο',P.s==='pno')}<b style="margin-left:6px">Νη =</b>${[0,2,4,5,7].map(v=>btn('po',v,EN[v],o===v)).join('')}</div>
+      <div class="ctl">${btn('pp','et','▶ Ευρωπαϊκή κλίμακα',false)}${btn('pp','by','▶ Βυζαντινή κλίμακα',false)}${btn('pp','ab','⇄ Εναλλάξ',false)}</div>`;
+    h+=CARD('Πιάνο — 2 οκτάβες, ευρωπαϊκό κούρδισμα','Πάτημα σε πλήκτρο: ακούς τον ευρωπαϊκό φθόγγο και αμέσως μετά τον βυζαντινό.',ctl+sv);
+    const L=16,Rr=334,X=m=>L+m*(Rr-L)/72,BY=[0,12,22,30,42,54,64,72],ET=[0,12,24,30,42,54,66,72],BN=['Νη','Πα','Βου','Γα','Δι','Κε','Ζω','Νη΄'],EN2=[0,2,4,5,7,9,11,12].map(x=>EN[(x+o)%12]);
+    let c='<svg viewBox="0 0 350 124">';const bar=(arr,y,col,lab,names)=>{c+=`<text x="${L}" y="${y-5}" font-size="11" fill="#6b5636">${lab}</text>`;for(let i=0;i<7;i++){const a=X(arr[i]),b=X(arr[i+1]);c+=`<rect x="${a}" y="${y}" width="${b-a}" height="22" fill="${col}" stroke="#8a6d3b"/><text x="${(a+b)/2}" y="${y+15}" text-anchor="middle" font-size="12" font-weight="600" fill="#3a2a17">${arr[i+1]-arr[i]}</text>`}
+      names.forEach((n,i)=>c+=`<text x="${X(arr[i])}" y="${y+35}" text-anchor="middle" font-size="10.5" fill="#3a2a17">${n}</text>`)};
+    bar(BY,14,'#f3e1c4','Βυζαντινή διατονική (μόρια)',BN);bar(ET,72,'#e4ecf5','Ευρωπαϊκή (τόνος 12, ημιτόνιο 6 μόρια)',EN2);
+    [2,6].forEach(i=>c+=`<line x1="${X(BY[i])}" x2="${X(ET[i])}" y1="36" y2="72" stroke="#b3261e" stroke-dasharray="3 2"/>`);
+    h+=CARD('Σύγκριση διαστημάτων','Ο Βου και ο Ζω είναι 2 μόρια χαμηλότερα από το Μι και το Σι (όταν Νη = Ντο).',c+'</svg>');
   }else{
     const chroa=(title,sign,sub,dia,ch,names,where,marts,base,sz)=>{let s='<svg viewBox="0 0 350 182">';
       const bar=(vals,y,lab,hl)=>{let x=70;s+=`<text x="4" y="${y+17}" font-size="11" fill="#8a6d3b">${lab}</text>`;vals.forEach(v=>{const w=v*270/42;s+=`<rect x="${x}" y="${y}" width="${w}" height="24" fill="${hl?'#f3e1c4':'#fff8e8'}" stroke="#8a6d3b"/><text x="${x+w/2}" y="${y+17}" text-anchor="middle" font-size="12" fill="#3a2a17">${v}</text>`;x+=w})};
@@ -2434,9 +2460,31 @@ function schDraw(){const t=SCH.tab;let h='';const CARD=(title,sub,svg,pl)=>`<div
     h+=chroa('Κλιτόν','C_kli','Από το πεντάχορδο Νη – Δι. Σημείο στον Δι (§ 253)',[12,10,8,12],[12,12,14,4],['Νη','Πα','Βου','Γα','Δι'],[4],[['D','ν'],['D','π'],['A','ϐ'],['L','Γ'],['N','Δ']],0);
     h+=chroa('Σπάθη','C_spa','Από το πεντάχορδο Γα – Νη΄. Σημείο στον Κε (§ 254)',[12,12,10,8],[20,4,4,14],['Γα','Δι','Κε','Ζω΄','Νη΄'],[2],[['N','Γ'],['HP','Δ'],['A','ϰ',1],['N','ζ΄'],['D','ν΄',1]],30,30);
   }
-  $('schc').innerHTML=h}
+  $('schc').innerHTML=h;$('schc').classList.toggle('pno',t==='p')}
+// ---- piano: 12-equal (6 μόρια a semitone) against the byzantine diatonic; sound = the app's own samples or a synthetic piano
+function pnoCfg(){const P=cfg.pno||{};return{s:P.s==='pno'?'pno':'app',o:[0,2,4,5,7].includes(+P.o)?+P.o:0}}
+// m: μόρια from Νη (the app's Νη pitch, with transposition)
+function pnoNote(m,t0,dur){const c=ac(),t=c.currentTime+t0,P=pnoCfg();
+  if(P.s==='pno'){const f=niHz()*2**(m/72)*trf()*(niHz()<100?2:1),B=.00035,out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(9000,f*9);out.gain.value=.5;out.connect(master);lp.connect(out);
+    for(let n=1;n<=9;n++){const fn=f*n*Math.sqrt(1+B*n*n);if(fn>12000)break;const o=c.createOscillator(),g=c.createGain();o.frequency.value=fn;const a=.5/n**1.25,dk=Math.max(.35,2.6/n**.7*(220/Math.max(110,f))**.3);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(a*.35,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+dk+dur*.5);o.connect(g).connect(lp);o.start(t);o.stop(t+dk+dur*.5+.05);SCH.osc.push(o)}
+    return}
+  const ids=Object.keys(loops);if(!ids.length){schTone(m,t0,dur);return}
+  let best=ids[0],bd=1e9;for(const id of ids){const d=Math.abs(Mrec(byId(id))-m);if(d<bd){bd=d;best=id}}
+  const L=loops[best],n=c.createBufferSource(),g=c.createGain();n.buffer=L.buf;n.loop=true;n.playbackRate.value=2**((m-Mrec(byId(best)))/72)*trf();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.8,t+.03);g.gain.setValueAtTime(.8,t+dur-.1);g.gain.linearRampToValueAtTime(0,t+dur);n.connect(g).connect(master);n.start(t,L.off%L.buf.duration);n.stop(t+dur+.05);SCH.osc.push(n)}
+function pnoSeq(list){schStop();const D=.62;list.forEach(([m,k],i)=>{pnoNote(m,i*D,D*.95);const el=k!=null&&document.querySelector(`#psch .pk[data-pk="${k}"]`);if(el)SCH.timers.push(setTimeout(()=>el.classList.add('lit'),i*D*1000),setTimeout(()=>el.classList.remove('lit'),(i+1)*D*1000-40))})}
+function pnoClick(q){const P=pnoCfg(),o=P.o,BYM=[0,12,22,30,42,54,64,72],SEMI=[0,2,4,5,7,9,11,12];
+  if(q.dataset.ps){cfg.pno={...P,s:q.dataset.ps};save();schDraw();return}
+  if(q.dataset.po!=null){cfg.pno={...P,o:+q.dataset.po};save();schDraw();return}
+  const kN=12+o;
+  if(q.dataset.pp){const et=SEMI.map(x=>[6*x,kN+x]),by=SEMI.map((x,i)=>[BYM[i],kN+x]);
+    pnoSeq(q.dataset.pp==='et'?et:q.dataset.pp==='by'?by:et.flatMap((e,i)=>[e,by[i]]));return}
+  const k=+q.dataset.pk,et=6*(k-kN),rel=((k-kN)%12+12)%12,oc=Math.floor((k-kN)/12),i=[0,2,4,5,7,9,11].indexOf(rel);
+  const seq=[[et,k]];if(i>=0){const by=GEN.dia[['ni','pa','vou','ga','di','ke','zo'][i]]+72*oc;if(Math.abs(by-et)>.3)seq.push([by,k])}pnoSeq(seq)}
 function schShow(){for(const b of document.querySelectorAll('#psch .schtabs button'))b.setAttribute('aria-selected',b.dataset.st===SCH.tab);schDraw()}
 $('psch').addEventListener('click',e=>{const tb=e.target.closest('[data-st]');if(tb){schStop();SCH.tab=tb.dataset.st;schShow();return}
+  const q=e.target.closest('[data-ps],[data-po],[data-pp],[data-pk]');if(q){pnoClick(q);return}
   const pl=e.target.closest('[data-play]');if(pl){const v=pl.dataset.play;let list;
     if(v.includes('|')){const[a,b]=v.split('|').map(x=>x.split(',').map(Number));list=[...a,null,...b]}
     else{const g=GEN[v];list=['ni','pa','vou','ga','di','ke','zo'].map(k=>g[k]).concat(72)}
