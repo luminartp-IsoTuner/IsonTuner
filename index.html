@@ -1284,7 +1284,7 @@ const layPick=(k,n,def)=>layOwn(k)||mlay(n)||(ok12(cfg[k])?cfg[k]:def);
 const laySet=(k,arr)=>{cfg.layM=cfg.layM||{};(cfg.layM[cfg.mode]=cfg.layM[cfg.mode]||{})[k]=arr};
 const lay3=()=>layPick('lay3',3,LAY3.desc.a),lay6=()=>layPick('lay6',6,LAY6.asc.a),lay12=()=>layPick('lay12',12,LAY12.asc.a);
 // 7 built-in sounds (Χρήστος Πέτσινας' own samples) and 5 empty places for sounds of our own
-const LOCKNAMES0=['Βασικό κούρδισμα','Omni choir','String Spring','Nerve blast','Εναρμόνια κλίμακα','Human Choir','Extreme tuning'],NLOCK=7,NPRE=12;
+const LOCKNAMES0=['Βασικό κούρδισμα','Omni choir','Spring String','Nerve blast','Εναρμόνια κλίμακα','Human Choir','Extreme tuning'],NLOCK=7,NPRE=12;
 const DEF={sh12:72,zo:4.5,sh:104,mode:0,wake:true,tapturn:true,xt:0.25,tune:{},msnd:'click',cin:false,fem:false,score:false,tabs:[],tab:null,mpre:-1,bpm:72,beats:4,mvol:0.7,preset:0,pnames:[],tr:0,step:1,vol:0.2,mono:true,ga:6,base:130.81,xf:0.4,ts:0.2,te:0.15};
 let cfg={...DEF};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('tonodotis-cfg')||'{}'))}catch(e){}
