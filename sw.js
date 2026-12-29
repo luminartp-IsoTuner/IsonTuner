@@ -1,7 +1,12 @@
 // IsoTuner service worker. Version changes whenever any file changes.
 const CACHE='isotuner-1f78709a8c';
 const ASSETS=["./", "fonts/fonts.css", "fonts/gfs-didot-greek-400-normal.woff2", "fonts/gfs-didot-latin-400-normal.woff2", "fonts/noto-sans-greek-400-normal.woff2", "fonts/noto-sans-greek-600-normal.woff2", "fonts/noto-sans-latin-400-normal.woff2", "fonts/noto-sans-latin-600-normal.woff2", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "lib/lame.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "manifest.webmanifest", "sounds/1/a3.mp3", "sounds/1/a4.mp3", "sounds/1/b3.mp3", "sounds/1/c4.mp3", "sounds/1/d4.mp3", "sounds/1/e4.mp3", "sounds/1/f4.mp3", "sounds/1/g3.mp3", "sounds/1/g4.mp3", "sounds/2/a3.mp3", "sounds/2/a4.mp3", "sounds/2/b3.mp3", "sounds/2/c4.mp3", "sounds/2/d4.mp3", "sounds/2/e4.mp3", "sounds/2/f4.mp3", "sounds/2/g3.mp3", "sounds/2/g4.mp3", "sounds/3/a3.mp3", "sounds/3/a4.mp3", "sounds/3/b3.mp3", "sounds/3/c4.mp3", "sounds/3/d4.mp3", "sounds/3/e4.mp3", "sounds/3/f4.mp3", "sounds/3/g3.mp3", "sounds/3/g4.mp3", "sounds/4/a3.mp3", "sounds/4/a4.mp3", "sounds/4/b3.mp3", "sounds/4/c4.mp3", "sounds/4/d4.mp3", "sounds/4/e4.mp3", "sounds/4/f4.mp3", "sounds/4/g3.mp3", "sounds/4/g4.mp3", "sounds/5/b3.mp3", "sounds/5/e4.mp3", "sounds/6/a3.mp3", "sounds/6/a4.mp3", "sounds/6/b3.mp3", "sounds/6/c4.mp3", "sounds/6/d4.mp3", "sounds/6/e4.mp3", "sounds/6/f4.mp3", "sounds/6/g3.mp3", "sounds/6/g4.mp3"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+// install: the app's own files must all arrive; a sound that fails (slow or broken connection) does not block the update, it is fetched later when used
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
+  const core=ASSETS.filter(a=>!a.startsWith('sounds/')),snd=ASSETS.filter(a=>a.startsWith('sounds/'));
+  await c.addAll(core.map(a=>new Request(a,{cache:'reload'})));
+  await Promise.all(snd.map(a=>fetch(new Request(a,{cache:'reload'})).then(r=>r.ok?c.put(a,r):null).catch(()=>null)));
+}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('isotuner-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;
