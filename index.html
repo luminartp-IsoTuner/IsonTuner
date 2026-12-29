@@ -1256,6 +1256,8 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <p>Παρτιτούρα σε τάμπλετ (1 σειρά):</p>
     <div class="lays" id="lay12"></div>
     <button class="btn pri" id="edgo" style="width:100%">Αλλαγή θέσεων με το χέρι</button>
+    <button class="btn" id="layexp" style="width:100%;margin-top:8px">Αντιγραφή διατάξεων (για αποστολή)</button>
+    <p class="msg" id="layexpm" style="min-height:1.2em"></p><textarea id="layexpt" readonly hidden style="width:100%;height:90px;font:12px monospace"></textarea>
     </section>
     <section id="setgen">
     <h3>Έκδοση</h3>
@@ -1696,6 +1698,9 @@ const modeName=()=>{const m=MODES[cfg.mode]||MODES[0];return m.n};
 function editMode(on){document.body.classList.toggle('edit',on);$('editbar').hidden=!on;edSel=null;drawKeys();if(on){for(const id in voices)stop(id);$('edtxt').textContent='Διάταξη για: '+modeName()+'. Πάτα δύο φθόγγους για να αλλάξουν θέση.'}}
 $('edgo').onclick=()=>{$('set').close();editMode(true)};
 $('eddone').onclick=()=>editMode(false);
+$('layexp').onclick=async()=>{const t='IsoTuner-διατάξεις '+JSON.stringify({w:innerWidth,h:innerHeight,mode:cfg.mode,krows:cfg.krows||'2',vside:cfg.vside||'side',lay3:cfg.lay3,lay6:cfg.lay6,lay12:cfg.lay12,layM:cfg.layM||{}});
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}const ta=$('layexpt');ta.value=t;ta.hidden=ok;if(!ok){ta.focus();ta.select()}
+  $('layexpm').textContent=ok?'Αντιγράφηκε. Επικόλλησέ το σε μήνυμα.':'Αντίγραψε το κείμενο από κάτω (πάτημα παρατεταμένο → Αντιγραφή).'};
 $('edreset').onclick=()=>{const k=layKey(),o=(cfg.layM||{})[cfg.mode];if(o)delete o[k];
   // a mode without its own default goes back to the built-in layout, even if an older shared layout exists
   if(!mlay(3)&&ok12(cfg[k]))laySet(k,[...({lay3:LAY3.desc.a,lay6:LAY6.asc.a,lay12:LAY12.asc.a})[k]]);save();drawKeys();drawLays()};
