@@ -326,6 +326,8 @@ body.lowA .k.low:not(.on){background:color-mix(in srgb,var(--key) 84%,var(--lowc
 body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
 .tbar{display:flex;align-items:center;gap:6px;padding:6px 8px;position:relative}
 .rht{display:none;flex:1;min-width:0;align-items:center;height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--keyb);background:var(--key);color:var(--mute);font-size:16px}
+.tzg{display:none;gap:4px;align-items:center}.tzg .ib{min-width:40px;font-size:20px}.tzg .tzv{font-size:13px;min-width:56px;font-variant-numeric:tabular-nums}
+@media (pointer:fine),(min-width:900px){#score:not(.home) .tzg{display:inline-flex}}
 #score.home .rht{display:flex}#score.home #bkb,#score.home #pgb,#score.home #moreb{display:none}#score.home #homeb{color:var(--gold);border-color:var(--gold)}
 .more{position:absolute;right:8px;top:56px;z-index:30;width:min(300px,calc(100vw - 16px));max-height:calc(100% - 70px);overflow:auto;background:var(--key);border:1px solid var(--keyb);border-radius:14px;box-shadow:0 10px 28px rgb(0 0 0/.22);padding:6px}
 .more .mi{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:6px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:16px;text-align:start;cursor:pointer}
@@ -447,6 +449,7 @@ body.score #full{display:none!important}
     <button class="ib" id="homeb" aria-label="Αρχική αναγνώστη" title="Αρχική αναγνώστη">⌂</button>
     <span class="rht" id="rht">Αναγνώστης</span>
     <button class="bkb" id="bkb" aria-haspopup="dialog" aria-expanded="false" aria-label="Λίστα βιβλίων"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h5v18H6a2 2 0 01-2-2z"/><path d="M11 3h7a2 2 0 012 2v14a2 2 0 01-2 2h-7"/><path d="M14 7h3M14 11h3"/></svg><span class="bkt"><small id="bkc">Λίστα βιβλίων</small><b id="bkn">—</b></span><i aria-hidden="true">▾</i></button>
+    <span class="tzg" id="tzg"><button class="ib" id="tzo" aria-label="Σμίκρυνση" title="Σμίκρυνση (Ctrl −)">−</button><button class="ib tzv" id="tzv" title="Προσαρμογή στο πλάτος (Ctrl 0)">100%</button><button class="ib" id="tzi" aria-label="Μεγέθυνση" title="Μεγέθυνση (Ctrl +)">+</button></span>
     <button class="ib pgb" id="pgb" aria-label="Σελιδοδείκτες και μετάβαση σε σελίδα" title="Σελιδοδείκτες"><span class="pgl">σελ. </span><b id="pgn">–</b></button>
     <button class="ib" id="moreb" aria-label="Περισσότερα" aria-haspopup="menu" aria-expanded="false" title="Περισσότερα">⋯</button>
     <button class="ib" id="scx" aria-label="Κλείσιμο παρτιτούρας" title="Κλείσιμο παρτιτούρας">✕</button>
@@ -1968,7 +1971,8 @@ function drawLib(){
 function emptyView(msg){$('pages').innerHTML=`<div class="empty" style="height:${$('view').clientHeight-12}px"><p>${msg}</p><button class="btn pri" id="emptyb">Βιβλιοθήκη παρτιτουρών</button></div>`;
   $('emptyb').onclick=openLib}
 const HM=()=>cfg.pmode==='h';
-function keepPos(){const id=SC.shown,v=$('view');if(!id||!SC.cur)return;POS[id]={f:v.scrollHeight?v.scrollTop/v.scrollHeight:0,z:SC.cur.z,p:curPage(),m:HM()?'h':'v'};savePos()}
+function tzShow(){const b=$('tzv');if(b&&SC.cur)b.textContent=Math.round(SC.cur.z*100)+'%'}
+function keepPos(){tzShow();const id=SC.shown,v=$('view');if(!id||!SC.cur)return;POS[id]={f:v.scrollHeight?v.scrollTop/v.scrollHeight:0,z:SC.cur.z,p:curPage(),m:HM()?'h':'v'};savePos()}
 async function showDoc(id){
   keepPos();if(SC.obs)SC.obs.disconnect();SC.cur=null;SC.shown=id;
   if(!id){emptyView('Πρόσθεσε τα pdf σου από τη βιβλιοθήκη και άνοιξέ τα εδώ, πάνω από τα πλήκτρα.');if(cfg.score&&!isHome())showHome();return}
@@ -2102,6 +2106,8 @@ $('bkl').addEventListener('click',e=>{if(Date.now()-($('bkl')._noclick||0)<400)r
     const ids=others.map(c=>c.dataset.t);ids.splice(i,0,st.id);if(ids.join()!==cfg.tabs.join()){cfg.tabs=ids;syncAct();save()}B._noclick=Date.now();st=null;drawTabs();drawBk();if($('lib').open)drawColl()};
   B.addEventListener('pointerup',end);B.addEventListener('pointercancel',end)})();
 $('libb').onclick=()=>{moreOpen(false);openLib()};$('libx').onclick=()=>$('lib').close();
+$('tzi').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('tzo').onclick=()=>setZoom((SC.cur?.z||1)/1.25);$('tzv').onclick=()=>setZoom(1);
+$('view').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!SC.cur)return;e.preventDefault();setZoom(SC.cur.z*Math.exp(-e.deltaY*.0025))},{passive:false});
 $('zin').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('zout').onclick=()=>setZoom((SC.cur?.z||1)/1.25);
 // entering the reader from the ison keys shows the reader's start page; a pdf sent to the app or a list opened goes straight to the book
 const enterScore=(home=true)=>{SC.wantHome=home!==false;cfg.score=true;save();layout()};
@@ -2314,7 +2320,8 @@ $('view').addEventListener('click',e=>{if(!SC.cur||e.target.closest('.lk'))retur
   // double tap in the middle: the whole page fits the screen, or back to full width
   if(mx>0.25&&mx<0.75&&my>0.25&&my<0.75){const now=Date.now();if(now-lastMid<380){lastMid=0;fitPage();return}lastMid=now;if(!cfg.tapturn)return}
   if(!cfg.tapturn)return;if(t>0.66)turn(1);else if(t<0.34)turn(-1)});
-addEventListener('keydown',e=>{if(!cfg.score||!$('outl').hidden&&e.target===$('pgno')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||$('lib').open||$('set').open)return;
+addEventListener('keydown',e=>{if(cfg.score&&SC.cur&&(e.ctrlKey||e.metaKey)&&['+','=','-','0'].includes(e.key)){e.preventDefault();setZoom(e.key==='0'?1:SC.cur.z*(e.key==='-'?1/1.25:1.25));return}
+  if(!cfg.score||!$('outl').hidden&&e.target===$('pgno')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||$('lib').open||$('set').open)return;
   if(['PageDown','ArrowDown','ArrowRight',' '].includes(e.key)){e.preventDefault();turn(1)}
   else if(['PageUp','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();turn(-1)}});
 
