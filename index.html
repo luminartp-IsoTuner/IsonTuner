@@ -800,7 +800,7 @@ body.nopad{justify-content:flex-start}body.nopad #prac{flex:1 1 auto;margin-top:
 #psch .sc p{margin:2px 0 4px;font-size:12px;color:#6b5636;line-height:1.35}#psch .sc svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
 #psch [data-hz]{cursor:pointer}#psch .pk{cursor:pointer}#psch .pk.lit .w{fill:#f7d58c}#psch .pk.lit .b{fill:#b07a1e}
 #psch .ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}#psch .ctl b{font-size:12px;color:#6b5636}#psch .ctl button{padding:6px 11px;border-radius:18px;border:1px solid #c9a98a;background:#fff8e8;color:#3a2a17;font-size:13px}#psch .ctl button[aria-pressed=true]{background:#7a1c24;color:#fff;border-color:#7a1c24}
-#schc.pno{grid-template-columns:1fr}#schc.pno .sc:last-child svg{max-width:560px}#psch .sc svg.pnos{max-width:900px;filter:drop-shadow(0 4px 6px #0006)}#psch .pnow{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}#psch .pk.lit .w{fill:#f7d58c}#psch .pk.lit .b{fill:#b07a1e}#psch .lit text,#psch .lit path{fill:#b3261e!important}#psch .schnote{font-size:11.5px;color:var(--mute);padding:0 2px}
+#schc.pno{grid-template-columns:1fr}#schc.pno .sc:last-child svg{max-width:560px}#psch .sc svg.pnos{max-width:900px;filter:drop-shadow(0 4px 6px #0006)}#psch .pnow.poly{touch-action:pan-x;-webkit-user-select:none;user-select:none}#psch .pnow{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}#psch .pk.lit .w{fill:#f7d58c}#psch .pk.lit .b{fill:#b07a1e}#psch .lit text,#psch .lit path{fill:#b3261e!important}#psch .schnote{font-size:11.5px;color:var(--mute);padding:0 2px}
 #prac .gbig{background:#050605;border:1px solid #28322b;border-radius:12px;padding:10px 0;box-shadow:inset 0 0 22px rgb(255 179 71/.08)}
 #prac .msg{color:var(--mute)}#prac input[type=range]{accent-color:var(--amb)}.hgen[hidden],.hgo2 [hidden]{display:none}.hgen b{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
 .hgo2{display:flex;gap:8px;margin-top:8px}.hgo2 .go{flex:1;min-width:0;padding:0 8px}.hgo2 .gen2{background:var(--red);color:#fff}.hgo2 .gen2:disabled{opacity:.35}
@@ -2404,7 +2404,7 @@ function schMt(k,let,x,y,s,below,dots){const sg=schSg(MSIGN[k],x,below?y:y+s*.55
   const lt=`<text x="${x}" y="${(below?y+s*1.25:y-s*.05).toFixed(1)}" text-anchor="middle" font-family="GFS Didot,Georgia,serif" font-style="italic" font-size="${(s*.62).toFixed(1)}" fill="#3a2a17">${let}</text>`;
   const dt=dots?`<circle cx="${x-s*.13}" cy="${y+s*.08}" r="${s*.05}" fill="#3a2a17"/><circle cx="${x+s*.13}" cy="${y+s*.08}" r="${s*.05}" fill="#3a2a17"/>`:'';return lt+dt+sg}
 const SCH={tab:'m',timers:[],osc:[]};
-function schStop(){SCH.timers.forEach(clearTimeout);SCH.timers=[];for(const o of SCH.osc){try{o.stop()}catch(e){}}SCH.osc=[];document.querySelectorAll('#psch .lit').forEach(e=>e.classList.remove('lit'))}
+function schStop(){if(typeof pnoAllOff==='function')pnoAllOff();SCH.timers.forEach(clearTimeout);SCH.timers=[];for(const o of SCH.osc){try{o.stop()}catch(e){}}SCH.osc=[];document.querySelectorAll('#psch .lit').forEach(e=>e.classList.remove('lit'))}
 // m: moria from Νη of the current tonality; plays a short tone through the app's volume and EQ
 function schTone(m,t0,dur){const c=ac(),o=c.createOscillator(),g=c.createGain();o.setPeriodicWave(wave);o.frequency.value=niHz()*2**(m/72)*trf();
   const t=c.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.03);g.gain.setValueAtTime(.55,t+dur-.08);g.gain.linearRampToValueAtTime(0,t+dur);
@@ -2458,8 +2458,8 @@ function schDraw(){const t=SCH.tab;let h='';const CARD=(title,sub,svg,pl)=>`<div
     sv+=`<text x="${PADX}" y="${TOP+H+60}" font-size="10" fill="#ff8a7a">▼ πού πέφτει ο βυζαντινός φθόγγος (μόρια από το πλήκτρο)</text></svg></div>`;
     const btn=(k,v,l,on)=>`<button data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
     const ctl=`<div class="ctl"><b>Ήχος</b>${btn('ps','app','Ήχος εφαρμογής',P.s==='app')}${btn('ps','pno','Πιάνο',P.s==='pno')}<b style="margin-left:6px">Νη =</b>${[0,2,4,5,7].map(v=>btn('po',v,EN[v],o===v)).join('')}</div>
-      <div class="ctl">${btn('pp','et','▶ Ευρωπαϊκή κλίμακα',false)}${btn('pp','by','▶ Βυζαντινή κλίμακα',false)}${btn('pp','ab','⇄ Εναλλάξ',false)}</div>`;
-    h+=CARD('Πιάνο — 3 οκτάβες, ευρωπαϊκό κούρδισμα','Πάτημα σε πλήκτρο: ακούς τον ευρωπαϊκό φθόγγο και αμέσως μετά τον βυζαντινό.',ctl+sv);
+      <div class="ctl">${btn('pp','et','▶ Ευρωπαϊκή κλίμακα',false)}${btn('pp','by','▶ Βυζαντινή κλίμακα',false)}${btn('pp','ab','⇄ Εναλλάξ',false)}${btn('pm','1',P.poly?'♫ Πολυφωνικό':'♪ Μονοφωνικό',P.poly)}</div>`;
+    h+=CARD('Πιάνο — 3 οκτάβες, ευρωπαϊκό κούρδισμα',P.poly?'Πολυφωνικό: κάθε πλήκτρο ηχεί όσο το κρατάς — πάτα πολλά μαζί για συγχορδίες.':'Πάτημα σε πλήκτρο: ακούς τον ευρωπαϊκό φθόγγο και αμέσως μετά τον βυζαντινό.',ctl+sv.replace('class="pnow"',P.poly?'class="pnow poly"':'class="pnow"'));
     const L=16,Rr=334,X=m=>L+m*(Rr-L)/72,BY=[0,12,22,30,42,54,64,72],ET=[0,12,24,30,42,54,66,72],BN=['Νη','Πα','Βου','Γα','Δι','Κε','Ζω','Νη΄'],EN2=[0,2,4,5,7,9,11,12].map(x=>EN[(x+o)%12]);
     let c='<svg viewBox="0 0 350 124">';const bar=(arr,y,col,lab,names)=>{c+=`<text x="${L}" y="${y-5}" font-size="11" fill="#6b5636">${lab}</text>`;for(let i=0;i<7;i++){const a=X(arr[i]),b=X(arr[i+1]);c+=`<rect x="${a}" y="${y}" width="${b-a}" height="22" fill="${col}" stroke="#8a6d3b"/><text x="${(a+b)/2}" y="${y+15}" text-anchor="middle" font-size="12" font-weight="600" fill="#3a2a17">${arr[i+1]-arr[i]}</text>`}
       names.forEach((n,i)=>c+=`<text x="${X(arr[i])}" y="${y+35}" text-anchor="middle" font-size="10.5" fill="#3a2a17">${n}</text>`)};
@@ -2482,7 +2482,7 @@ function schDraw(){const t=SCH.tab;let h='';const CARD=(title,sub,svg,pl)=>`<div
   }
   $('schc').innerHTML=h;$('schc').classList.toggle('pno',t==='p')}
 // ---- piano: 12-equal (6 μόρια a semitone) against the byzantine diatonic; sound = the app's own samples or a synthetic piano
-function pnoCfg(){const P=cfg.pno||{};return{s:P.s==='pno'?'pno':'app',o:[0,2,4,5,7].includes(+P.o)?+P.o:0}}
+function pnoCfg(){const P=cfg.pno||{};return{s:P.s==='pno'?'pno':'app',o:[0,2,4,5,7].includes(+P.o)?+P.o:0,poly:!!P.poly}}
 // m: μόρια from Νη (the app's Νη pitch, with transposition)
 function pnoNote(m,t0,dur){const c=ac(),t=c.currentTime+t0,P=pnoCfg();
   if(P.s==='pno'){const f=niHz()*2**(m/72)*trf()*(niHz()<100?2:1),B=.00035,out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(9000,f*9);out.gain.value=.5;out.connect(master);lp.connect(out);
@@ -2493,10 +2493,30 @@ function pnoNote(m,t0,dur){const c=ac(),t=c.currentTime+t0,P=pnoCfg();
   let best=ids[0],bd=1e9;for(const id of ids){const d=Math.abs(Mrec(byId(id))-m);if(d<bd){bd=d;best=id}}
   const L=loops[best],n=c.createBufferSource(),g=c.createGain();n.buffer=L.buf;n.loop=true;n.playbackRate.value=2**((m-Mrec(byId(best)))/72)*trf();
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.8,t+.03);g.gain.setValueAtTime(.8,t+dur-.1);g.gain.linearRampToValueAtTime(0,t+dur);n.connect(g).connect(master);n.start(t,L.off%L.buf.duration);n.stop(t+dur+.05);SCH.osc.push(n)}
+// polyphonic: one held voice per finger, released when the finger lifts
+const PV=new Map();
+function pnoHold(m){const c=ac(),t=c.currentTime,P=pnoCfg(),out=c.createGain();out.connect(master);const nodes=[];
+  if(P.s==='pno'){const f=niHz()*2**(m/72)*trf()*(niHz()<100?2:1),B=.00035,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(9000,f*9);out.gain.value=.42;lp.connect(out);
+    for(let n=1;n<=9;n++){const fn=f*n*Math.sqrt(1+B*n*n);if(fn>12000)break;const o=c.createOscillator(),g=c.createGain();o.frequency.value=fn;const a=.5/n**1.25,dk=Math.max(.6,4.5/n**.7*(220/Math.max(110,f))**.3);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(a*.35,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+dk);o.connect(g).connect(lp);o.start(t);o.stop(t+dk+.05);nodes.push(o)}}
+  else{const ids=Object.keys(loops);if(!ids.length){const o=c.createOscillator();o.setPeriodicWave(wave);o.frequency.value=niHz()*2**(m/72)*trf();o.connect(out);o.start(t);nodes.push(o)}
+    else{let best=ids[0],bd=1e9;for(const id of ids){const d=Math.abs(Mrec(byId(id))-m);if(d<bd){bd=d;best=id}}
+      const L=loops[best],n=c.createBufferSource();n.buffer=L.buf;n.loop=true;n.playbackRate.value=2**((m-Mrec(byId(best)))/72)*trf();n.connect(out);n.start(t,L.off%L.buf.duration);nodes.push(n)}
+    out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.55,t+.03)}
+  return()=>{const t2=c.currentTime;out.gain.cancelScheduledValues(t2);out.gain.setValueAtTime(out.gain.value,t2);out.gain.setTargetAtTime(0,t2,.09);for(const n of nodes){try{n.stop(t2+.6)}catch(e){}}}}
+function pnoAllOff(){try{for(const[,v]of PV){v.stop();v.el&&v.el.classList.remove('lit')}PV.clear()}catch(e){}}
+function pnoKeyM(k){const kN=12+pnoCfg().o;return 6*(k-kN)}
+$('psch').addEventListener('pointerdown',e=>{const el=e.target.closest('.pk');if(!el||!pnoCfg().poly)return;const k=+el.dataset.pk;
+  if(PV.has(e.pointerId)){const v=PV.get(e.pointerId);v.stop();v.el.classList.remove('lit')}
+  PV.set(e.pointerId,{stop:pnoHold(pnoKeyM(k)),el});el.classList.add('lit')});
+const pnoUp=e=>{const v=PV.get(e.pointerId);if(!v)return;v.stop();v.el.classList.remove('lit');PV.delete(e.pointerId)};
+for(const ev of['pointerup','pointercancel'])addEventListener(ev,pnoUp,true);
 function pnoSeq(list){schStop();const D=.62;list.forEach(([m,k],i)=>{pnoNote(m,i*D,D*.95);const el=k!=null&&document.querySelector(`#psch .pk[data-pk="${k}"]`);if(el)SCH.timers.push(setTimeout(()=>el.classList.add('lit'),i*D*1000),setTimeout(()=>el.classList.remove('lit'),(i+1)*D*1000-40))})}
 function pnoClick(q){const P=pnoCfg(),o=P.o,BYM=[0,12,22,30,42,54,64,72],SEMI=[0,2,4,5,7,9,11,12];
   if(q.dataset.ps){cfg.pno={...P,s:q.dataset.ps};save();schDraw();return}
   if(q.dataset.po!=null){cfg.pno={...P,o:+q.dataset.po};save();schDraw();return}
+  if(q.dataset.pm){pnoAllOff();cfg.pno={...P,poly:!P.poly};save();schDraw();return}
+  if(q.dataset.pk!=null&&P.poly)return;   // polyphonic keys are played by pointer down/up below
   const kN=12+o;
   if(q.dataset.pp){const et=SEMI.map(x=>[6*x,kN+x]),by=SEMI.map((x,i)=>[BYM[i],kN+x]);
     pnoSeq(q.dataset.pp==='et'?et:q.dataset.pp==='by'?by:et.flatMap((e,i)=>[e,by[i]]));return}
@@ -2504,7 +2524,7 @@ function pnoClick(q){const P=pnoCfg(),o=P.o,BYM=[0,12,22,30,42,54,64,72],SEMI=[0
   const seq=[[et,k]];if(i>=0){const by=GEN.dia[['ni','pa','vou','ga','di','ke','zo'][i]]+72*oc;if(Math.abs(by-et)>.3)seq.push([by,k])}pnoSeq(seq)}
 function schShow(){for(const b of document.querySelectorAll('#psch .schtabs button'))b.setAttribute('aria-selected',b.dataset.st===SCH.tab);schDraw()}
 $('psch').addEventListener('click',e=>{const tb=e.target.closest('[data-st]');if(tb){schStop();SCH.tab=tb.dataset.st;schShow();return}
-  const q=e.target.closest('[data-ps],[data-po],[data-pp],[data-pk]');if(q){pnoClick(q);return}
+  const q=e.target.closest('[data-ps],[data-po],[data-pp],[data-pm],[data-pk]');if(q){pnoClick(q);return}
   const pl=e.target.closest('[data-play]');if(pl){const v=pl.dataset.play;let list;
     if(v.includes('|')){const[a,b]=v.split('|').map(x=>x.split(',').map(Number));list=[...a,null,...b]}
     else{const g=GEN[v];list=['ni','pa','vou','ga','di','ke','zo'].map(k=>g[k]).concat(72)}
