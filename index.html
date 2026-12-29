@@ -2080,7 +2080,9 @@ function drawOutline(){const d=SC.cur?.d;if(!d||!d.outline)return;const it=d.out
 let UBM={};try{UBM=JSON.parse(localStorage.getItem('tonodotis-ubm')||'{}')}catch(e){}
 const ubSave=()=>{try{localStorage.setItem('tonodotis-ubm',JSON.stringify(UBM))}catch(e){}};
 const ubList=()=>UBM[SC.shown]||[];
-const ubPut=a=>{const k=SC.shown;if(!k)return;a.sort((x,y)=>x.pg-y.pg);if(a.length)UBM[k]=a;else delete UBM[k];ubSave()};
+const uOpen=()=>new Set(OOPEN['u:'+SC.shown]||[]);
+const uOpenSave=set=>{const k='u:'+SC.shown;if(set.size)OOPEN[k]=[...set];else delete OOPEN[k];try{localStorage.setItem('tonodotis-oopen',JSON.stringify(OOPEN))}catch(e){}};
+const ubPut=a=>{const k=SC.shown;if(!k)return;if(a.length!==(UBM[k]||[]).length)uOpenSave(new Set());a.sort((x,y)=>x.pg-y.pg);if(a.length)UBM[k]=a;else delete UBM[k];ubSave()};
 let UBE=-1,UBS=null,UBMSG='',UBCLR=false;
 function ubHTML(d){const a=ubList(),pg=curPage()+1;
   let h=`<div class="ubh"><b>ΔΙΚΟΙ ΜΟΥ ΣΕΛΙΔΟΔΕΙΚΤΕΣ</b><button class="ubadd" data-ub="add">＋ Σελίδα ${pg}</button>`+
@@ -2088,8 +2090,12 @@ function ubHTML(d){const a=ubList(),pg=curPage()+1;
   if(UBS)h+=`<div class="ubst" id="ubst">${UBS.msg}</div>`;
   else if(UBMSG)h+=`<div class="ubst">${UBMSG}</div>`;
   else if(!a.length)h+=`<div class="ubst">${d.outline.length?'':'Αυτό το pdf δεν έχει δικούς του σελιδοδείκτες. '}Πάτα «＋» για να σημειώσεις τη σελίδα που βλέπεις, ή «Αυτόματα» για να τους βρει η εφαρμογή από τα Περιεχόμενα ή τους τίτλους του βιβλίου.</div>`;
-  h+=a.map((x,i)=>i===UBE?`<div class="orow ub"><input class="ubin" data-ubi="${i}" enterkeyhint="done" aria-label="Όνομα σελιδοδείκτη"><button class="og" data-ubg="${i}">σ. ${x.pg}</button></div>`:
-    `<div class="orow ub" data-ubr="${i}"><button class="ot" data-ubg="${i}" style="padding-left:${(x.lv||0)*18}px${x.lv?'':';font-weight:600'}"><span class="ar">🔖</span><span class="tt"></span></button><button class="og" data-ubg="${i}">σ. ${x.pg}</button><button class="ox" data-ube="${i}" aria-label="Μετονομασία">✎</button><button class="ox" data-ubd="${i}" aria-label="Διαγραφή">✕</button></div>`).join('');
+  // a tree: a heading with lines under it starts closed; a tap on it opens it
+  const par=[],kids=a.map(()=>0),st=[];a.forEach((x,i)=>{const lv=x.lv||0;while(st.length&&(a[st[st.length-1]].lv||0)>=lv)st.pop();par[i]=st.length?st[st.length-1]:-1;if(par[i]>=0)kids[par[i]]++;st.push(i)});
+  const op=uOpen(),vis=i=>{let p=par[i];while(p>=0){if(!op.has(p))return false;p=par[p]}return true};
+  if(kids.some(k=>k))h+=`<div class="ohdr">${op.size?'<button data-ub="cl">Κλείσιμο όλων</button>':''}<button data-ub="op">Άνοιγμα όλων</button></div>`;
+  h+=a.map((x,i)=>!vis(i)&&i!==UBE?'':i===UBE?`<div class="orow ub"><input class="ubin" data-ubi="${i}" enterkeyhint="done" aria-label="Όνομα σελιδοδείκτη"><button class="og" data-ubg="${i}">σ. ${x.pg}</button></div>`:
+    `<div class="orow ub${kids[i]&&op.has(i)?' open':''}" data-ubr="${i}"><button class="ot" ${kids[i]?`data-ubt="${i}"`:`data-ubg="${i}"`} style="padding-left:${(x.lv||0)*18}px${x.lv?'':';font-weight:600'}"><span class="ar">${kids[i]?'▶':'🔖'}</span><span class="tt"></span>${kids[i]?`<span class="kn">${kids[i]}</span>`:''}</button><button class="og" data-ubg="${i}">σ. ${x.pg}</button><button class="ox" data-ube="${i}" aria-label="Μετονομασία">✎</button><button class="ox" data-ubd="${i}" aria-label="Διαγραφή">✕</button></div>`).join('');
   return h}
 function ubFill(){const a=ubList();$('olist').querySelectorAll('[data-ubr]').forEach(r=>r.querySelector('.tt').textContent=a[+r.dataset.ubr].t);
   const inp=$('olist').querySelector('.ubin');if(inp){inp.value=a[+inp.dataset.ubi]?.t||'';inp.focus();inp.select()}}
@@ -2351,11 +2357,14 @@ $('outx').onclick=()=>{$('outl').hidden=true};
 $('olist').addEventListener('keydown',e=>{const i=e.target.closest('.ubin');if(i&&e.key==='Enter'){e.preventDefault();i.blur()}});
 $('olist').addEventListener('focusout',e=>{const i=e.target.closest('.ubin');if(!i)return;const a=ubList(),x=a[+i.dataset.ubi];if(x){x.t=i.value.trim()||('Σελίδα '+x.pg);delete x.a;ubPut(a)}UBE=-1;setTimeout(drawOutline,0)});
 $('olist').onclick=async e=>{const d=SC.cur?.d;if(!d)return;const it=d.outline;
-  const u=e.target.closest('[data-ub],[data-ubg],[data-ube],[data-ubd]');
+  const u=e.target.closest('[data-ub],[data-ubg],[data-ube],[data-ubd],[data-ubt]');
   if(u){const a=ubList();if(u.dataset.ub!=='stop')UBMSG='';
     if(u.dataset.ub==='clr'){if(UBCLR){UBCLR=false;ubPut([]);UBMSG='Οι σελιδοδείκτες σβήστηκαν.'}else{UBCLR=true;setTimeout(()=>{if(UBCLR){UBCLR=false;drawOutline()}},4000)}drawOutline();return}
     UBCLR=false;
     if(u.dataset.ub==='add'){const pg=curPage()+1;let i=a.findIndex(x=>x.pg===pg);if(i<0){const t=await ubGuess(pg-1);a.push({t:t||('Σελίδα '+pg),pg});ubPut(a);i=ubList().findIndex(x=>x.pg===pg)}UBE=i;drawOutline();return}
+    if(u.dataset.ubt!=null){const i=+u.dataset.ubt,set=uOpen();if(set.has(i)){set.delete(i);// closing also closes what is inside
+        const lv=a[i].lv||0;for(let k=i+1;k<a.length&&(a[k].lv||0)>lv;k++)set.delete(k)}else set.add(i);uOpenSave(set);drawOutline();return}
+    if(u.dataset.ub==='op'||u.dataset.ub==='cl'){const set=new Set();if(u.dataset.ub==='op')a.forEach((x,i)=>{if(a[i+1]&&(a[i+1].lv||0)>(x.lv||0))set.add(i)});uOpenSave(set);drawOutline();return}
     if(u.dataset.ub==='auto'){ubAuto();return}
     if(u.dataset.ub==='stop'){if(UBS)UBS.stop=true;return}
     if(u.dataset.ube!=null){UBE=+u.dataset.ube;drawOutline();return}
