@@ -1340,13 +1340,13 @@ const LAY3={pro:{n:'Προεπιλογή',a:['di','ke','zoh','vou','ga','gas','z
 const LAY6={pro:{n:'Προεπιλογή',a:['zob','zo_','vou','ga','di','ke','di_','ke_','ni','pa','gas','zoh']},asc:{n:'Ανοδικά, Πα κάτω δεξιά',a:MINI},
   classic:{n:'Κλασική: Νη έως Κε κάτω',a:['di_','ke_','zo_','zob','gas','zoh','ni','pa','vou','ga','di','ke']}};
 const ok12=a=>Array.isArray(a)&&a.length===12&&NOTES.every(s=>a.includes(s.id));
-const LAY12={asc:{n:'Δι–Κε χαμηλοί → Κε, Ζω♭, Ζω♭, Γα♯',a:['di_','ke_','zo_','ni','pa','vou','ga','di','ke','zob','zoh','gas']}};
+const LAY12={pro:{n:'Χαμηλοί Δι–Κε–Ζω♭–Ζω → Κε, Ζω♭ άνω, Γα♯',a:['di_','ke_','zob','zo_','ni','pa','vou','ga','di','ke','zoh','gas']},asc:{n:'Δι–Κε χαμηλοί → Κε, Ζω♭, Ζω♭, Γα♯',a:['di_','ke_','zo_','ni','pa','vou','ga','di','ke','zob','zoh','gas']}};
 const mlay=n=>(typeof MODES!=='undefined'&&(MODES[cfg.mode]||{}).lay||{})[n];
 // each mode keeps its own layout (cfg.layM[mode][lay3|lay6|lay12]); without one: the mode's own default, then the older shared layout, then the built-in one
 const layOwn=k=>{const o=(cfg.layM||{})[cfg.mode];return o&&ok12(o[k])?o[k]:null};
 const layPick=(k,n,def)=>layOwn(k)||mlay(n)||(ok12(cfg[k])?cfg[k]:def);
 const laySet=(k,arr)=>{cfg.layM=cfg.layM||{};(cfg.layM[cfg.mode]=cfg.layM[cfg.mode]||{})[k]=arr};
-const lay3=()=>layPick('lay3',3,LAY3.pro.a),lay6=()=>layPick('lay6',6,LAY6.pro.a),lay12=()=>layPick('lay12',12,LAY12.asc.a);
+const lay3=()=>layPick('lay3',3,LAY3.pro.a),lay6=()=>layPick('lay6',6,LAY6.pro.a),lay12=()=>layPick('lay12',12,LAY12.pro.a);
 // 7 built-in sounds (Χρήστος Πέτσινας' own samples) and 5 empty places for sounds of our own
 const LOCKNAMES0=['Βασικό κούρδισμα','Omni choir','Spring String','Nerve blast','Εναρμόνια κλίμακα','Human Choir','Extreme tuning'],NLOCK=7,NPRE=12;
 const DEF={sh12:72,zo:4.5,sh:104,mode:0,wake:true,tapturn:true,xt:0.25,tune:{},msnd:'click',cin:false,fem:false,score:false,tabs:[],tab:null,mpre:-1,bpm:72,beats:4,mvol:0.7,preset:0,pnames:[],tr:0,step:1,vol:0.2,mono:true,ga:6,base:130.81,xf:0.4,ts:0.2,te:0.15};
