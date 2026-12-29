@@ -558,6 +558,7 @@ body.vzc .viz{height:112px}body.vzc .vzs{width:40px;height:88px}body.vzc .vzn b{
   <button class="vstep v2" data-vs="-1" aria-label="Ένταση μείον 5%">−</button><input type="range" id="vol2" min="0" max="1.5" step="0.01" value="1" aria-label="Ένταση"><button class="vstep v2" data-vs="1" aria-label="Ένταση συν 5%">+</button><b class="volv" id="vol2v" aria-hidden="true">100%</b>
   <select id="pre3" aria-label="Σετ ήχων"></select>
   <button class="ib" id="vox2" aria-label="Εναλλαγή ανδρικού ή γυναικείου τόνου">Ανδ</button><button class="ib" id="kmv" aria-label="Μετακίνηση πλήκτρων">▼</button>
+  <span class="asg" id="asg" role="group" aria-label="Αυτόματη κύλιση"><button class="ib asgp" id="asp2" aria-label="Αυτόματη κύλιση: έναρξη">▶</button><button class="ib" id="asm2" aria-label="Πιο αργά">−</button><b id="asv2">5</b><button class="ib" id="asi2" aria-label="Πιο γρήγορα">+</button></span>
   <button class="ib" id="mq" aria-label="Μετρονόμος έναρξη ή στοπ" title="Μετρονόμος">♩</button>
   <button class="ib" id="scb2" aria-label="Παρτιτούρα" title="Παρτιτούρα"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M8 10h5M8 13h5"/></svg></button>
   <button class="ib" id="full" aria-label="Μεγάλη διάταξη" title="Μεγάλη διάταξη">⤢</button>
@@ -967,7 +968,7 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
 @container (min-aspect-ratio:5/4){
   .keys{width:100cqw;height:min(100cqh,44cqw);grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:5px}
   .k{order:var(--o);border-radius:10px}
-  .k .nm{font-size:min(7.5cqw,22cqh)}
+  .k .nm,:root[data-skin] .keys .k .nm{font-size:min(7.5cqw,22cqh)}
   .k small{font-size:11px}
   .k i{top:5px;left:7px;width:16px;height:4px}
   .k::after{inset:3px;border-radius:7px}
@@ -978,7 +979,7 @@ body.mini .k.base::before{top:4px;right:6px;font-size:10px}
   body.mini.score .pad{height:var(--sh12,72px)}
   body.mini.score .keys{width:100%;height:100%;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr;gap:4px}
   body.mini.score .k{order:var(--o12);border-radius:9px;gap:0}
-  body.mini.score .k .nm{font-size:min(2.6cqw,46cqh)}
+  body.mini.score .k .nm,:root[data-skin] body.mini.score .keys .k .nm{font-size:min(2.6cqw,46cqh)}
   body.mini.score .k small{font-size:10px;line-height:1}
   body.mini.score .k i{top:4px;left:5px;width:12px;height:3px}
   body.mini.score .k::after{inset:2px;border-radius:7px}
@@ -998,7 +999,7 @@ body.mini{justify-content:flex-end}
 body.mini .pad{flex:0 0 auto;height:min(230px,calc(100dvh - 60px))}
 body.mini .keys{width:100%;height:100%;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:5px}
 body.mini .k{order:var(--o);border-radius:10px;box-shadow:0 2px 0 var(--keyb)}
-body.mini .k .nm{font-size:min(7.5cqw,22cqh)}
+body.mini .k .nm,:root[data-skin] body.mini .keys .k .nm{font-size:min(7.5cqw,22cqh)}
 body.mini .k small{font-size:11px}
 body.mini .k i{top:5px;left:7px;width:16px;height:4px}
 /* short windows (phone landscape, floating window): volume, sound set and settings stay reachable */
@@ -1010,7 +1011,9 @@ body.mini:not(.score) #pre3{display:block;flex:0 1 auto;min-width:100px;max-widt
 body.mini:not(.score) .pad{flex:1 1 auto;height:auto;max-height:260px;min-height:0}
 /* reader on a phone held upright: the volume gets its own line, so voice and metronome stay on screen */
 @media (max-width:520px){body.score .top{flex-wrap:wrap;row-gap:4px}body.score .top::after{content:'';order:4;flex-basis:100%;height:0}
-  body.score .top .vstep,body.score #vol2,body.score #vol2v{order:5}body.score #vol2{max-width:none}body.score .top #vox2{margin-left:auto}}
+  body.score .top .vstep,body.score #vol2,body.score #vol2v{order:5}body.score #vol2{max-width:none;min-width:50px}body.score .top #vox2{margin-left:auto}
+  body.score:not(.fs) .top #kmv,body.score .top #mq{order:6;margin-left:0}body.score:not(.fs) .top #asg{display:inline-flex;margin-left:auto}body.score #asbar{display:none!important}}
+.asg{display:none;align-items:center;gap:3px}.asg b{min-width:20px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}.asg .ib{min-width:34px!important}.asg .asgp{background:var(--red);border-color:var(--red);color:#f6ead2}.asg .asgp.run{font-size:13px}:root[data-skin=t_console] .asg .asgp,:root[data-skin=t_console] .asbar #asp{color:#0a111c}
 </style>
 
 <style>
@@ -2130,10 +2133,10 @@ const asSpd=()=>Math.max(1,Math.min(20,+cfg.asSpd||5));
 function asTick(ts){if(!AS.run)return;const dt=AS.t?Math.min(.1,(ts-AS.t)/1000):0;AS.t=ts;const v=$('view'),h=HM();AS.acc+=asSpd()*8*dt;const d=Math.floor(AS.acc);
   if(d){AS.acc-=d;if(h)v.scrollLeft+=d;else v.scrollTop+=d}
   if(h?v.scrollLeft+v.clientWidth>=v.scrollWidth-1:v.scrollTop+v.clientHeight>=v.scrollHeight-1){asRun(false);return}AS.raf=requestAnimationFrame(asTick)}
-function asRun(r){AS.run=r;AS.t=0;AS.acc=0;cancelAnimationFrame(AS.raf);const b=$('asp');b.textContent=r?'⏸':'▶';b.ariaLabel=r?'Παύση':'Συνέχεια';if(r)AS.raf=requestAnimationFrame(asTick);else keepPos()}
-function asShow(o){$('asbar').hidden=!o;if(!o&&AS.run)asRun(false);$('asv').textContent=asSpd()}
+function asRun(r){AS.run=r;AS.t=0;AS.acc=0;cancelAnimationFrame(AS.raf);for(const b of [$('asp'),$('asp2')]){b.textContent=r?'❚❚':'▶';b.classList.toggle('run',r);b.ariaLabel=r?'Παύση':'Αυτόματη κύλιση: έναρξη'}if(r)AS.raf=requestAnimationFrame(asTick);else keepPos()}
+function asShow(o){$('asbar').hidden=!o;if(!o&&AS.run)asRun(false);$('asv').textContent=$('asv2').textContent=asSpd()}
 $('asb').onclick=()=>{moreOpen(false);asShow(true);asRun(true)};
-$('asp').onclick=()=>asRun(!AS.run);$('asx').onclick=()=>asShow(false);
+$('asp').onclick=$('asp2').onclick=()=>asRun(!AS.run);$('asm2').onclick=()=>{cfg.asSpd=asSpd()-1;save();$('asv').textContent=$('asv2').textContent=asSpd()};$('asi2').onclick=()=>{cfg.asSpd=asSpd()+1;save();$('asv').textContent=$('asv2').textContent=asSpd()};$('asv2').textContent=asSpd();$('asx').onclick=()=>asShow(false);
 $('asm').onclick=()=>{cfg.asSpd=asSpd()-1;save();asShow(true)};$('asi').onclick=()=>{cfg.asSpd=asSpd()+1;save();asShow(true)};
 $('scx').onclick=()=>{asShow(false);keepPos();cfg.score=false;save();layout()};
 async function addPdfs(fs){let first=null;
