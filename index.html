@@ -2089,7 +2089,7 @@ function ubHTML(d){const a=ubList(),pg=curPage()+1;
   else if(UBMSG)h+=`<div class="ubst">${UBMSG}</div>`;
   else if(!a.length)h+=`<div class="ubst">${d.outline.length?'':'Αυτό το pdf δεν έχει δικούς του σελιδοδείκτες. '}Πάτα «＋» για να σημειώσεις τη σελίδα που βλέπεις, ή «Αυτόματα» για να τους βρει η εφαρμογή από τα Περιεχόμενα ή τους τίτλους του βιβλίου.</div>`;
   h+=a.map((x,i)=>i===UBE?`<div class="orow ub"><input class="ubin" data-ubi="${i}" enterkeyhint="done" aria-label="Όνομα σελιδοδείκτη"><button class="og" data-ubg="${i}">σ. ${x.pg}</button></div>`:
-    `<div class="orow ub" data-ubr="${i}"><button class="ot" data-ubg="${i}" style="padding-left:${x.lv?22:0}px${x.lv?'':';font-weight:600'}"><span class="ar">🔖</span><span class="tt"></span></button><button class="og" data-ubg="${i}">σ. ${x.pg}</button><button class="ox" data-ube="${i}" aria-label="Μετονομασία">✎</button><button class="ox" data-ubd="${i}" aria-label="Διαγραφή">✕</button></div>`).join('');
+    `<div class="orow ub" data-ubr="${i}"><button class="ot" data-ubg="${i}" style="padding-left:${(x.lv||0)*18}px${x.lv?'':';font-weight:600'}"><span class="ar">🔖</span><span class="tt"></span></button><button class="og" data-ubg="${i}">σ. ${x.pg}</button><button class="ox" data-ube="${i}" aria-label="Μετονομασία">✎</button><button class="ox" data-ubd="${i}" aria-label="Διαγραφή">✕</button></div>`).join('');
   return h}
 function ubFill(){const a=ubList();$('olist').querySelectorAll('[data-ubr]').forEach(r=>r.querySelector('.tt').textContent=a[+r.dataset.ubr].t);
   const inp=$('olist').querySelector('.ubin');if(inp){inp.value=a[+inp.dataset.ubi]?.t||'';inp.focus();inp.select()}}
@@ -2100,25 +2100,48 @@ async function ubLines(pdf,n,fonts){const p=await pdf.getPage(n),vp=p.getViewpor
     let l=L.find(q=>Math.abs(q.y-y)<Math.max(2,h*.45));if(!l){l={y,h,x0:x,x1:x+w,bc:0,nc:0,parts:[]};L.push(l)}
     l.h=Math.max(l.h,h);l.x0=Math.min(l.x0,x);l.x1=Math.max(l.x1,x+w);l.parts.push([x,it.str]);l.fc=l.fc||{};l.fc[it.fontName]=(l.fc[it.fontName]||0)+t.length;l.nc+=t.length}
   L.sort((a,b)=>a.y-b.y);
-  L.forEach((l,i)=>{l.t=l.parts.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' ').replace(/\s+/g,' ').trim();l.n=l.t.length;l.f=Object.entries(l.fc||{}).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';delete l.fc;l.b=false;
+  L.forEach((l,i)=>{l.t=l.parts.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' ').replace(/[.·…_]{3,}/g,' … ').replace(/\s+/g,' ').trim();l.n=l.t.length;l.f=Object.entries(l.fc||{}).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';delete l.fc;l.b=false;
     l.ga=i?l.y-L[i-1].y:l.y;l.gb=i<L.length-1?L[i+1].y-l.y:vp.height-l.y;l.c=Math.abs((l.x0+l.x1)/2-vp.width/2)<vp.width*.07&&(l.x1-l.x0)<vp.width*.7;delete l.parts});
   // keep little per page: the full text (for matching the contents) and only the short lines
   const txt=fonts?ubNorm(L.map(l=>l.t).join(' ')):null,sz=[];for(const l of L)sz.push([l.h,l.n,l.gb,l.f]);
   try{if(!SC.cur||SC.cur.d.pdf!==pdf||n!==curPage()+1)p.cleanup()}catch(e){}
   return {L:fonts?L.filter(l=>l.n<=90):L,H:vp.height,W:vp.width,txt,sz}}
 // table of contents: pages full of lines that end in a page number; the printed number is matched to the pdf page by finding the title there
-const ubNorm=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\d]+/gu,'');
-function ubToc(pages){const rx=/^(.*?\p{L}.*?)[\s.·…_\-–—]*\s(\d{1,4})$/u,isT=r=>r.L.filter(l=>rx.test(l.t)).length,head=r=>r.L.some(l=>/^(περιεχ|πιναξ|πινακας|contents)/.test(ubNorm(l.t)));
-  let best=null;for(let i=0;i<pages.length;i++){const r=pages[i];if(!(head(r)&&isT(r)>=3)&&isT(r)<8)continue;let j=i;const ent=[];
-    while(j<pages.length&&(j===i||isT(pages[j])>=5)){for(const l of pages[j].L){const m=l.t.match(rx);if(m){const t=m[1].replace(/[\s.·…_\-–—]+$/,'').trim();if(t.length>=2&&ubOk(t))ent.push({t,n:+m[2]})}}j++}
-    if(ent.length>=3&&(!best||ent.length>best.ent.length))best={ent,from:i+1,to:j};i=j-1}
+const ubNorm=t=>t.replace(/∆/g,'Δ').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\d]+/gu,'');
+const GNUM={α:1,β:2,γ:3,δ:4,ε:5,ϛ:6,ς:6,ζ:7,η:8,θ:9,ι:10,κ:20,λ:30,μ:40,ν:50,ξ:60,ο:70,π:80,ϟ:90,ϙ:90,ρ:100,σ:200,τ:300,υ:400};
+const gnum=w=>{w=w.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/στ/g,'ϛ').replace(/[΄ʹ'’]/g,'');let n=0;for(const ch of w){if(!GNUM[ch])return 0;n+=GNUM[ch]}return n};
+// one contents line: title … number; a line with several numbers ("262, 335") belongs to an index, not to the contents
+function ubTocLine(l){const m=l.t.match(/^(.*?\p{L}.*?)[\s…]*\s(\d{1,4}|[\p{L}]{1,4}[΄ʹ'’])$/u);if(!m||/\d\s*,\s*\d+$/.test(l.t))return null;
+  const t=m[1].replace(/[\s…\-–—.,:]+$/,'').trim();if(t.length<2||t.includes('…'))return null;
+  if(/\d/.test(m[2]))return {t,n:+m[2],g:false,x:l.x0};const g=gnum(m[2]);return g?{t,n:g,g:true,x:l.x0}:null}
+// the contents: a page titled Περιεχόμενα / Πίναξ (not an alphabetical index) with lines that end in a page number, and the pages that go on from it
+function ubToc(pages){const nt=r=>r.L.filter(ubTocLine).length,hd=r=>{const k=r.L.slice(0,6).map(l=>ubNorm(l.t)).join(' ');return /περιεχ|πιναξ|πινακας|contents/.test(k)&&!/ευρετηρ|index/.test(k)},idx=r=>/ευρετηρ|index/.test(r.L.slice(0,4).map(l=>ubNorm(l.t)).join(' '));
+  let best=null;
+  for(let i=0;i<pages.length;i++){const r=pages[i];if(idx(r)||!(hd(r)&&nt(r)>=3))continue;let j=i;const ent=[];
+    while(j<pages.length&&(j===i||(!idx(pages[j])&&nt(pages[j])>=4))){const R=pages[j];
+      for(const l of R.L){const e=ubTocLine(l);if(e){ent.push(e);continue}
+        // a heading inside the contents (centred, no number) groups what follows
+        if(l.c&&ubOk(l.t)&&l.n<=60&&!/περιεχ|πιναξ/.test(ubNorm(l.t))&&!/^\d+$/.test(l.t))ent.push({t:l.t,h:true})}j++}
+    if(ent.filter(e=>!e.h).length>=3&&(!best||ent.length>best.ent.length))best={ent,from:i+1,to:j};i=j-1}
   if(!best)return null;
   pages.forEach(r=>{if(r.txt==null)r.txt=ubNorm(r.L.map(l=>l.t).join(' '))});
-  const votes={};for(const e of best.ent.slice(0,60)){const k=ubNorm(e.t).slice(0,14);if(k.length<3)continue;
-    for(let dd=-10;dd<=60;dd++){const pi=e.n+dd-1;if(pi<0||pi>=pages.length||(pi+1>=best.from&&pi+1<best.to))continue;if(pages[pi].txt.includes(k))votes[dd]=(votes[dd]||0)+1}}
-  const vs=Object.entries(votes).sort((a,b)=>b[1]-a[1]);const off=vs.length&&vs[0][1]>=Math.min(2,best.ent.length)?+vs[0][0]:null;
-  const list=best.ent.map(e=>({t:e.t,pg:Math.max(1,Math.min(pages.length,e.n+(off||0))),a:1,lv:0}));
-  return {list,from:best.from,to:best.to-1,off}}
+  // where the printed number falls in the pdf: try shifts and keep the one under which most titles are found on their page
+  const vote=g=>{const v={};for(const e of best.ent.filter(e=>!e.h&&e.g===g).slice(0,80)){const k=ubNorm(e.t),subs=[];for(let a=0;a+10<=k.length;a+=5)subs.push(k.slice(a,a+10));if(!subs.length&&k.length>=4)subs.push(k);const seen=new Set(),mm={};
+      for(let dd=-20;dd<=80;dd++){const pi=e.n+dd-1;if(pi<0||pi>=pages.length||(pi+1>=best.from&&pi+1<best.to))continue;const tx=pages[pi].txt;
+        if(!seen.has(dd)){const w=(tx.includes(k.slice(0,8))?2:0)+(subs.some(x=>tx.includes(x))?1:0);if(w){seen.add(dd);mm[dd]=w}}}
+      // a section runs over several pages that repeat its name: only its first page counts
+      for(const dd in mm)if(!mm[dd-1])v[dd]=(v[dd]||0)+mm[dd]}
+    const vs=Object.entries(v).map(([d,c])=>[+d,c]).sort((a,b)=>b[1]-a[1]||Math.abs(a[0])-Math.abs(b[0])||a[0]-b[0]);return vs.length&&vs[0][1]>=2?vs[0][0]:null};
+  const offA=vote(false),offG=vote(true);
+  const xs=best.ent.filter(e=>!e.h).map(e=>e.x),x0=Math.min(...xs),hasH=best.ent.some(e=>e.h),list=[];
+  let inH=false;
+  for(let k=0;k<best.ent.length;k++){const e=best.ent[k];
+    if(e.h){const last=list[list.length-1];if(last&&last.lv===0&&last.hd&&best.ent[k-1]?.h){last.t+=' '+e.t;continue}const nx=best.ent.slice(k+1).find(z=>!z.h);if(nx){list.push({t:e.t,pgN:nx,a:1,lv:0,hd:1});inH=true}continue}
+    list.push({t:e.t,pgN:e,a:1,lv:(inH?1:0)+(e.x>x0+15?1:0)})}
+  for(const x of list)delete x.hd;
+  const pgOf=e=>Math.max(1,Math.min(pages.length,e.n+((e.g?offG:offA)||0)));
+  for(const x of list){x.pg=pgOf(x.pgN);delete x.pgN}
+  return {list,from:best.from,to:best.to-1,off:offA}}
 const ubOk=t=>t.length>=2&&t.length<=90&&/\p{L}/u.test(t);
 async function ubGuess(idx){try{const {L}=await ubLines(SC.cur.d.pdf,idx+1,true);const hs=L.filter(l=>l.n>30).map(l=>l.h).sort((a,b)=>a-b),med=hs[hs.length>>1]||0;
   const c=L.filter(l=>ubOk(l.t)&&l.n<=70&&!/[,;·]$/.test(l.t)&&(l.b||l.c||(med&&l.h>med*1.2))).map(l=>({l,sc:(med?l.h/med:1)*2+(l.b?1.5:0)+(l.c?1:0)})).sort((a,b)=>b.sc-a.sc)[0];return c?c.l.t:null}catch(e){return null}}
