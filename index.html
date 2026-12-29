@@ -774,7 +774,7 @@ body.icn #viz::before{left:0;top:0;bottom:0;width:66px;-webkit-mask-size:cover,1
 body.icn #viz.lit::before,body.icn.vside #lant.lit::before{opacity:1}
 body.icn.vside #viz::before{display:none}
 body.icn.vside #lant{background:transparent!important;border:0!important;box-shadow:none!important;position:relative}
-body.icn.vside #lant::before{left:0;right:0;top:2px;bottom:18px;-webkit-mask-size:contain,100% 100%;mask-size:contain,100% 100%;-webkit-mask-position:50% 0,0 0;mask-position:50% 0,0 0}
+body.icn.vside #lant::before{left:0;right:0;top:2px;bottom:18px;-webkit-mask-image:var(--icm);mask-image:var(--icm);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:50% var(--icy,0%);mask-position:50% var(--icy,0%)}
 body.icn.vside #lant::after{content:var(--icn);position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:11px;font-style:italic;letter-spacing:.03em;color:var(--ink);opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:6px 0 4px}
 .icb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:12px;line-height:1.2;text-align:center}
@@ -2770,11 +2770,12 @@ SKINS.push(...S3D);SKIN_GROUPS.push(['Τρισδιάστατα',SKINS.length]);S
 function keyLabel(s){const acc=t=>t.replace(/([♭♯])/,'<span class="acc">$1</span>'),m=cfg.lowmark||'tri';
   if(s.tag==='χαμηλός'&&m!=='word'){const n=s.n.charAt(0).toLocaleLowerCase('el')+s.n.slice(1);return `<span class="nm"><span class="lowm" aria-hidden="true">${m==='arrow'?'↓':'▾'}</span>${acc(n)}</span><span class="sr">χαμηλός</span>`}
   return `<span class="nm">${acc(s.n)}</span>${s.tag?`<small>${s.tag}</small>`:''}`}
-const ICONSRC={dam_d:'portraits/dam_d.png',dam_l:'portraits/dam_l.png',kouk_d:'portraits/kouk_d.png',kouk_l:'portraits/kouk_l.png',greg_d:'portraits/greg_d.png',greg_l:'portraits/greg_l.png',prig_d:'portraits/prig_d.png',prig_l:'portraits/prig_l.png',stan_d:'portraits/stan_d.png',stan_l:'portraits/stan_l.png',tsam_d:'portraits/tsam_d.png',tsam_l:'portraits/tsam_l.png'};
-const ICONS=[['','Φανάρι'],['dam','Άγ. Ιωάννης ο Δαμασκηνός'],['kouk','Όσ. Ιωάννης ο Κουκουζέλης'],['greg','Γρηγόριος ο Πρωτοψάλτης'],['prig','Κωνσταντίνος Πρίγγος'],['stan','Θρασύβουλος Στανίτσας'],['tsam','Ματθαίος Τσαμκιράνης']];
+const ICONSRC={dam_d:'portraits/dam_d.png',dam_l:'portraits/dam_l.png',kouk_d:'portraits/kouk_d.png',kouk_l:'portraits/kouk_l.png',greg_d:'portraits/greg_d.png',greg_l:'portraits/greg_l.png',prig_d:'portraits/prig_d.png',prig_l:'portraits/prig_l.png',stan_d:'portraits/stan_d.png',stan_l:'portraits/stan_l.png',tsam_d:'portraits/tsam_d.png',tsam_l:'portraits/tsam_l.png',neo_d:'portraits/neo_d.png',neo_l:'portraits/neo_l.png'};
+const ICONS=[['','Φανάρι'],['dam','Άγ. Ιωάννης ο Δαμασκηνός'],['kouk','Όσ. Ιωάννης ο Κουκουζέλης'],['greg','Γρηγόριος ο Πρωτοψάλτης'],['prig','Κωνσταντίνος Πρίγγος'],['stan','Θρασύβουλος Στανίτσας'],['tsam','Ματθαίος Τσαμκιράνης'],['neo','Παναγιώτης Νεοχωρίτης']];
+const ICONY={dam:'45%',neo:'60%',greg:'42%',prig:'42%',stan:'42%',tsam:'42%'};
 function icnDark(){const c=(getComputedStyle(document.body).color.match(/[\d.]+/g)||[0,0,0]).map(Number);return .299*c[0]+.587*c[1]+.114*c[2]>140}
 function icnApply(){const ic=ICONS.find(x=>x[0]&&x[0]===cfg.icon),b=document.body;b.classList.toggle('icn',!!ic);
-  if(ic){b.style.setProperty('--icm',`url("${ICONSRC[ic[0]+(icnDark()?'_l':'_d')]}")`);b.style.setProperty('--icn',JSON.stringify(ic[1]))}
+  if(ic){b.style.setProperty('--icm',`url("${ICONSRC[ic[0]+(icnDark()?'_l':'_d')]}")`);b.style.setProperty('--icn',JSON.stringify(ic[1]));b.style.setProperty('--icy',ICONY[ic[0]]||'0%')}
   const g=$('icg');if(!g)return;const dk=icnDark();
   if(!g.children.length){for(const [k,n] of ICONS){const bt=document.createElement('button');bt.type='button';bt.className='icb';bt.dataset.icon=k;
       if(k){const t=document.createElement('div');t.className='ict';bt.appendChild(t)}else{const v=document.querySelector('.vzs svg.vl');if(v){const c=v.cloneNode(true);c.removeAttribute('class');c.style.cssText='position:static;opacity:1;visibility:visible';bt.appendChild(c)}}
