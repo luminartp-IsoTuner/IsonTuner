@@ -2556,7 +2556,9 @@ function pfOn(id,k,vel=1){pfOff(id,true);const stop=pnoHold(pfM(k),pfCfg().s,vel
 function pfOff(id,now){const v=PF.v.get(id);if(!v)return;if(PF.sus&&!now){PF.susHeld.add(id);return}v.stop();PF.v.delete(id);PF.susHeld.delete(id);
   if(![...PF.v.values()].some(x=>x.k===v.k)){const el=$('pfk').querySelector(`.pk[data-k="${v.k}"]`);if(el)el.classList.remove('lit')}}
 function pfAllOff(){for(const id of[...PF.v.keys()])pfOff(id,true);PF.susHeld.clear()}
-function pfIsoDraw(){const ids=lay12();$('pfiso').innerHTML='<div class="pfit">ΙΣΟΚΡΑΤΗΣ</div><div class="pfir">'+ids.map(id=>{const n=byId(id);const low=n.tag==='χαμηλός';return`<button data-iso="${id}" class="${low?'low':''}${voices[id]?' on':''}">${low?n.n.toLowerCase():n.n}${n.tag&&!low?`<small>${n.tag}</small>`:low?'<small>χαμηλός</small>':''}</button>`}).join('')+'</div>'}
+function pfIsoDraw(){const ids=[...lay12()];
+  // by pitch: the low ζω♭ sits between low κε and low ζω (unless the mode gave that key another phthong)
+  if(byId('zob').tag==='χαμηλός'&&ids.includes('zo_')){ids.splice(ids.indexOf('zob'),1);ids.splice(ids.indexOf('zo_'),0,'zob')}$('pfiso').innerHTML='<div class="pfit">ΙΣΟΚΡΑΤΗΣ</div><div class="pfir">'+ids.map(id=>{const n=byId(id);const low=n.tag==='χαμηλός';return`<button data-iso="${id}" class="${low?'low':''}${voices[id]?' on':''}">${low?n.n.toLowerCase():n.n}${n.tag&&!low?`<small>${n.tag}</small>`:low?'<small>χαμηλός</small>':''}</button>`}).join('')+'</div>'}
 $('pfiso').addEventListener('click',e=>{const b=e.target.closest('[data-iso]');if(!b)return;const id=b.dataset.iso;voices[id]?stop(id):start(byId(id));setTimeout(()=>{for(const x of $('pfiso').querySelectorAll('[data-iso]'))x.classList.toggle('on',!!voices[x.dataset.iso])},30)});
 function pfIson(){pfIsoDraw();return;if(PF.ison){try{stop(PF.ison)}catch(e){}PF.ison=null}const id=pfCfg().i;if(PF.on&&id){const s=byId(id);if(s){start(s);PF.ison=id}}}
 $('pfk').addEventListener('pointerdown',e=>{const el=e.target.closest('.pk');if(!el)return;e.preventDefault();try{$('pfk').setPointerCapture(e.pointerId)}catch(_){}pfOn('p'+e.pointerId,+el.dataset.k)});
