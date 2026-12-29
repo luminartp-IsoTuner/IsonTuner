@@ -288,7 +288,8 @@ body.lowA .k.low:not(.on){background:color-mix(in srgb,var(--key) 84%,var(--lowc
   <button class="pfx" id="pfback">← Επιστροφή</button>
   <div class="pfg pfoct"><button id="pfdn">◀</button><b id="pfol"></b><button id="pfup">▶</button></div>
   <div class="pfg pfv" data-vk="pv"><span>Πιάνο</span><button data-vs="-1" aria-label="Πιάνο πιο σιγά">−</button><input type="range" min="0" max="1.5" step="0.01" aria-label="Ένταση πιάνου"><b></b><button data-vs="1" aria-label="Πιάνο πιο δυνατά">+</button></div><div class="pfg pfv" data-vk="iv"><span>Ίσο</span><button data-vs="-1" aria-label="Ίσο πιο σιγά">−</button><input type="range" min="0" max="1.5" step="0.01" aria-label="Ένταση ίσου"><b></b><button data-vs="1" aria-label="Ίσο πιο δυνατά">+</button></div>
-  <div class="pfg"><span>Ήχος</span><button data-pf="s:pno">Πιάνο</button><button data-pf="s:app"><span class="pfl">Ήχος εφαρμογής</span><span class="pfs2">Εφαρμογή</span></button></div>
+  <div class="pfg"><span>Ήχος πλήκτρων</span><button data-pf="s:pno">Πιάνο</button><button data-pf="s:app"><span class="pfl">Ήχος εφαρμογής</span><span class="pfs2">Εφαρμογή</span></button></div>
+  <div class="pfg pfpg"><span>Ήχος ισοκράτη</span><select id="pfpre" aria-label="Ήχος ισοκράτη"></select></div>
   <div class="pfg"><span>Κούρδισμα</span><button data-pf="b:0">Ευρωπαϊκό</button><button data-pf="b:1">Βυζαντινό</button></div>
   
   
@@ -804,7 +805,7 @@ body.nopad{justify-content:flex-start}body.nopad #prac{flex:1 1 auto;margin-top:
 #set p.hint{font-size:12.5px;color:var(--mute);margin:2px 0 6px}
 #pfs{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:linear-gradient(#26262a,#060607 18%,#000 70%,#18181b);color:#e9e4d6;touch-action:none;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #pfs[hidden]{display:none}.pft{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:1px solid #b8933f55}
-@media (max-height:520px),(max-width:900px){.pft{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:5px 8px;scrollbar-width:none}.pft::-webkit-scrollbar{display:none}.pft button,.pft select{min-height:32px;font-size:13px;padding:0 8px;flex:none}.pfg>span{display:none}.pfl{display:none}.pfv>span{display:inline!important;font-size:12px;color:#e9c27a!important}.pfv input{width:90px!important}.pfs2{display:inline!important}.pfg{flex:none}}
+@media (max-height:520px),(max-width:900px){.pft{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:5px 8px;scrollbar-width:none}.pft::-webkit-scrollbar{display:none}.pft button,.pft select{min-height:32px;font-size:13px;padding:0 8px;flex:none}.pfg>span{display:none}.pfl{display:none}.pfpg>span{display:inline!important;font-size:12px;color:#e9c27a!important}.pfpg select{max-width:150px}.pfv>span{display:inline!important;font-size:12px;color:#e9c27a!important}.pfv input{width:90px!important}.pfs2{display:inline!important}.pfg{flex:none}}
 .pft button,.pft select{min-height:38px;border-radius:10px;border:1px solid #4a4a50;background:#1c1c20;color:#e9e4d6;font-size:14px;padding:0 10px}
 .pft button[aria-pressed=true]{background:#b8933f;border-color:#b8933f;color:#111;font-weight:700}.pfg{display:flex;align-items:center;gap:4px}.pfg>span{font-size:12px;color:#a9a39a;margin-right:2px}
 .pfx{font-weight:700}.pfs2{display:none}.pfm.on{background:#2e6b3a!important;border-color:#2e6b3a!important}.pfv input{width:clamp(90px,12vw,180px);accent-color:#b8933f}.pfv b{min-width:44px;text-align:center;font-size:13px;color:#e9c27a}.pfoct b{min-width:70px;text-align:center;font-size:13px;color:#e9c27a}
@@ -2551,6 +2552,7 @@ function pfDraw(){if(!PF.on)return;const P=pfCfg(),box=$('pfk'),Wp=box.clientWid
   box.innerHTML=sv+'</g></svg>';
   for(const[,v]of PF.v){const el=box.querySelector(`.pk[data-k="${v.k}"]`);if(el)el.classList.add('lit')}
   for(const b of $('pfs').querySelectorAll('[data-pf]')){const[a,val]=b.dataset.pf.split(':');b.setAttribute('aria-pressed',String(a==='s'?P.s===val:+P.b===+val))}
+  $('pfpre').innerHTML=cfg.pnames.map((n,i)=>PHIDE.has(i)?'':`<option value="${i}">${esc(n)}</option>`).join('');$('pfpre').value=cfg.preset;
   pfVolShow();$('pfs').querySelector('.pfoct').style.display=pfWide()?'none':'';$('pfol').textContent=['C2–C4','C3–C5','C4–C6'][P.w]}
 function pfOn(id,k,vel=1){pfOff(id,true);const stop=pnoHold(pfM(k),pfCfg().s,vel);PF.v.set(id,{k,stop});const el=$('pfk').querySelector(`.pk[data-k="${k}"]`);if(el)el.classList.add('lit')}
 function pfOff(id,now){const v=PF.v.get(id);if(!v)return;if(PF.sus&&!now){PF.susHeld.add(id);return}v.stop();PF.v.delete(id);PF.susHeld.delete(id);
@@ -2584,14 +2586,15 @@ $('pfmidi').onclick=async()=>{if(PF.midi){return}if(!navigator.requestMIDIAccess
 // computer keyboard: A W S E D F T G Y H U J K = one octave from Νη
 const PFKB='awsedftgyhujk';addEventListener('keydown',e=>{if(!PF.on||e.repeat)return;if(e.key==='Escape'){pfsClose();return}const i=PFKB.indexOf(e.key.toLowerCase());if(i>=0)pfOn('k'+i,24+pfCfg().o+i)});
 addEventListener('keyup',e=>{if(!PF.on)return;const i=PFKB.indexOf(e.key.toLowerCase());if(i>=0)pfOff('k'+i)});
-async function pfsOpen(){for(const id in voices)stop(id);PF.on=true;if(!PF.bus){PF.bus=ac().createGain();PF.bus.connect(master)}pfBusApply();$('pfs').hidden=false;
+async function pfsOpen(){for(const id in voices)stop(id);PF.tr0=cfg.tr;if(cfg.tr)setTr(0);PF.on=true;if(!PF.bus){PF.bus=ac().createGain();PF.bus.connect(master)}pfBusApply();$('pfs').hidden=false;
   try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen({navigationUI:'hide'});PF.fs=true}}catch(e){}
   try{await screen.orientation?.lock?.('landscape')}catch(e){}
   try{history.pushState({pf:1},'');PF.hist=true}catch(e){}
   setTimeout(pfDraw,60);setTimeout(pfDraw,400);pfIson()}
-function pfsClose(fromPop){if(!PF.on)return;PF.on=false;pfIsoApply();pfAllOff();if(PF.ison){try{stop(PF.ison)}catch(e){}PF.ison=null}$('pfs').hidden=true;$('pfk').innerHTML='';
+function pfsClose(fromPop){if(!PF.on)return;PF.on=false;pfIsoApply();if(PF.tr0)setTr(PF.tr0);PF.tr0=null;pfAllOff();if(PF.ison){try{stop(PF.ison)}catch(e){}PF.ison=null}$('pfs').hidden=true;$('pfk').innerHTML='';
   try{screen.orientation?.unlock?.()}catch(e){}if(PF.fs&&document.fullscreenElement){document.exitFullscreen?.().catch?.(()=>{})}PF.fs=false;
   if(PF.hist&&!fromPop){PF.hist=false;try{history.back()}catch(e){}}PF.hist=false;setTimeout(()=>{layout?.();paint?.()},200)}
+$('pfpre').onchange=e=>{setPreset(+e.target.value);setTimeout(pfIsoApply,400);setTimeout(pfIsoApply,1500)};
 $('pfback').onclick=()=>pfsClose();addEventListener('popstate',()=>{if(PF.on)pfsClose(true)});
 addEventListener('resize',()=>{if(PF.on)setTimeout(pfDraw,80)});
 function schShow(){for(const b of document.querySelectorAll('#psch .schtabs button'))b.setAttribute('aria-selected',b.dataset.st===SCH.tab);schDraw()}
