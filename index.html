@@ -764,6 +764,23 @@ body.vside>#lant{display:flex;grid-column:1;grid-row:3/5;height:auto;margin:4px 
 body.vside>#lant .vzs{width:calc(100% - 14px);height:auto;aspect-ratio:120/262;max-height:96%}
 body.vside>.pad{grid-column:2;grid-row:4}
 #lant.lit .vl{opacity:1}#lant.lit .vd{opacity:0}
+/* portrait in place of the lantern: faint, comes alive while the ison sounds */
+body.icn .vzs svg{visibility:hidden}
+body.icn #viz{position:relative}body.icn #viz>*{position:relative;z-index:1}
+body.icn #viz::before,body.icn.vside #lant::before{content:"";position:absolute;z-index:0;background:color-mix(in srgb,var(--ink) 80%,transparent);opacity:.3;transition:opacity 1.8s ease;pointer-events:none;
+ -webkit-mask-image:var(--icm),radial-gradient(ellipse 66% 72% at 50% 40%,#000 58%,transparent 100%);mask-image:var(--icm),radial-gradient(ellipse 66% 72% at 50% 40%,#000 58%,transparent 100%);
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+body.icn #viz::before{left:0;top:0;bottom:0;width:66px;-webkit-mask-size:cover,100% 100%;mask-size:cover,100% 100%;-webkit-mask-position:50% 12%,0 0;mask-position:50% 12%,0 0}
+body.icn #viz.lit::before,body.icn.vside #lant.lit::before{opacity:1}
+body.icn.vside #viz::before{display:none}
+body.icn.vside #lant{background:transparent!important;border:0!important;box-shadow:none!important;position:relative}
+body.icn.vside #lant::before{left:0;right:0;top:2px;bottom:18px;-webkit-mask-size:contain,100% 100%;mask-size:contain,100% 100%;-webkit-mask-position:50% 0,0 0;mask-position:50% 0,0 0}
+body.icn.vside #lant::after{content:var(--icn);position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:11px;font-style:italic;letter-spacing:.03em;color:var(--ink);opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:6px 0 4px}
+.icb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:12px;line-height:1.2;text-align:center}
+.icb[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.ict{width:100%;height:74px;background:color-mix(in srgb,var(--ink) 80%,transparent);-webkit-mask:var(--m) no-repeat 50% 0/contain;mask:var(--m) no-repeat 50% 0/contain}
+.icb svg{height:74px;width:auto}
 body.vside.k3 .keys{width:100%;height:100%;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:8px}
 body.vside.k3 .k[data-id=gas]{order:0}body.vside.k3 .k[data-id=di]{order:1}body.vside.k3 .k[data-id=ke]{order:2}body.vside.k3 .k[data-id=zoh]{order:3}body.vside.k3 .k[data-id=ni]{order:4}body.vside.k3 .k[data-id=pa]{order:5}body.vside.k3 .k[data-id=vou]{order:6}body.vside.k3 .k[data-id=ga]{order:7}body.vside.k3 .k[data-id=di_]{order:8}body.vside.k3 .k[data-id=ke_]{order:9}body.vside.k3 .k[data-id=zob]{order:10}body.vside.k3 .k[data-id=zo_]{order:11}
 /* full screen: only the keys, the volume and the way back */
@@ -1106,7 +1123,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <ul>
       <li><b>Διπλό πάτημα στο κέντρο της σελίδας</b> στον αναγνώστη: όλη η σελίδα χωράει στην οθόνη. Ξανά διπλό πάτημα: πίσω στο πλήρες πλάτος.</li>
       <li><b>Πλήρης οθόνη</b> (το κουμπί με τις τέσσερις γωνίες, δίπλα στο ⚙): μένουν μόνο τα πλήκτρα και η ένταση, και κρύβονται οι γραμμές του συστήματος. Το «Έξοδος» πάνω αριστερά (ή το Πίσω της συσκευής) σε γυρίζει στην κανονική οθόνη.</li>
-      <li><b>Εμφάνιση</b> (⚙ → καρτέλα Εμφάνιση): διαλέγεις θέμα (κλασικά, τρισδιάστατα, μάρμαρα, επαγγελματικά), πώς γράφονται οι χαμηλοί φθόγγοι (▾δι, ↓δι ή «Δι χαμηλός»), αν τα χαμηλά πλήκτρα είναι πιο σκούρα ή «βαθουλωτά», το φανάρι (στο οριζόντιο τάμπλετ: ψηλό στο πλάι με την κλίμακα πάνω από τα πλήκτρα, ή σε λωρίδα επάνω, και τα πλήκτρα δίπλα του σε 2 ή 3 σειρές), τη διάταξη των πλήκτρων και αν στον αναγνώστη (όρθια οθόνη) τα πλήκτρα θα είναι κάτω ή πάνω από το βιβλίο.</li>
+      <li><b>Εμφάνιση</b> (⚙ → καρτέλα Εμφάνιση): διαλέγεις θέμα (κλασικά, τρισδιάστατα, μάρμαρα, επαγγελματικά), πώς γράφονται οι χαμηλοί φθόγγοι (▾δι, ↓δι ή «Δι χαμηλός»), αν τα χαμηλά πλήκτρα είναι πιο σκούρα ή «βαθουλωτά», το φανάρι (στο οριζόντιο τάμπλετ: ψηλό στο πλάι με την κλίμακα πάνω από τα πλήκτρα, ή σε λωρίδα επάνω, και τα πλήκτρα δίπλα του σε 2 ή 3 σειρές), αν στη θέση του φαναριού θα φαίνεται μια εικόνα (Άγιοι υμνογράφοι και Πρωτοψάλτες, αχνή, που ζωντανεύει όσο ακούγεται ίσο· στο τάμπλετ γράφεται και το όνομα), τη διάταξη των πλήκτρων και αν στον αναγνώστη (όρθια οθόνη) τα πλήκτρα θα είναι κάτω ή πάνω από το βιβλίο.</li>
       <li>Στο ⚙ → καρτέλα Κούρδισμα μετακινείς όποιον φθόγγο θέλεις με βήμα 0,1 μορίου, ακόμα κι ενώ ηχεί. Δίπλα, στη στήλη «Ένταση», κάνεις κάθε φθόγγο πιο δυνατό ή πιο σιγανό κατά 1 dB (από −15 έως +9). Η ένταση κρατιέται για κάθε σετ χωριστά. Πάτα μια τιμή για να γυρίσει στο 0.</li>
       <li>Ισχύει για το σετ και την κλίμακα που είναι επιλεγμένα τότε. Ο μετατοπισμένος φθόγγος δείχνει την τιμή του πάνω στο πλήκτρο, π.χ. «+0,3».</li>
       <li>Πάτα την τιμή για να γυρίσει μόνο αυτός ο φθόγγος στο 0.</li>
@@ -1217,6 +1234,9 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <p>Πλήκτρα δίπλα στο ψηλό φανάρι:</p>
     <div class="radg"><label><input type="radio" name="krows" value="2"> 2 σειρές (όπως η διάταξη οριζόντιας οθόνης)</label><label><input type="radio" name="krows" value="3"> 3 σειρές των 4, με τη σειρά της κλίμακας</label></div>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="vizon" checked> Φανάρι και αναλόγιο πάνω από τα πλήκτρα (μόνο στην αρχική οθόνη)</label>
+    <h3>Εικόνα στη θέση του φαναριού</h3>
+    <p>Η εικόνα μένει αχνή και ζωντανεύει όσο ακούγεται ίσο.</p>
+    <div class="icg" id="icg"></div>
     <h3>Διάταξη πλήκτρων</h3>
     <p class="hint" id="laymode"></p>
     <p>Όρθια οθόνη (3 στήλες):</p>
@@ -2750,7 +2770,18 @@ SKINS.push(...S3D);SKIN_GROUPS.push(['Τρισδιάστατα',SKINS.length]);S
 function keyLabel(s){const acc=t=>t.replace(/([♭♯])/,'<span class="acc">$1</span>'),m=cfg.lowmark||'tri';
   if(s.tag==='χαμηλός'&&m!=='word'){const n=s.n.charAt(0).toLocaleLowerCase('el')+s.n.slice(1);return `<span class="nm"><span class="lowm" aria-hidden="true">${m==='arrow'?'↓':'▾'}</span>${acc(n)}</span><span class="sr">χαμηλός</span>`}
   return `<span class="nm">${acc(s.n)}</span>${s.tag?`<small>${s.tag}</small>`:''}`}
-function applySkin(){document.body.classList.toggle('kup',cfg.kpos==='top');document.body.classList.toggle('lowA',cfg.lowshade==='a');document.body.classList.toggle('lowB',(cfg.lowshade||'b')==='b');const k=SKINS.some(x=>x[0]===cfg.skin)?cfg.skin:'porfyra';document.documentElement.dataset.skin=k;
+const ICONSRC={dam_d:'portraits/dam_d.png',dam_l:'portraits/dam_l.png',kouk_d:'portraits/kouk_d.png',kouk_l:'portraits/kouk_l.png',greg_d:'portraits/greg_d.png',greg_l:'portraits/greg_l.png',prig_d:'portraits/prig_d.png',prig_l:'portraits/prig_l.png',stan_d:'portraits/stan_d.png',stan_l:'portraits/stan_l.png',tsam_d:'portraits/tsam_d.png',tsam_l:'portraits/tsam_l.png'};
+const ICONS=[['','Φανάρι'],['dam','Άγ. Ιωάννης ο Δαμασκηνός'],['kouk','Όσ. Ιωάννης ο Κουκουζέλης'],['greg','Γρηγόριος ο Πρωτοψάλτης'],['prig','Κωνσταντίνος Πρίγγος'],['stan','Θρασύβουλος Στανίτσας'],['tsam','Ματθαίος Τσαμκιράνης']];
+function icnDark(){const c=(getComputedStyle(document.body).color.match(/[\d.]+/g)||[0,0,0]).map(Number);return .299*c[0]+.587*c[1]+.114*c[2]>140}
+function icnApply(){const ic=ICONS.find(x=>x[0]&&x[0]===cfg.icon),b=document.body;b.classList.toggle('icn',!!ic);
+  if(ic){b.style.setProperty('--icm',`url("${ICONSRC[ic[0]+(icnDark()?'_l':'_d')]}")`);b.style.setProperty('--icn',JSON.stringify(ic[1]))}
+  const g=$('icg');if(!g)return;const dk=icnDark();
+  if(!g.children.length){for(const [k,n] of ICONS){const bt=document.createElement('button');bt.type='button';bt.className='icb';bt.dataset.icon=k;
+      if(k){const t=document.createElement('div');t.className='ict';bt.appendChild(t)}else{const v=document.querySelector('.vzs svg.vl');if(v){const c=v.cloneNode(true);c.removeAttribute('class');c.style.cssText='position:static;opacity:1;visibility:visible';bt.appendChild(c)}}
+      bt.appendChild(document.createTextNode(n));bt.onclick=()=>{cfg.icon=k;save();icnApply()};g.appendChild(bt)}}
+  for(const bt of g.children){const k=bt.dataset.icon;bt.setAttribute('aria-pressed',String((cfg.icon||'')===k));const t=bt.querySelector('.ict');if(t)t.style.setProperty('--m',`url("${ICONSRC[k+(dk?'_l':'_d')]}")`)}}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>icnApply())}catch(e){}
+function applySkin(){queueMicrotask(icnApply);document.body.classList.toggle('kup',cfg.kpos==='top');document.body.classList.toggle('lowA',cfg.lowshade==='a');document.body.classList.toggle('lowB',(cfg.lowshade||'b')==='b');const k=SKINS.some(x=>x[0]===cfg.skin)?cfg.skin:'porfyra';document.documentElement.dataset.skin=k;
   let from=0;$('skins').innerHTML=SKIN_GROUPS.map(([g,to])=>{const h=`<p class="skg">${g}</p>`+SKINS.slice(from,to).map(([id,n,a,b])=>`<button data-skin="${id}" aria-pressed="${id===k}"><i style="background:${a}"></i><i style="background:${b}"></i>${n}</button>`).join('');from=to;return h}).join('');
   for(const r of document.querySelectorAll('[name=lowmark]'))r.checked=r.value===(cfg.lowmark||'tri');for(const r of document.querySelectorAll('[name=lowshade]'))r.checked=r.value===(cfg.lowshade||'b');for(const r of document.querySelectorAll('[name=kpos]'))r.checked=r.value===(cfg.kpos||'bottom');for(const r of document.querySelectorAll('[name=vside]'))r.checked=r.value===(cfg.vside||'side');for(const r of document.querySelectorAll('[name=krows]'))r.checked=r.value===(cfg.krows||'2')}
 $('skins').onclick=e=>{const b=e.target.closest('[data-skin]');if(!b)return;cfg.skin=b.dataset.skin;save();applySkin()};
