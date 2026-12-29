@@ -835,6 +835,7 @@ body.nopad{justify-content:flex-start}body.nopad #prac{flex:1 1 auto;margin-top:
 .anres{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--keyb);background:var(--key)}
 .anres b{font:400 30px/1.1 "GFS Didot",Georgia,serif;color:var(--gold)}
 .anres div{font-size:14px;color:var(--mute);margin-top:2px}
+.anres .anplay{display:flex;gap:6px;margin-top:8px}.anres .anplay button{flex:1;min-width:0;min-height:44px;padding:0 6px;font-size:15px}
 .k.base::before{content:"βάση";position:absolute;top:5px;right:8px;font-size:11px;line-height:1;color:var(--gold);font-family:"Noto Sans",sans-serif}
 .k.on.base::before{color:var(--onink)}
 .k .tb{position:absolute;bottom:6px;right:8px;font:600 clamp(12px,2.2cqw,19px)/1 'Noto Sans',sans-serif;color:var(--gold);padding:2px 5px;border-radius:6px;border:1px solid var(--gold)}
@@ -2297,7 +2298,17 @@ function anShow(){const fs=PR.fs;if(fs.length<10){$('anres').innerHTML='<div>Δ�
   const core=so.slice(Math.floor(so.length*.05),Math.ceil(so.length*.95));
   const mean=core.reduce((a,b)=>a+b,0)/core.length,n=nearest(mean),ok=Math.abs(n.d)<=1;
   $('anres').innerHTML=`<b>${fz(mean)} Hz</b><div>Μέση συχνότητα · κοντά στον <strong style="color:var(--ink)">${DN[n.k]}</strong> ${ok?'(σωστά)':`(${n.d>0?'+':'−'}${fz(Math.abs(n.d))} μόρια)`}</div>`+
-    `<div>Εύρος ${fz(q(.05))}–${fz(q(.95))} Hz · διάμεση ${fz(q(.5))} Hz · φωνή ${fz(PR.dur*fs.length/Math.max(1,PR.nf))} δ</div>`}
+    `<div>Εύρος ${fz(q(.05))}–${fz(q(.95))} Hz · διάμεση ${fz(q(.5))} Hz · φωνή ${fz(PR.dur*fs.length/Math.max(1,PR.nf))} δ</div>`+
+    `<div class="anplay"><button class="go" id="anplay" data-f="${mean}">▶ Άκουσέ τη</button><button class="btn" id="angen" data-f="${mean}">Στη γεννήτρια</button></div>`}
+// play the analysed average back as a steady tone (through the app's volume); a second tap stops it
+const ANT={o:null,g:null};
+function anToneStop(){if(!ANT.o)return;const t=ac().currentTime;ANT.g.gain.cancelScheduledValues(t);ANT.g.gain.setTargetAtTime(0,t,.05);try{ANT.o.stop(t+.3)}catch(e){}ANT.o=ANT.g=null;const b=$('anplay');if(b)b.textContent='▶ Άκουσέ τη'}
+function anTone(f){anToneStop();const c=ac(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.setPeriodicWave(wave);o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.06);o.connect(g).connect(master);o.start(t);ANT.o=o;ANT.g=g;$('anplay').textContent='■ Σταμάτα'}
+$('anres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=+b.dataset.f;
+  if(b.id==='anplay'){ANT.o?anToneStop():anTone(f)}
+  else if(b.id==='angen'){anToneStop();ptab('ptg');genSet(f)}});
+new MutationObserver(()=>{if($('pv').hidden||$('prac').hidden)anToneStop()}).observe($('prac'),{attributes:true,subtree:true,attributeFilter:['hidden']});
 function tick(){if(!PR.tuner)return;PR.raf=requestAnimationFrame(tick);
   PR.an.getFloatTimeDomainData(PR.buf);let q=0;for(const v of PR.buf)q+=v*v;
   if(Math.sqrt(q/PR.buf.length)<0.012){PR.hist=[];$('tn').textContent='—';$('td').textContent='';$('tf').textContent='';$('ndl').style.left='50%';return}
@@ -2497,6 +2508,7 @@ for(const id of['prac','met'])new MutationObserver(auxUI).observe($(id),{attribu
 function ptab(k){for(const[t,p]of[['ptv','pv'],['pth','ph'],['ptr','pr'],['ptg','pgen'],['pts','psch']]){$(t).setAttribute('aria-selected',t===k);$(p).hidden=t!==k}if(k==='ptr')recLoad();if(k==='ptg')genShow();if(k==='pts')schShow();else schStop();auxUI()}
 $('pts').onclick=()=>ptab('pts');$('ptv').onclick=()=>ptab('ptv');$('pth').onclick=()=>ptab('pth');$('ptr').onclick=()=>ptab('ptr');$('ptg').onclick=()=>ptab('ptg');
 $('tana').onclick=async()=>{
+  anToneStop();
   if(PR.an_on){PR.an_on=false;PR.dur=(Date.now()-PR.at0)/1000;cancelAnimationFrame(PR.araf);$('tana').textContent='∿ Ανάλυση';$('tana').classList.remove('run');anShow();micOffIfIdle();return}
   if(!await micOn(true))return;PR.ref=null;PR.fs=[];PR.nf=0;PR.at0=Date.now();PR.an_on=true;$('tana').classList.add('run');anTick()};
 $('tmic').onclick=async()=>{if(PR.tuner){PR.tuner=false;cancelAnimationFrame(PR.raf);micOffIfIdle();paintPrac();return}
