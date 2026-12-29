@@ -1431,7 +1431,7 @@ function niHz(){const f=refNi();if(PR.nh&&PR.nhf===f)return PR.nh;let h=f;const 
     for(let k=0;k<4;k++){const c=f*2**k;if(c*5>sr/2)break;const odd=G(c)+G(3*c)+G(5*c),ev=G(2*c)+G(4*c)+G(6*c)+1e-9;if(odd/ev>0.25){h=c;break}}}
   PR.nhf=f;return PR.nh=h}
 new ResizeObserver(()=>vizPaint()).observe($('vzl'));
-const VZ=['di_','ke_','zo_','ni','pa','vou','ga','di','ke','zo_^','ni^','pa^','vou^'];
+const VZ=['di_','ke_','zo_','ni','pa','vou','ga','di','ke','zo_^','ni^','pa^'];   // Βου΄ left out to give the martyries room
 // the upper Ζω΄ Νη΄ Πα΄ Βου΄ have no key of their own: they are the octave (72 μόρια) of Ζω Νη Πα Βου
 const UPV={soft:{'pa^':84,'vou^':92}};   // Β΄ chromatic: the pentachord Δι – Πα΄ repeats Νη – Δι (8 14 8 12)
 const vzM=id=>UPV[curMode().g]?.[id]!=null?UPV[curMode().g][id]+tun(byId(id.slice(0,-1))):id==='ni^'?scale().ni+72+tun(byId('ni')):id==='zo_^'?scale().zo+tun(byId('zo_')):id.endsWith('^')?Mt(byId(id.slice(0,-1)))+72:Mt(byId(id));
