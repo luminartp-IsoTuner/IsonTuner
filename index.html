@@ -2107,7 +2107,7 @@ $('bkl').addEventListener('click',e=>{if(Date.now()-($('bkl')._noclick||0)<400)r
   B.addEventListener('pointerup',end);B.addEventListener('pointercancel',end)})();
 $('libb').onclick=()=>{moreOpen(false);openLib()};$('libx').onclick=()=>$('lib').close();
 $('tzi').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('tzo').onclick=()=>setZoom((SC.cur?.z||1)/1.25);$('tzv').onclick=()=>setZoom(1);
-$('view').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!SC.cur)return;e.preventDefault();setZoom(SC.cur.z*Math.exp(-e.deltaY*.0025))},{passive:false});
+addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!cfg.score||!SC.cur||PF.on)return;e.preventDefault();setZoom(SC.cur.z*Math.exp(-e.deltaY*.0025))},{passive:false});
 $('zin').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('zout').onclick=()=>setZoom((SC.cur?.z||1)/1.25);
 // entering the reader from the ison keys shows the reader's start page; a pdf sent to the app or a list opened goes straight to the book
 const enterScore=(home=true)=>{SC.wantHome=home!==false;cfg.score=true;save();layout()};
