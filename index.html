@@ -422,7 +422,8 @@ body.score .tv b{font-size:17px}
 .grip{flex:none;height:22px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;background:var(--bg)}
 .grip i{width:56px;height:5px;border-radius:3px;background:var(--keyb)}
 .grip.drag i{background:var(--gold)}
-#scb2,#mq,#vox2,#vol2,#pre3{display:none}
+#scb2,#mq,#vox2,#vol2,#pre3,#kmv{display:none}
+@media (orientation:portrait){body.score #vox2{display:none!important}body.score:not(.fs) #kmv{display:inline-flex;font-size:17px;padding:0 10px;margin-left:auto}}
 @media (min-width:600px){body.score #pre3{display:block;max-width:240px;min-width:120px;height:36px;font-size:15px;border:1px solid var(--keyb);border-radius:9px;background:var(--key);padding:0 6px}}
 body.score #vol2{display:block;flex:1;min-width:70px;max-width:220px;accent-color:var(--red);height:36px;margin:0 4px}
 body.mini #vox2{display:inline-flex;font-size:14px;padding:0 8px}
@@ -549,7 +550,7 @@ body.vzc .viz{height:112px}body.vzc .vzs{width:40px;height:88px}body.vzc .vzn b{
   <button class="ib" id="gear" aria-label="Ρυθμίσεις">⚙</button>
   <button class="vstep v2" data-vs="-1" aria-label="Ένταση μείον 5%">−</button><input type="range" id="vol2" min="0" max="1.5" step="0.01" value="1" aria-label="Ένταση"><button class="vstep v2" data-vs="1" aria-label="Ένταση συν 5%">+</button><b class="volv" id="vol2v" aria-hidden="true">100%</b>
   <select id="pre3" aria-label="Σετ ήχων"></select>
-  <button class="ib" id="vox2" aria-label="Εναλλαγή ανδρικού ή γυναικείου τόνου">Ανδ</button>
+  <button class="ib" id="vox2" aria-label="Εναλλαγή ανδρικού ή γυναικείου τόνου">Ανδ</button><button class="ib" id="kmv" aria-label="Μετακίνηση πλήκτρων">▼</button>
   <button class="ib" id="mq" aria-label="Μετρονόμος έναρξη ή στοπ" title="Μετρονόμος">♩</button>
   <button class="ib" id="scb2" aria-label="Παρτιτούρα" title="Παρτιτούρα"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M8 10h5M8 13h5"/></svg></button>
   <button class="ib" id="full" aria-label="Μεγάλη διάταξη" title="Μεγάλη διάταξη">⤢</button>
@@ -1702,6 +1703,7 @@ $('slots').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)re
 const fmtM=v=>(v>0?'+':v<0?'−':'+')+String(Math.round(Math.abs(v)*10)/10).replace('.',',');
 const setTr=v=>{cfg.tr=Math.max(-42,Math.min(42,Math.round(v*10)/10));showCfg();retune();save()};
 $('up').onclick=()=>setTr(cfg.tr+cfg.step);$('dn').onclick=()=>setTr(cfg.tr-cfg.step);$('tr0').onclick=()=>setTr(0);
+$('kmv').onclick=()=>{cfg.kpos=cfg.kpos==='top'?'bottom':'top';save();applySkin();for(const r of document.querySelectorAll('[name=kpos]'))r.checked=r.value===cfg.kpos;setTimeout(()=>{appH();layout()},50)};
 $('vox').onclick=$('vox2').onclick=()=>{cfg.fem=!cfg.fem;save();showCfg();retune()};
 $('seg3').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;cfg.step=+b.dataset.st;showCfg();save()};
 $('stp').onclick=()=>{cfg.step=cfg.step==0.5?1:cfg.step==1?6:0.5;showCfg();save()};
@@ -2782,7 +2784,7 @@ function icnApply(){const ic=ICONS.find(x=>x[0]&&x[0]===cfg.icon),b=document.bod
       bt.appendChild(document.createTextNode(n));bt.onclick=()=>{cfg.icon=k;save();icnApply()};g.appendChild(bt)}}
   for(const bt of g.children){const k=bt.dataset.icon;bt.setAttribute('aria-pressed',String((cfg.icon||'')===k));const t=bt.querySelector('.ict');if(t)t.style.setProperty('--m',`url("${ICONSRC[k+(dk?'_l':'_d')]}")`)}}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>icnApply())}catch(e){}
-function applySkin(){queueMicrotask(icnApply);document.body.classList.toggle('kup',cfg.kpos==='top');document.body.classList.toggle('lowA',cfg.lowshade==='a');document.body.classList.toggle('lowB',(cfg.lowshade||'b')==='b');const k=SKINS.some(x=>x[0]===cfg.skin)?cfg.skin:'porfyra';document.documentElement.dataset.skin=k;
+function applySkin(){queueMicrotask(icnApply);document.body.classList.toggle('kup',cfg.kpos==='top');{const b=$('kmv');if(b){const up=cfg.kpos==='top';const d=up?'M10 3v10M5 8.5l5 5 5-5M4 17h12':'M10 17V7M5 11.5l5-5 5 5M4 3h12';b.innerHTML=`<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;b.title=b.ariaLabel=up?'Πλήκτρα κάτω από το βιβλίο':'Πλήκτρα πάνω από το βιβλίο'}}document.body.classList.toggle('lowA',cfg.lowshade==='a');document.body.classList.toggle('lowB',(cfg.lowshade||'b')==='b');const k=SKINS.some(x=>x[0]===cfg.skin)?cfg.skin:'porfyra';document.documentElement.dataset.skin=k;
   let from=0;$('skins').innerHTML=SKIN_GROUPS.map(([g,to])=>{const h=`<p class="skg">${g}</p>`+SKINS.slice(from,to).map(([id,n,a,b])=>`<button data-skin="${id}" aria-pressed="${id===k}"><i style="background:${a}"></i><i style="background:${b}"></i>${n}</button>`).join('');from=to;return h}).join('');
   for(const r of document.querySelectorAll('[name=lowmark]'))r.checked=r.value===(cfg.lowmark||'tri');for(const r of document.querySelectorAll('[name=lowshade]'))r.checked=r.value===(cfg.lowshade||'b');for(const r of document.querySelectorAll('[name=kpos]'))r.checked=r.value===(cfg.kpos||'bottom');for(const r of document.querySelectorAll('[name=vside]'))r.checked=r.value===(cfg.vside||'side');for(const r of document.querySelectorAll('[name=krows]'))r.checked=r.value===(cfg.krows||'2')}
 $('skins').onclick=e=>{const b=e.target.closest('[data-skin]');if(!b)return;cfg.skin=b.dataset.skin;save();applySkin()};
