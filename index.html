@@ -1342,6 +1342,8 @@ const Mt=s=>M(s)+tun(s);
 const BUILTIN={"0": {"di_": "sounds/1/g3.mp3", "ke_": "sounds/1/a3.mp3", "zo_": "sounds/5/b3.mp3", "ni": "sounds/1/c4.mp3", "pa": "sounds/1/d4.mp3", "vou": "sounds/5/e4.mp3", "ga": "sounds/1/f4.mp3", "di": "sounds/1/g4.mp3", "ke": "sounds/1/a4.mp3"}, "1": {"di_": "sounds/2/g3.mp3", "ke_": "sounds/2/a3.mp3", "zo_": "sounds/2/b3.mp3", "ni": "sounds/2/c4.mp3", "pa": "sounds/2/d4.mp3", "vou": "sounds/2/e4.mp3", "ga": "sounds/2/f4.mp3", "di": "sounds/2/g4.mp3", "ke": "sounds/2/a4.mp3"}, "2": {"di_": "sounds/1/g3.mp3", "ke_": "sounds/1/a3.mp3", "zo_": "sounds/3/b3.mp3", "ni": "sounds/1/c4.mp3", "pa": "sounds/1/d4.mp3", "vou": "sounds/3/e4.mp3", "ga": "sounds/1/f4.mp3", "di": "sounds/1/g4.mp3", "ke": "sounds/1/a4.mp3"}, "3": {"di_": "sounds/4/g3.mp3", "ke_": "sounds/4/a3.mp3", "zo_": "sounds/4/b3.mp3", "ni": "sounds/4/c4.mp3", "pa": "sounds/4/d4.mp3", "vou": "sounds/4/e4.mp3", "ga": "sounds/4/f4.mp3", "di": "sounds/4/g4.mp3", "ke": "sounds/4/a4.mp3"}, "4": {"di_": "sounds/1/g3.mp3", "ke_": "sounds/1/a3.mp3", "zo_": "sounds/1/b3.mp3", "ni": "sounds/1/c4.mp3", "pa": "sounds/1/d4.mp3", "vou": "sounds/1/e4.mp3", "ga": "sounds/1/f4.mp3", "di": "sounds/1/g4.mp3", "ke": "sounds/1/a4.mp3"}, "5": {"di_": "sounds/6/g3.mp3", "ke_": "sounds/6/a3.mp3", "zo_": "sounds/6/b3.mp3", "ni": "sounds/6/c4.mp3", "pa": "sounds/6/d4.mp3", "vou": "sounds/6/e4.mp3", "ga": "sounds/6/f4.mp3", "di": "sounds/6/g4.mp3", "ke": "sounds/6/a4.mp3"}, "6": {"di_": "sounds/1/g3.mp3", "ke_": "sounds/1/a3.mp3", "zo_": "sounds/1/b3.mp3", "ni": "sounds/1/c4.mp3", "pa": "sounds/1/d4.mp3", "vou": "sounds/1/e4.mp3", "ga": "sounds/1/f4.mp3", "di": "sounds/1/g4.mp3", "ke": "sounds/1/a4.mp3"}};
 // sets 1-3 are fixed; set 3 plays set 1 in equal temperament (Βου = Γα − ημιτόνιο, Ζω = Νη − ημιτόνιο)
 const LOCKED=p=>p<NLOCK,TEMPER={4:true};
+// places kept but not shown for now: String Spring (2) waits for its right samples
+const PHIDE=new Set([2]);
 // measured position (moria from Νη) of the set-1 samples that set 3 re-pitches
 // recorded pitch (μόρια from Νη) where a sample is not at its phthong; Extreme tuning (6) is left as recorded on purpose
 const BREC={4:{vou:19.68,zo_:-10.12},1:{"zo_": -9.72, "vou": 20.37},2:{"zo_": -10.68, "vou": 19.08},5:{"zo_": -9.31, "vou": 20.55}};
@@ -1588,7 +1590,8 @@ async function loadPreset(){
   for(const id in voices){const s=byId(id);stop(id);start(s)}
 }
 function drawPresets(keepName){
-  const o=cfg.pnames.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
+  if(PHIDE.has(cfg.preset)){cfg.preset=0;save()}
+  const o=cfg.pnames.map((n,i)=>PHIDE.has(i)?'':`<option value="${i}">${esc(n)}</option>`).join('');
   for(const k of['pre','pre2','pre3']){$(k).innerHTML=o;$(k).value=cfg.preset}
   if(!keepName)$('pname').value=cfg.pnames[cfg.preset];$('pname').disabled=LOCKED(cfg.preset);
 }
