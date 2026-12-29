@@ -407,6 +407,8 @@ body.score .scv{display:flex;flex-direction:column;flex:1;min-height:0;position:
 .tab b{flex:none;width:32px;height:36px;display:grid;place-items:center;font-weight:400;opacity:.75}
 .tbar .ib{height:40px;min-width:40px;font-size:18px}
 .vwrap{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.asbar{position:absolute;right:10px;bottom:10px;z-index:25;display:flex;gap:4px;align-items:center;padding:4px;border-radius:14px;border:1px solid var(--keyb);background:color-mix(in srgb,var(--key) 92%,transparent);box-shadow:0 4px 14px rgb(0 0 0/.2)}.asbar[hidden]{display:none}
+.asbar button{height:42px;min-width:42px;border-radius:10px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font-size:19px}.asbar #asp{background:var(--red);border-color:var(--red);color:#f6ead2}.asbar b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}.asbar .asl{font-size:12px;color:var(--mute);padding:0 2px 0 6px}
 .view{position:relative;flex:1;min-height:0;overflow:auto;background:light-dark(#d9d2c4,#3a3433);-webkit-overflow-scrolling:touch}
 .pages{padding:6px;transform-origin:0 0}
 .pg{background:#fff;margin:0 auto 6px;position:relative;box-shadow:0 1px 3px rgb(0 0 0/.25)}
@@ -461,6 +463,7 @@ body.score #full{display:none!important}
     <div class="bkf"><div class="bkcs" id="bkcs"></div><div class="bkfb"><button class="btn" id="bkdev">Άνοιγμα pdf από τη συσκευή</button><button class="btn" id="bklib">Βιβλιοθήκη</button></div></div>
   </div>
   <div class="more" id="more" hidden role="menu" aria-label="Περισσότερα">
+    <button class="mi" id="asb"><span>Αυτόματη κύλιση</span><b>▶</b></button>
     <button class="mi" id="pmb"><span>Γύρισμα σελίδας</span><b id="pmv">↕ κάθετα</b></button>
     <div class="mi"><span>Μεγέθυνση</span><span class="zg"><button class="ib" id="zout" aria-label="Σμίκρυνση">−</button><button class="ib" id="zin" aria-label="Μεγέθυνση">+</button></span></div>
     <button class="mi" id="addl" aria-expanded="false"><span>Προσθήκη σε λίστα</span><b>＋</b></button>
@@ -469,6 +472,7 @@ body.score #full{display:none!important}
     <button class="mi" id="libb"><span>Βιβλιοθήκη</span><b>☰</b></button>
   </div>
   <div class="vwrap"><div class="view" id="view"><div class="pages" id="pages"></div></div>
+  <div class="asbar" id="asbar" hidden role="group" aria-label="Αυτόματη κύλιση"><button id="asp" aria-label="Παύση">⏸</button><span class="asl">ταχύτητα</span><button id="asm" aria-label="Πιο αργά">−</button><b id="asv">5</b><button id="asi" aria-label="Πιο γρήγορα">+</button><button id="asx" aria-label="Τέλος αυτόματης κύλισης">✕</button></div>
   <div class="rhome" id="rhome" hidden></div>
   <div class="outl" id="outl" hidden>
     <div class="ohd"><label>Σελίδα <input type="number" id="pgno" min="1" inputmode="numeric"></label><button class="btn pri" id="pggo">Μετάβαση</button><button class="ib" id="outx" aria-label="Κλείσιμο">✕</button></div>
@@ -1127,6 +1131,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <ul>
       <li><b>Διπλό πάτημα στο κέντρο της σελίδας</b> στον αναγνώστη: όλη η σελίδα χωράει στην οθόνη. Ξανά διπλό πάτημα: πίσω στο πλήρες πλάτος.</li>
       <li><b>Πλήρης οθόνη</b> (το κουμπί με τις τέσσερις γωνίες, δίπλα στο ⚙): μένουν μόνο τα πλήκτρα και η ένταση, και κρύβονται οι γραμμές του συστήματος. Το «Έξοδος» πάνω αριστερά (ή το Πίσω της συσκευής) σε γυρίζει στην κανονική οθόνη.</li>
+      <li><b>Αυτόματη κύλιση</b> (αναγνώστης → ⋯ → Αυτόματη κύλιση): το βιβλίο προχωρά αργά μόνο του, για να μη γυρίζεις σελίδες. Κάτω δεξιά: ⏸/▶ για παύση και συνέχεια, − + για την ταχύτητα (μένει για την επόμενη φορά), ✕ για τέλος. Στον υπολογιστή, μεγέθυνση με τα − 100% + της πάνω γραμμής, Ctrl + ροδέλα ή Ctrl + / Ctrl − / Ctrl 0.</li>
       <li><b>Πιάνο</b>: στη λίστα σετ, «🎹 Πιάνο (πλήρης οθόνη)». Γυρίζει οριζόντια, παίζει με ευρωπαϊκό ή βυζαντινό κούρδισμα, με συγχορδίες και πλήκτρα MIDI, και από κάτω έχει μια σειρά ισοκράτη. Ο ήχος πιάνου είναι το <i>Salamander Grand Piano</i> του Alexander Holm (άδεια CC BY 3.0).</li>
       <li><b>Εμφάνιση</b> (⚙ → καρτέλα Εμφάνιση): διαλέγεις θέμα (κλασικά, τρισδιάστατα, μάρμαρα, επαγγελματικά), πώς γράφονται οι χαμηλοί φθόγγοι (▾δι, ↓δι ή «Δι χαμηλός»), αν τα χαμηλά πλήκτρα είναι πιο σκούρα ή «βαθουλωτά», το φανάρι (στο οριζόντιο τάμπλετ: ψηλό στο πλάι με την κλίμακα πάνω από τα πλήκτρα, ή σε λωρίδα επάνω, και τα πλήκτρα δίπλα του σε 2 ή 3 σειρές), αν στη θέση του φαναριού θα φαίνεται μια εικόνα (Άγιοι υμνογράφοι και Πρωτοψάλτες, αχνή, που ζωντανεύει όσο ακούγεται ίσο· στο τάμπλετ γράφεται και το όνομα), τη διάταξη των πλήκτρων και αν στον αναγνώστη (όρθια οθόνη) τα πλήκτρα θα είναι κάτω ή πάνω από το βιβλίο.</li>
       <li>Στο ⚙ → καρτέλα Κούρδισμα μετακινείς όποιον φθόγγο θέλεις με βήμα 0,1 μορίου, ακόμα κι ενώ ηχεί. Δίπλα, στη στήλη «Ένταση», κάνεις κάθε φθόγγο πιο δυνατό ή πιο σιγανό κατά 1 dB (από −15 έως +9). Η ένταση κρατιέται για κάθε σετ χωριστά. Πάτα μια τιμή για να γυρίσει στο 0.</li>
@@ -1901,7 +1906,7 @@ $('rhome').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
   else if(h==='d')$('padd').click();
   else if(h==='f')openLib('f');else if(h==='p')openLib('p');
   else if(h[0]==='c')openColl(+h.slice(1))});
-$('homeb').onclick=()=>{keepPos();if(isHome()&&cfg.tab&&hasBook(cfg.tab)){hideHome();return}showHome()};
+$('homeb').onclick=()=>{asShow(false);keepPos();if(isHome()&&cfg.tab&&hasBook(cfg.tab)){hideHome();return}showHome()};
 // the ⋯ menu
 function moreOpen(o){$('more').hidden=!o;$('moreb').setAttribute('aria-expanded',o?'true':'false');if(o){$('addbox').hidden=true;$('addl').setAttribute('aria-expanded','false');pmLabel();
     $('shrb').hidden=!(SC.shown&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]}));$('addl').hidden=!SC.shown}}
@@ -2112,7 +2117,18 @@ $('zin').onclick=()=>setZoom((SC.cur?.z||1)*1.25);$('zout').onclick=()=>setZoom(
 // entering the reader from the ison keys shows the reader's start page; a pdf sent to the app or a list opened goes straight to the book
 const enterScore=(home=true)=>{SC.wantHome=home!==false;cfg.score=true;save();layout()};
 $('scb').onclick=enterScore;$('scb2').onclick=enterScore;
-$('scx').onclick=()=>{keepPos();cfg.score=false;save();layout()};
+// ---- auto-scroll: the book moves on slowly by itself; speed 1–20 (8 px a second each step)
+const AS={run:false,acc:0,t:0,raf:0};
+const asSpd=()=>Math.max(1,Math.min(20,+cfg.asSpd||5));
+function asTick(ts){if(!AS.run)return;const dt=AS.t?Math.min(.1,(ts-AS.t)/1000):0;AS.t=ts;const v=$('view'),h=HM();AS.acc+=asSpd()*8*dt;const d=Math.floor(AS.acc);
+  if(d){AS.acc-=d;if(h)v.scrollLeft+=d;else v.scrollTop+=d}
+  if(h?v.scrollLeft+v.clientWidth>=v.scrollWidth-1:v.scrollTop+v.clientHeight>=v.scrollHeight-1){asRun(false);return}AS.raf=requestAnimationFrame(asTick)}
+function asRun(r){AS.run=r;AS.t=0;AS.acc=0;cancelAnimationFrame(AS.raf);const b=$('asp');b.textContent=r?'⏸':'▶';b.ariaLabel=r?'Παύση':'Συνέχεια';if(r)AS.raf=requestAnimationFrame(asTick);else keepPos()}
+function asShow(o){$('asbar').hidden=!o;if(!o&&AS.run)asRun(false);$('asv').textContent=asSpd()}
+$('asb').onclick=()=>{moreOpen(false);asShow(true);asRun(true)};
+$('asp').onclick=()=>asRun(!AS.run);$('asx').onclick=()=>asShow(false);
+$('asm').onclick=()=>{cfg.asSpd=asSpd()-1;save();asShow(true)};$('asi').onclick=()=>{cfg.asSpd=asSpd()+1;save();asShow(true)};
+$('scx').onclick=()=>{asShow(false);keepPos();cfg.score=false;save();layout()};
 async function addPdfs(fs){let first=null;
   for(const f of fs){const name=f.name.replace(/\.pdf$/i,'');
     // the same book opened again (same name and size) is reused, not stored twice
