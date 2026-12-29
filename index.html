@@ -791,6 +791,7 @@ body.nopad{justify-content:flex-start}body.nopad #prac{flex:1 1 auto;margin-top:
 #prac .hum2 b,#prac .hgen b{font-family:"DejaVu Sans Mono",ui-monospace,monospace;color:var(--amb)}
 #prac .gen.on,#prac #pgen.on .gbig b{color:var(--amb)}
 #prac .gfw input{background:#050605;color:var(--amb);border-color:#28322b;font-family:"DejaVu Sans Mono",ui-monospace,monospace}
+#set p.hint{font-size:12.5px;color:var(--mute);margin:2px 0 6px}
 #psch{padding:2px 0 6px}#psch .schtabs{display:flex;gap:6px;margin:4px 0 8px}#psch .schtabs button{flex:1;min-height:38px;border-radius:10px;border:1px solid #3a4a3e;background:#1b201d;color:#c9d2c9;font-size:14px}
 #psch .schtabs button[aria-selected=true]{background:var(--amb);border-color:var(--amb);color:#111;font-weight:700}
 #psch .sc{background:#fbf6ea;color:#3a2a17;border:1px solid #d9c8a6;border-radius:14px;padding:9px 10px 6px;margin-bottom:9px}
@@ -1185,6 +1186,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <div class="radg"><label><input type="radio" name="krows" value="2"> 2 σειρές (όπως η διάταξη οριζόντιας οθόνης)</label><label><input type="radio" name="krows" value="3"> 3 σειρές των 4, με τη σειρά της κλίμακας</label></div>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="vizon" checked> Φανάρι και αναλόγιο πάνω από τα πλήκτρα (μόνο στην αρχική οθόνη)</label>
     <h3>Διάταξη πλήκτρων</h3>
+    <p class="hint" id="laymode"></p>
     <p>Όρθια οθόνη (3 στήλες):</p>
     <div class="lays" id="lay3"></div>
     <p>Οριζόντια οθόνη και μίνι (2 σειρές):</p>
@@ -1276,7 +1278,11 @@ const LAY6={asc:{n:'Ανοδικά, Πα κάτω δεξιά',a:MINI},
 const ok12=a=>Array.isArray(a)&&a.length===12&&NOTES.every(s=>a.includes(s.id));
 const LAY12={asc:{n:'Δι–Κε χαμηλοί → Κε, Ζω♭, Ζω♭, Γα♯',a:['di_','ke_','zo_','ni','pa','vou','ga','di','ke','zob','zoh','gas']}};
 const mlay=n=>(typeof MODES!=='undefined'&&(MODES[cfg.mode]||{}).lay||{})[n];
-const lay3=()=>ok12(cfg.lay3)?cfg.lay3:mlay(3)||LAY3.desc.a,lay6=()=>ok12(cfg.lay6)?cfg.lay6:mlay(6)||LAY6.asc.a,lay12=()=>ok12(cfg.lay12)?cfg.lay12:mlay(12)||LAY12.asc.a;
+// each mode keeps its own layout (cfg.layM[mode][lay3|lay6|lay12]); without one: the mode's own default, then the older shared layout, then the built-in one
+const layOwn=k=>{const o=(cfg.layM||{})[cfg.mode];return o&&ok12(o[k])?o[k]:null};
+const layPick=(k,n,def)=>layOwn(k)||mlay(n)||(ok12(cfg[k])?cfg[k]:def);
+const laySet=(k,arr)=>{cfg.layM=cfg.layM||{};(cfg.layM[cfg.mode]=cfg.layM[cfg.mode]||{})[k]=arr};
+const lay3=()=>layPick('lay3',3,LAY3.desc.a),lay6=()=>layPick('lay6',6,LAY6.asc.a),lay12=()=>layPick('lay12',12,LAY12.asc.a);
 const LOCKNAMES0=['Ήχος 1 (extreme tuning)','Ήχος 2 (βασικό κούρδισμα)','Ήχος 3 (συγκερασμένο)'];
 const DEF={sh12:72,zo:4.5,sh:104,mode:0,wake:true,tapturn:true,xt:0.25,tune:{},msnd:'click',cin:false,fem:false,score:false,tabs:[],tab:null,mpre:-1,bpm:72,beats:4,mvol:0.7,preset:1,pnames:['Ήχος 1','Ήχος 2','Ήχος 3','Ήχος 4','Ήχος 5','Ήχος 6'],tr:0,step:1,vol:0.2,mono:true,ga:6,base:130.81,xf:0.4,ts:0.2,te:0.15};
 let cfg={...DEF};
@@ -1595,21 +1601,25 @@ $('keys').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)retu
   if(document.body.classList.contains('edit')){
     if(!edSel){edSel=b.dataset.id;b.classList.add('sel');$('edtxt').textContent='Τώρα πάτα τη θέση όπου θα πάει.';return}
     const a=edSel,c=b.dataset.id;edSel=null;
-    if(a!==c){const k=layKey(),arr=[...layGet(k)],i=arr.indexOf(a),j=arr.indexOf(c);[arr[i],arr[j]]=[arr[j],arr[i]];cfg[k]=arr;save()}
-    drawKeys();drawLays();$('edtxt').textContent='Πάτα δύο φθόγγους για να αλλάξουν θέση.';return}
+    if(a!==c){const k=layKey(),arr=[...layGet(k)],i=arr.indexOf(a),j=arr.indexOf(c);[arr[i],arr[j]]=[arr[j],arr[i]];laySet(k,arr);save()}
+    drawKeys();drawLays();$('edtxt').textContent='Διάταξη για: '+modeName()+'. Πάτα δύο φθόγγους για να αλλάξουν θέση.';return}
   const s=byId(b.dataset.id);voices[s.id]?stop(s.id):start(s)});
 function drawLays(){
+  if($('laymode'))$('laymode').textContent='Κάθε ήχος κρατά τη δική του διάταξη. Τώρα αλλάζεις: '+modeName()+'.';
   const eq=(a,b)=>a.join()===b.join();
   $('lay3').innerHTML=Object.entries(LAY3).map(([k,v])=>`<button data-l3="${k}" aria-pressed="${eq(lay3(),v.a)}">${v.n}</button>`).join('')+(Object.values(LAY3).some(v=>eq(lay3(),v.a))?'':'<button aria-pressed="true" disabled>Δική μου</button>');
   $('lay6').innerHTML=Object.entries(LAY6).map(([k,v])=>`<button data-l6="${k}" aria-pressed="${eq(lay6(),v.a)}">${v.n}</button>`).join('')+(Object.values(LAY6).some(v=>eq(lay6(),v.a))?'':'<button aria-pressed="true" disabled>Δική μου</button>');
   $('lay12').innerHTML=Object.entries(LAY12).map(([k,v])=>`<button data-l12="${k}" aria-pressed="${eq(lay12(),v.a)}">${v.n}</button>`).join('')+(Object.values(LAY12).some(v=>eq(lay12(),v.a))?'':'<button aria-pressed="true" disabled>Δική μου</button>')}
-$('lay12').onclick=e=>{const k=e.target.dataset?.l12;if(!k)return;cfg.lay12=[...LAY12[k].a];save();drawKeys();drawLays()};
-$('lay3').onclick=e=>{const k=e.target.dataset?.l3;if(!k)return;cfg.lay3=[...LAY3[k].a];save();drawKeys();drawLays()};
-$('lay6').onclick=e=>{const k=e.target.dataset?.l6;if(!k)return;cfg.lay6=[...LAY6[k].a];save();drawKeys();drawLays()};
-function editMode(on){document.body.classList.toggle('edit',on);$('editbar').hidden=!on;edSel=null;drawKeys();if(on)for(const id in voices)stop(id)}
+$('lay12').onclick=e=>{const k=e.target.dataset?.l12;if(!k)return;laySet('lay12',[...LAY12[k].a]);save();drawKeys();drawLays()};
+$('lay3').onclick=e=>{const k=e.target.dataset?.l3;if(!k)return;laySet('lay3',[...LAY3[k].a]);save();drawKeys();drawLays()};
+$('lay6').onclick=e=>{const k=e.target.dataset?.l6;if(!k)return;laySet('lay6',[...LAY6[k].a]);save();drawKeys();drawLays()};
+const modeName=()=>{const m=MODES[cfg.mode]||MODES[0];return m.n};
+function editMode(on){document.body.classList.toggle('edit',on);$('editbar').hidden=!on;edSel=null;drawKeys();if(on){for(const id in voices)stop(id);$('edtxt').textContent='Διάταξη για: '+modeName()+'. Πάτα δύο φθόγγους για να αλλάξουν θέση.'}}
 $('edgo').onclick=()=>{$('set').close();editMode(true)};
 $('eddone').onclick=()=>editMode(false);
-$('edreset').onclick=()=>{delete cfg[layKey()];save();drawKeys();drawLays()};
+$('edreset').onclick=()=>{const k=layKey(),o=(cfg.layM||{})[cfg.mode];if(o)delete o[k];
+  // a mode without its own default goes back to the built-in layout, even if an older shared layout exists
+  if(!mlay(3)&&ok12(cfg[k]))laySet(k,[...({lay3:LAY3.desc.a,lay6:LAY6.asc.a,lay12:LAY12.asc.a})[k]]);save();drawKeys();drawLays()};
 $('slots').addEventListener('change',async e=>{
   const inp=e.target;if(!inp.files||!inp.files[0])return;const f=inp.files[0],id=inp.dataset.id;
   ac();
@@ -2160,7 +2170,7 @@ $('full').onclick=()=>{cfg.mini=false;save();layout()};
 $('mode').innerHTML=MODE_ORDER.map(i=>{const m=MODES[i];return`<option value="${i}">${m.n}${i?' · '+GNAME[m.g]:''}</option>`}).join('');
 $('mode').onchange=e=>{const was=(MODES[cfg.mode]||{}).keys||{};cfg.mode=+e.target.value;const now=(MODES[cfg.mode]||{}).keys||{};
   for(const id of new Set([...Object.keys(was),...Object.keys(now)]))if(voices[id])stop(id,0.08);
-  save();drawKeys();retune();paint();drawTunes();drawSlots()};
+  save();drawKeys();drawLays();retune();paint();drawTunes();drawSlots()};
 $('pre').addEventListener('change',()=>setTimeout(()=>{retune();paint()}));
 
 // ---- per-note tuning ----
