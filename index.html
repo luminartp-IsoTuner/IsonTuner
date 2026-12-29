@@ -312,6 +312,15 @@ body.lowA .k.low:not(.on){background:color-mix(in srgb,var(--key) 84%,var(--lowc
 .oscn{font:600 15px/1 "Noto Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold);min-height:18px}
 #pgsl{flex:1;writing-mode:vertical-lr;width:40px;accent-color:var(--red);cursor:pointer}
 .olist .orow{display:flex;align-items:stretch;border-bottom:1px solid color-mix(in srgb,var(--keyb) 45%,transparent)}
+.olist .ubh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--keyb);background:color-mix(in srgb,var(--key) 60%,transparent)}
+.olist .ubh b{flex:1 1 100%;font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.02em}
+.olist .ubh button{border:1px solid var(--keyb);background:var(--key);color:var(--ink);border-radius:9px;padding:7px 10px;font-size:14px;cursor:pointer}
+.olist .ubh .ubadd{background:var(--red);border-color:var(--red);color:#f6ead2}
+.olist .ubst{padding:8px 12px;font-size:13px;color:var(--mute)}
+.olist .orow.ub .ar{color:var(--gold)}
+.olist .ox{flex:none;width:40px;border:0;border-left:1px solid color-mix(in srgb,var(--keyb) 45%,transparent);background:none;color:var(--mute);font-size:15px;cursor:pointer}
+.olist .ubin{flex:1;min-width:0;margin:6px 4px 6px 28px;padding:7px 8px;font-size:15px;border:1px solid var(--gold);border-radius:8px;background:var(--card);color:var(--ink)}
+.olist .osep{padding:10px 10px 4px;font-size:13px;color:var(--mute);font-weight:600}
 .olist .orow[hidden]{display:none}
 .olist .ot{flex:1;min-width:0;display:flex;align-items:center;gap:6px;text-align:start;border:0;background:none;padding:11px 8px 11px 0;font-size:15px;line-height:1.3;color:var(--ink);cursor:pointer}
 .olist .ot .ar{flex:none;width:22px;text-align:center;color:var(--gold);font-size:13px;transition:transform .15s}
@@ -1134,6 +1143,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <ul>
       <li><b>Διπλό πάτημα στο κέντρο της σελίδας</b> στον αναγνώστη: όλη η σελίδα χωράει στην οθόνη. Ξανά διπλό πάτημα: πίσω στο πλήρες πλάτος.</li>
       <li><b>Πλήρης οθόνη</b> (το κουμπί με τις τέσσερις γωνίες, δίπλα στο ⚙): μένουν μόνο τα πλήκτρα και η ένταση, και κρύβονται οι γραμμές του συστήματος. Το «Έξοδος» πάνω αριστερά (ή το Πίσω της συσκευής) σε γυρίζει στην κανονική οθόνη.</li>
+      <li><b>Δικοί μου σελιδοδείκτες</b> (αναγνώστης → αριθμός σελίδας πάνω): «＋ Σελίδα» σημειώνει τη σελίδα που βλέπεις και προτείνει όνομα από τον τίτλο της· «Αυτόματα από τους τίτλους» διαβάζει όλο το βιβλίο και φτιάχνει σελιδοδείκτες από τις γραμμές με μεγαλύτερα γράμματα (όχι σε σκαναρισμένα βιβλία, που είναι εικόνες). ✎ μετονομασία, ✕ διαγραφή. Μένουν στη συσκευή για κάθε βιβλίο· το pdf δεν αλλάζει.</li>
       <li><b>Αυτόματη κύλιση</b> (αναγνώστης → ⋯ → Αυτόματη κύλιση): το βιβλίο προχωρά αργά μόνο του, για να μη γυρίζεις σελίδες. Κάτω δεξιά: ⏸/▶ για παύση και συνέχεια, − + για την ταχύτητα (μένει για την επόμενη φορά), ✕ για τέλος. Στον υπολογιστή, μεγέθυνση με τα − 100% + της πάνω γραμμής, Ctrl + ροδέλα ή Ctrl + / Ctrl − / Ctrl 0.</li>
       <li><b>Πιάνο</b>: στη λίστα σετ, «🎹 Πιάνο (πλήρης οθόνη)». Γυρίζει οριζόντια, παίζει με ευρωπαϊκό ή βυζαντινό κούρδισμα, με συγχορδίες και πλήκτρα MIDI, και από κάτω έχει μια σειρά ισοκράτη. Ο ήχος πιάνου είναι το <i>Salamander Grand Piano</i> του Alexander Holm (άδεια CC BY 3.0).</li>
       <li><b>Εμφάνιση</b> (⚙ → καρτέλα Εμφάνιση): διαλέγεις θέμα (κλασικά, τρισδιάστατα, μάρμαρα, επαγγελματικά), πώς γράφονται οι χαμηλοί φθόγγοι (▾δι, ↓δι ή «Δι χαμηλός»), αν τα χαμηλά πλήκτρα είναι πιο σκούρα ή «βαθουλωτά», το φανάρι (στο οριζόντιο τάμπλετ: ψηλό στο πλάι με την κλίμακα πάνω από τα πλήκτρα, ή σε λωρίδα επάνω, και τα πλήκτρα δίπλα του σε 2 ή 3 σειρές), αν στη θέση του φαναριού θα φαίνεται μια εικόνα (Άγιοι υμνογράφοι και Πρωτοψάλτες, αχνή, που ζωντανεύει όσο ακούγεται ίσο· στο τάμπλετ γράφεται και το όνομα), τη διάταξη των πλήκτρων και αν στον αναγνώστη (όρθια οθόνη) τα πλήκτρα θα είναι κάτω ή πάνω από το βιβλίο.</li>
@@ -1969,7 +1979,7 @@ let pTouched=false,pSelf=false;
 function dropCopies(map){let shown=null;const swap=a=>[...new Set(a.map(x=>map[x]||x))];
   cfg.tabs=swap(cfg.tabs);if(map[cfg.tab])cfg.tab=map[cfg.tab];
   for(const c of colls()){c.tabs=swap(c.tabs);if(map[c.tab])c.tab=map[c.tab]}
-  for(const d in map){if(POS[d]&&!POS[map[d]])POS[map[d]]=POS[d];delete POS[d];if(SC.shown===d)shown=map[d];closeDocMem(d);SC.lru=(SC.lru||[]).filter(x=>x!==d);
+  for(const d in map){if(POS[d]&&!POS[map[d]])POS[map[d]]=POS[d];delete POS[d];if(UBM[d]){if(!UBM[map[d]])UBM[map[d]]=UBM[d];delete UBM[d];ubSave()}if(SC.shown===d)shown=map[d];closeDocMem(d);SC.lru=(SC.lru||[]).filter(x=>x!==d);
     delete SC.meta[d];sdel('p',d);sdel('pm',d)}
   savePos();save();drawLib();drawColl();drawTabs();if(shown)showDoc(shown)}
 function drawLib(){
@@ -2049,7 +2059,7 @@ function curPage(){const v=$('view'),ps=$('pages').children;
   if(HM()&&ps.length){const x=v.scrollLeft+v.clientWidth/2;let b=0,bd=1e9;for(let i=0;i<ps.length;i++){const p=ps[i],d=Math.abs(p.offsetLeft+p.offsetWidth/2-x);if(d<bd){bd=d;b=i}}return b}
   const y=v.scrollTop+v.clientHeight*0.3;let i=0;for(;i<ps.length;i++)if(ps[i].offsetTop+ps[i].offsetHeight>y)break;return Math.min(i,ps.length-1)}
 function pgInfo(){if(!SC.cur){$('pgn').textContent='–';return}$('pgn').textContent=(curPage()+1)+'/'+SC.cur.d.sz.length}
-async function openOutline(){if(!SC.cur)return;const d=SC.cur.d;bkOpen(false);$('outl').hidden=false;$('pgno').max=d.sz.length;$('pgno').value=curPage()+1;$('pgno').placeholder='1–'+d.sz.length;
+async function openOutline(){if(!SC.cur)return;UBMSG='';UBE=-1;const d=SC.cur.d;bkOpen(false);$('outl').hidden=false;$('pgno').max=d.sz.length;$('pgno').value=curPage()+1;$('pgno').placeholder='1–'+d.sz.length;
   $('pgsl').max=d.sz.length;$('pgsl').value=curPage()+1;$('oscn').textContent=(curPage()+1)+'/'+d.sz.length;
   if(!d.outline){$('olist').innerHTML='<div class="none">Φόρτωση…</div>';let o=null;try{o=await d.pdf.getOutline()}catch(e){}
     const items=[];const walk=(arr,dep,par)=>{for(const it of arr||[]){const i=items.length;items.push({t:it.title||'—',dest:it.dest,url:it.url,dep,par,kids:0});if(par>=0)items[par].kids++;if(dep<8)walk(it.items,dep+1,i)}};walk(o,0,-1);d.outline=items}
@@ -2059,13 +2069,51 @@ let OOPEN={};try{OOPEN=JSON.parse(localStorage.getItem('tonodotis-oopen')||'{}')
 const oSet=()=>{const k=SC.shown;if(!k)return new Set();return new Set(OOPEN[k]||[])};
 function oSave(set){const k=SC.shown;if(!k)return;if(set.size)OOPEN[k]=[...set];else delete OOPEN[k];try{localStorage.setItem('tonodotis-oopen',JSON.stringify(OOPEN))}catch(e){}}
 function drawOutline(){const d=SC.cur?.d;if(!d||!d.outline)return;const it=d.outline,open=oSet();
-  if(!it.length){$('olist').innerHTML='<div class="none">Αυτό το pdf δεν έχει σελιδοδείκτες. Πληκτρολόγησε αριθμό σελίδας για μετάβαση.</div>';return}
+  if(!it.length){$('olist').innerHTML=ubHTML(d);ubFill();return}
   const vis=i=>{let p=it[i].par;while(p>=0){if(!open.has(p))return false;p=it[p].par}return true};
   const anyKids=it.some(x=>x.kids);
-  $('olist').innerHTML=(anyKids?`<div class="ohdr">${open.size?'<button data-oall="0">Κλείσιμο όλων</button>':''}<button data-oall="1">Άνοιγμα όλων</button></div>`:'')+
+  $('olist').innerHTML=ubHTML(d)+'<div class="osep">Σελιδοδείκτες του βιβλίου</div>'+(anyKids?`<div class="ohdr">${open.size?'<button data-oall="0">Κλείσιμο όλων</button>':''}<button data-oall="1">Άνοιγμα όλων</button></div>`:'')+
     it.map((x,i)=>`<div class="orow${x.kids&&open.has(i)?' open':''}" data-or="${i}" ${vis(i)?'':'hidden'}><button class="ot" data-oi="${i}" style="padding-left:${6+x.dep*16}px${x.dep?'':';font-weight:600'}"><span class="ar">${x.kids?'▶':''}</span><span class="tt"></span>${x.kids?`<span class="kn">${x.kids}</span>`:''}</button>${x.dest||x.url?`<button class="og" data-og="${i}" aria-label="Μετάβαση">${x.pg?'σ. '+x.pg:'→'}</button>`:''}</div>`).join('');
-  $('olist').querySelectorAll('.orow').forEach(r=>r.querySelector('.tt').textContent=it[+r.dataset.or].t);
+  $('olist').querySelectorAll('.orow[data-or]').forEach(r=>r.querySelector('.tt').textContent=it[+r.dataset.or].t);ubFill();
   oPages()}
+// ---- own bookmarks: kept in the app for each book (the pdf itself is never changed); can also be found from the book's titles
+let UBM={};try{UBM=JSON.parse(localStorage.getItem('tonodotis-ubm')||'{}')}catch(e){}
+const ubSave=()=>{try{localStorage.setItem('tonodotis-ubm',JSON.stringify(UBM))}catch(e){}};
+const ubList=()=>UBM[SC.shown]||[];
+const ubPut=a=>{const k=SC.shown;if(!k)return;a.sort((x,y)=>x.pg-y.pg);if(a.length)UBM[k]=a;else delete UBM[k];ubSave()};
+let UBE=-1,UBS=null,UBMSG='';
+function ubHTML(d){const a=ubList(),pg=curPage()+1;
+  let h=`<div class="ubh"><b>ΔΙΚΟΙ ΜΟΥ ΣΕΛΙΔΟΔΕΙΚΤΕΣ</b><button class="ubadd" data-ub="add">＋ Σελίδα ${pg}</button>`+
+    (UBS?`<button data-ub="stop">Διακοπή</button>`:`<button data-ub="auto">Αυτόματα από τους τίτλους</button>`)+`</div>`;
+  if(UBS)h+=`<div class="ubst" id="ubst">${UBS.msg}</div>`;
+  else if(UBMSG)h+=`<div class="ubst">${UBMSG}</div>`;
+  else if(!a.length)h+=`<div class="ubst">${d.outline.length?'':'Αυτό το pdf δεν έχει δικούς του σελιδοδείκτες. '}Πάτα «＋» για να σημειώσεις τη σελίδα που βλέπεις, ή «Αυτόματα» για να τους βρει η εφαρμογή από τους τίτλους του βιβλίου.</div>`;
+  h+=a.map((x,i)=>i===UBE?`<div class="orow ub"><input class="ubin" data-ubi="${i}" enterkeyhint="done" aria-label="Όνομα σελιδοδείκτη"><button class="og" data-ubg="${i}">σ. ${x.pg}</button></div>`:
+    `<div class="orow ub" data-ubr="${i}"><button class="ot" data-ubg="${i}"><span class="ar">🔖</span><span class="tt"></span></button><button class="og" data-ubg="${i}">σ. ${x.pg}</button><button class="ox" data-ube="${i}" aria-label="Μετονομασία">✎</button><button class="ox" data-ubd="${i}" aria-label="Διαγραφή">✕</button></div>`).join('');
+  return h}
+function ubFill(){const a=ubList();$('olist').querySelectorAll('[data-ubr]').forEach(r=>r.querySelector('.tt').textContent=a[+r.dataset.ubr].t);
+  const inp=$('olist').querySelector('.ubin');if(inp){inp.value=a[+inp.dataset.ubi]?.t||'';inp.focus();inp.select()}}
+// text lines of a page with their size and distance from the top (only pdfs with real text; scans have none)
+async function ubLines(pdf,n){const p=await pdf.getPage(n),vp=p.getViewport({scale:1}),tc=await p.getTextContent(),L=[];
+  for(const it of tc.items){const t=(it.str||'').trim();if(!t)continue;const h=Math.hypot(it.transform[2],it.transform[3])||it.height||0,y=vp.height-it.transform[5];
+    let l=L.find(q=>Math.abs(q.y-y)<Math.max(2,h*.45));if(!l){l={y,h,parts:[]};L.push(l)}l.h=Math.max(l.h,h);l.parts.push([it.transform[4],it.str])}
+  for(const l of L){l.t=l.parts.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' ').replace(/\s+/g,' ').trim();l.n=l.t.length}
+  return {L,H:vp.height}}
+const ubOk=t=>t.length>=2&&t.length<=90&&/\p{L}/u.test(t);
+async function ubGuess(idx){try{const {L,H}=await ubLines(SC.cur.d.pdf,idx+1);const c=L.filter(l=>l.y<H*.45&&ubOk(l.t)).sort((a,b)=>b.h-a.h||a.y-b.y)[0];
+  const body=L.filter(l=>l.n>20).map(l=>l.h).sort((a,b)=>a-b)[0];return c&&(!body||c.h>body*1.15)?c.t:null}catch(e){return null}}
+async function ubAuto(){const d=SC.cur?.d;if(!d||UBS)return;const N=d.sz.length,pages=[],sizes=[];UBS={msg:'Διαβάζω τους τίτλους…',stop:false};drawOutline();
+  for(let n=1;n<=N;n++){if(UBS.stop||SC.cur?.d!==d)break;try{const r=await ubLines(d.pdf,n);pages.push(r);for(const l of r.L)for(let k=0;k<Math.min(l.n,40);k++)sizes.push(l.h)}catch(e){pages.push({L:[],H:1})}
+    if(n%5===0||n===N){UBS.msg=`Διαβάζω τους τίτλους… σελίδα ${n} από ${N}`;const e=$('ubst');if(e)e.textContent=UBS.msg}}
+  const stopped=UBS.stop;UBS=null;if(SC.cur?.d!==d)return;
+  if(!sizes.length){UBMSG='Το βιβλίο είναι σκαναρισμένο (εικόνες χωρίς κείμενο), οπότε η εφαρμογή δεν μπορεί να διαβάσει τους τίτλους. Βάλε σελιδοδείκτες με το «＋».';drawOutline();return}
+  sizes.sort((a,b)=>a-b);const med=sizes[sizes.length>>1],found=[];
+  pages.forEach((r,i)=>{r.L.filter(l=>l.h>=med*1.3&&l.y<r.H*.6&&ubOk(l.t)&&!/^[\d\s.,:\-–]+$/.test(l.t)).sort((a,b)=>b.h-a.h||a.y-b.y).slice(0,2).sort((a,b)=>a.y-b.y).forEach(l=>found.push({t:l.t,pg:i+1,a:1}))});
+  // a title that comes back on many pages is a running header, not a title
+  const cnt={};for(const f of found)cnt[f.t]=(cnt[f.t]||0)+1;const lim=Math.max(3,pages.length*.2);
+  let keep=found.filter(f=>cnt[f.t]<=lim);keep=keep.filter((f,i)=>!i||f.t!==keep[i-1].t).slice(0,600);
+  const own=ubList().filter(x=>!x.a);ubPut([...own,...keep]);
+  UBMSG=`${keep.length?`Βρέθηκαν ${keep.length} τίτλοι${stopped?' (μέχρι εκεί που διάβασε)':''}. Μπορείς να τους μετονομάσεις ή να σβήσεις όσους δεν θέλεις.`:'Δεν βρέθηκαν τίτλοι με μεγαλύτερα γράμματα. Βάλε σελιδοδείκτες με το «＋».'}`;drawOutline()}
 // page numbers for the rows that can be seen, worked out a few at a time
 async function oPages(){const d=SC.cur?.d;if(!d)return;for(const r of $('olist').querySelectorAll('.orow:not([hidden])')){const i=+r.dataset.or,x=d.outline[i];
     if(x.pg||!x.dest)continue;try{const q=await resolveDest(x.dest);if(q){x.pg=q.idx+1;const g=r.querySelector('.og');if(g)g.textContent='σ. '+x.pg}}catch(e){}if(SC.cur?.d!==d)return}}
@@ -2245,7 +2293,17 @@ $('pgb').onclick=()=>{$('outl').hidden?openOutline():$('outl').hidden=true};
 // drag the bar: pages follow live, the number shows where you are
 {let q=0;$('pgsl').oninput=e=>{const n=+e.target.value,N=+e.target.max;$('oscn').textContent=n+'/'+N;$('pgno').value=n;cancelAnimationFrame(q);q=requestAnimationFrame(()=>goPage(n-1))}}
 $('outx').onclick=()=>{$('outl').hidden=true};
-$('olist').onclick=e=>{const d=SC.cur?.d;if(!d)return;const it=d.outline;
+$('olist').addEventListener('keydown',e=>{const i=e.target.closest('.ubin');if(i&&e.key==='Enter'){e.preventDefault();i.blur()}});
+$('olist').addEventListener('focusout',e=>{const i=e.target.closest('.ubin');if(!i)return;const a=ubList(),x=a[+i.dataset.ubi];if(x){x.t=i.value.trim()||('Σελίδα '+x.pg);delete x.a;ubPut(a)}UBE=-1;setTimeout(drawOutline,0)});
+$('olist').onclick=async e=>{const d=SC.cur?.d;if(!d)return;const it=d.outline;
+  const u=e.target.closest('[data-ub],[data-ubg],[data-ube],[data-ubd]');
+  if(u){const a=ubList();if(u.dataset.ub!=='stop')UBMSG='';
+    if(u.dataset.ub==='add'){const pg=curPage()+1;let i=a.findIndex(x=>x.pg===pg);if(i<0){const t=await ubGuess(pg-1);a.push({t:t||('Σελίδα '+pg),pg});ubPut(a);i=ubList().findIndex(x=>x.pg===pg)}UBE=i;drawOutline();return}
+    if(u.dataset.ub==='auto'){ubAuto();return}
+    if(u.dataset.ub==='stop'){if(UBS)UBS.stop=true;return}
+    if(u.dataset.ube!=null){UBE=+u.dataset.ube;drawOutline();return}
+    if(u.dataset.ubd!=null){a.splice(+u.dataset.ubd,1);ubPut(a);drawOutline();return}
+    if(u.dataset.ubg!=null){const x=a[+u.dataset.ubg];if(x){goPage(x.pg-1);$('outl').hidden=true}return}}
   const go=x=>{if(x.dest){goDest(x.dest);$('outl').hidden=true}else if(x.url&&/^https?:/i.test(x.url))window.open(x.url,'_blank','noopener')};
   const all=e.target.closest('[data-oall]');if(all){const set=new Set();if(all.dataset.oall==='1')it.forEach((x,i)=>{if(x.kids)set.add(i)});oSave(set);drawOutline();return}
   const g=e.target.closest('[data-og]');if(g){go(it[+g.dataset.og]);return}
