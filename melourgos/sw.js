@@ -1,0 +1,7 @@
+// Μελουργός service worker. The version changes whenever any file changes.
+const CACHE='melourgos-7b92a40aae';
+const ASSETS=["./", "data.js", "engine.js", "fonts/cardo.js", "fonts/garam.js", "fonts/gfs-didot-greek-400-normal.woff2", "fonts/gfs-didot-greek-ext-400-normal.woff2", "fonts/gfs-didot-latin-400-normal.woff2", "fonts/ini1.js", "fonts/ini2.js", "fonts/megalo.js", "fonts/neohel.js", "fonts/orn.js", "fonts/titloi.js", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "import-map.js", "import.js", "index.html", "licenses.txt", "manifest.webmanifest", "opentype.min.js", "pdf.min.js", "pdf.worker.min.js", "pwa.js", "signs/agio.js", "signs/cheir.js", "signs/kalami.js", "signs/lepti.js", "signs/palaia.js", "signs/strongyli.js", "signs/typo.js", "ui.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('melourgos-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  e.respondWith(caches.open(CACHE).then(async c=>await c.match(r.mode==='navigate'?'index.html':r,{ignoreSearch:true})||fetch(r).catch(()=>new Response('Offline',{status:503}))))});
