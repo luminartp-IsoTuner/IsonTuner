@@ -798,7 +798,7 @@ body.icn #viz.lit::before,body.icn.vside #lant.lit::before{opacity:1}
 body.icn.vside #viz::before{display:none}
 body:not(.icc) .icl{display:none}
 body.icc #viz::before,body.icc.vside #lant::before{display:none}
-.icl{position:absolute;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--ink) 80%,transparent);opacity:0;transition:opacity 1.6s ease;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.icl{position:absolute;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--ink) 80%,transparent);opacity:0;transition:opacity 2.5s ease-in-out;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #viz>.icl{left:0;top:0;bottom:0;width:66px;-webkit-mask-image:var(--m),radial-gradient(ellipse 66% 72% at 50% 40%,#000 58%,transparent 100%);mask-image:var(--m),radial-gradient(ellipse 66% 72% at 50% 40%,#000 58%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-size:cover,100% 100%;mask-size:cover,100% 100%;-webkit-mask-position:50% 12%,0 0;mask-position:50% 12%,0 0}
 body.vside #viz>.icl{display:none}
 #lant>.icl{left:0;right:0;top:2px;bottom:18px;-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:50% var(--y,0%);mask-position:50% var(--y,0%)}
@@ -1262,7 +1262,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <div class="radg"><label><input type="radio" name="kpos" value="bottom"> κάτω από το βιβλίο</label><label><input type="radio" name="kpos" value="top"> πάνω από το βιβλίο</label></div>
     <h3>Εικόνα</h3>
     <label class="chk"><input type="checkbox" id="vizon" checked> Εμφάνιση της εικόνας και του αναλογίου πάνω από τα πλήκτρα</label>
-    <p>Ποια εικόνα: αχνή, ζωντανεύει όσο ακούγεται ίσο. Με «Εναλλαγή όλων» οι μορφές αλλάζουν απαλά κάθε 5 δευτερόλεπτα, όσο ηχεί ο ισοκράτης.</p>
+    <p>Ποια εικόνα: αχνή, ζωντανεύει όσο ακούγεται ίσο. Με «Εναλλαγή όλων» οι μορφές αλλάζουν αργά, σβήνοντας και εμφανιζόμενες απαλά, όσο ηχεί ο ισοκράτης.</p>
     <div class="icg" id="icg"></div>
     <h3>Διάταξη πλήκτρων</h3>
     <p class="hint" id="laymode"></p>
@@ -2940,19 +2940,21 @@ function keyLabel(s){const acc=t=>t.replace(/([♭♯])/,'<span class="acc">$1</
   if(s.tag==='χαμηλός'&&m!=='word'){const n=s.n.charAt(0).toLocaleLowerCase('el')+s.n.slice(1);return `<span class="nm"><span class="lowm" aria-hidden="true">${m==='arrow'?'↓':'▾'}</span>${acc(n)}</span><span class="sr">χαμηλός</span>`}
   return `<span class="nm">${acc(s.n)}</span>${s.tag?`<small>${s.tag}</small>`:''}`}
 const ICONSRC={dam_d:'portraits/dam_d.png',dam_l:'portraits/dam_l.png',kouk_d:'portraits/kouk_d.png',kouk_l:'portraits/kouk_l.png',greg_d:'portraits/greg_d.png',greg_l:'portraits/greg_l.png',prig_d:'portraits/prig_d.png',prig_l:'portraits/prig_l.png',stan_d:'portraits/stan_d.png',stan_l:'portraits/stan_l.png',tsam_d:'portraits/tsam_d.png',tsam_l:'portraits/tsam_l.png',neo_d:'portraits/neo_d.png',neo_l:'portraits/neo_l.png'};
-const ICONS=[['','Φανάρι'],['cycle','Εναλλαγή όλων (ανά 5″)'],['dam','Άγ. Ιωάννης ο Δαμασκηνός'],['kouk','Όσ. Ιωάννης ο Κουκουζέλης'],['greg','Γρηγόριος ο Πρωτοψάλτης'],['prig','Κωνσταντίνος Πρίγγος'],['stan','Θρασύβουλος Στανίτσας'],['tsam','Ματθαίος Τσαμκιράνης'],['neo','Παναγιώτης Νεοχωρίτης']];
+const ICONS=[['','Φανάρι'],['cycle','Εναλλαγή όλων'],['dam','Άγ. Ιωάννης ο Δαμασκηνός'],['kouk','Όσ. Ιωάννης ο Κουκουζέλης'],['greg','Γρηγόριος ο Πρωτοψάλτης'],['prig','Κωνσταντίνος Πρίγγος'],['stan','Θρασύβουλος Στανίτσας'],['tsam','Ματθαίος Τσαμκιράνης'],['neo','Παναγιώτης Νεοχωρίτης']];
 const ICONY={dam:'45%',neo:'60%',greg:'42%',prig:'42%',stan:'42%',tsam:'42%'};
 function icnDark(){const c=(getComputedStyle(document.body).color.match(/[\d.]+/g)||[0,0,0]).map(Number);return .299*c[0]+.587*c[1]+.114*c[2]>140}
 // the portraits one after the other: two layers that cross-fade every 5 seconds while the ison sounds
 const ICC={i:0,t:0};const icPort=()=>ICONS.map(x=>x[0]).filter(k=>k&&k!=='cycle');
 function icLayers(){for(const h of [$('viz'),$('lant')]){if(!h||h.querySelector('.icl'))continue;for(let n=0;n<2;n++){const d=document.createElement('div');d.className='icl';d.setAttribute('aria-hidden','true');h.prepend(d)}}}
 function icShow(k,fade){const dk=icnDark(),name=(ICONS.find(x=>x[0]===k)||[])[1]||'';document.body.style.setProperty('--icn',JSON.stringify(name));
-  for(const h of [$('viz'),$('lant')]){if(!h)continue;const L=[...h.querySelectorAll('.icl')];if(L.length<2)continue;const cur=L.find(x=>x.classList.contains('cur')),nx=fade&&cur?L.find(x=>x!==cur):(cur||L[0]);
+  for(const h of [$('viz'),$('lant')]){if(!h)continue;const L=[...h.querySelectorAll('.icl')];if(L.length<2)continue;const cur=L.find(x=>x.classList.contains('cur')),nx=fade&&cur?L.find(x=>x!==cur):(cur||(fade?(L.find(x=>!x.style.getPropertyValue('--m').includes(k))||L[0]):L[0]));
     nx.style.setProperty('--m',`url("${ICONSRC[k+(dk?'_l':'_d')]}")`);nx.style.setProperty('--y',ICONY[k]||'0%');if(nx!==cur){nx.classList.add('cur');if(cur)cur.classList.remove('cur')}}}
-function icTick(){if(cfg.icon!=='cycle')return;if(!document.querySelector('#viz.lit,#lant.lit'))return;const P=icPort();ICC.i=(ICC.i+1)%P.length;icShow(P[ICC.i],true)}
+function icTick(){if(cfg.icon!=='cycle'||ICC.busy)return;if(!document.querySelector('#viz.lit,#lant.lit'))return;const P=icPort();ICC.i=(ICC.i+1)%P.length;ICC.busy=true;
+  for(const L of document.querySelectorAll('.icl.cur'))L.classList.remove('cur');
+  setTimeout(()=>{ICC.busy=false;if(cfg.icon==='cycle')icShow(P[ICC.i],true)},3500)}
 function icnApply(){const cyc=cfg.icon==='cycle',ic=cyc?null:ICONS.find(x=>x[0]&&x[0]===cfg.icon),b=document.body;b.classList.toggle('icn',!!ic||cyc);b.classList.toggle('icc',cyc);
   if(ic){b.style.setProperty('--icm',`url("${ICONSRC[ic[0]+(icnDark()?'_l':'_d')]}")`);b.style.setProperty('--icn',JSON.stringify(ic[1]));b.style.setProperty('--icy',ICONY[ic[0]]||'0%')}
-  if(cyc){icLayers();const P=icPort();ICC.i%=P.length;icShow(P[ICC.i],false);if(!ICC.t)ICC.t=setInterval(icTick,5000)}else if(ICC.t){clearInterval(ICC.t);ICC.t=0}
+  if(cyc){icLayers();const P=icPort();ICC.i%=P.length;icShow(P[ICC.i],false);if(!ICC.t)ICC.t=setInterval(icTick,11000)}else if(ICC.t){clearInterval(ICC.t);ICC.t=0}
   const g=$('icg');if(!g)return;const dk=icnDark();
   if(!g.children.length){for(const [k,n] of ICONS){const bt=document.createElement('button');bt.type='button';bt.className='icb';bt.dataset.icon=k;
       if(k==='cycle'){bt.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:17px 0"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>')}
