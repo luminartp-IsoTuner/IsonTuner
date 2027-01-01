@@ -1257,34 +1257,17 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
     <section id="setapp" hidden>
     <h3>Θέμα</h3>
     <div class="skins" id="skins"></div>
-    <h3>Χαμηλοί φθόγγοι</h3>
-    <p>Πώς γράφονται οι χαμηλοί (δι, κε, ζω♭, ζω):</p>
-    <div class="radg"><label><input type="radio" name="lowmark" value="tri"> <b>▾δι</b> τριγωνάκι</label><label><input type="radio" name="lowmark" value="arrow"> <b>↓δι</b> βελάκι</label><label><input type="radio" name="lowmark" value="word"> <b>Δι</b> με τη λέξη «χαμηλός»</label></div>
-    <p>Χρώμα των χαμηλών πλήκτρων:</p>
-    <div class="radg"><label><input type="radio" name="lowshade" value="none"> ίδιο με τα άλλα</label><label><input type="radio" name="lowshade" value="a"> λίγο πιο σκούρο</label><label><input type="radio" name="lowshade" value="b"> πιο σκούρο, «βαθουλωτό»</label></div>
     <h3>Αναγνώστης (όρθια οθόνη)</h3>
     <p>Πού μπαίνουν τα πλήκτρα του ίσου όταν διαβάζεις:</p>
     <div class="radg"><label><input type="radio" name="kpos" value="bottom"> κάτω από το βιβλίο</label><label><input type="radio" name="kpos" value="top"> πάνω από το βιβλίο</label></div>
-    <h3>Φανάρι</h3>
-    <p>Στο τάμπλετ σε οριζόντια θέση:</p>
-    <div class="radg"><label><input type="radio" name="vside" value="side"> ψηλό φανάρι στο πλάι, η κλίμακα πάνω από τα πλήκτρα</label><label><input type="radio" name="vside" value="top"> όλα μαζί σε μια λωρίδα πάνω από τα πλήκτρα</label></div>
-    <p>Πλήκτρα δίπλα στο ψηλό φανάρι:</p>
-    <div class="radg"><label><input type="radio" name="krows" value="2"> 2 σειρές (όπως η διάταξη οριζόντιας οθόνης)</label><label><input type="radio" name="krows" value="3"> 3 σειρές των 4, με τη σειρά της κλίμακας</label></div>
-    <label class="chk" style="margin-top:6px"><input type="checkbox" id="vizon" checked> Φανάρι και αναλόγιο πάνω από τα πλήκτρα (μόνο στην αρχική οθόνη)</label>
-    <h3>Εικόνα στη θέση του φαναριού</h3>
-    <p>Η εικόνα μένει αχνή και ζωντανεύει όσο ακούγεται ίσο. Με «Εναλλαγή όλων» οι μορφές αλλάζουν απαλά η μία μετά την άλλη κάθε 5 δευτερόλεπτα, όσο ηχεί ο ισοκράτης.</p>
+    <h3>Εικόνα</h3>
+    <label class="chk"><input type="checkbox" id="vizon" checked> Εμφάνιση της εικόνας και του αναλογίου πάνω από τα πλήκτρα</label>
+    <p>Ποια εικόνα: αχνή, ζωντανεύει όσο ακούγεται ίσο. Με «Εναλλαγή όλων» οι μορφές αλλάζουν απαλά κάθε 5 δευτερόλεπτα, όσο ηχεί ο ισοκράτης.</p>
     <div class="icg" id="icg"></div>
     <h3>Διάταξη πλήκτρων</h3>
     <p class="hint" id="laymode"></p>
-    <p>Όρθια οθόνη (3 στήλες):</p>
-    <div class="lays" id="lay3"></div>
-    <p>Οριζόντια οθόνη και μίνι (2 σειρές):</p>
-    <div class="lays" id="lay6"></div>
-    <p>Παρτιτούρα σε τάμπλετ (1 σειρά):</p>
-    <div class="lays" id="lay12"></div>
-    <button class="btn pri" id="edgo" style="width:100%">Αλλαγή θέσεων με το χέρι</button>
-    <button class="btn" id="layexp" style="width:100%;margin-top:8px">Αντιγραφή διατάξεων (για αποστολή)</button>
-    <p class="msg" id="layexpm" style="min-height:1.2em"></p><textarea id="layexpt" readonly hidden style="width:100%;height:90px;font:12px monospace"></textarea>
+    <div class="lays" id="laych"></div>
+    <p class="hint">«Δικά μου»: πατάς δύο φθόγγους για να αλλάξουν θέση. Αλλάζει μόνο ο ήχος που έχεις επιλέξει.</p>
     </section>
     <section id="setgen">
     <h3>Έκδοση</h3>
@@ -1384,6 +1367,7 @@ if(!cfg.v2){if(cfg.vol==0.8)cfg.vol=1;cfg.v2=1}
 if(!cfg.v3){const sq=v=>Math.round(Math.sqrt(Math.max(0,+v||0))*100)/100;cfg.vol=sq(cfg.vol);if(cfg.startup&&cfg.startup.vol!=null)cfg.startup.vol=sq(cfg.startup.vol);cfg.v3=1;try{save()}catch(e){}}
 if(!cfg.v3){if(+cfg.zo===6)cfg.zo=4.5;cfg.v3=1}
 if(![0.5,1,6].includes(+cfg.step))cfg.step=1;
+for(const k of ['lowmark','lowshade','vside','krows'])delete cfg[k];
 if(cfg.tune)for(const k of Object.keys(cfg.tune))if(!k.includes(':')){cfg.tune[k+':0']=cfg.tune[k];delete cfg.tune[k]}
 cfg.mini=false;
 // one-time move from the old 6 places (0 extreme, 1 basic, 2 tempered, 3–5 own) to the new 12
@@ -1714,25 +1698,21 @@ $('keys').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)retu
     if(a!==c){const k=layKey(),arr=[...layGet(k)],i=arr.indexOf(a),j=arr.indexOf(c);[arr[i],arr[j]]=[arr[j],arr[i]];laySet(k,arr);save()}
     drawKeys();drawLays();$('edtxt').textContent='Διάταξη για: '+modeName()+'. Πάτα δύο φθόγγους για να αλλάξουν θέση.';return}
   const s=byId(b.dataset.id);voices[s.id]?stop(s.id):start(s)});
+// two choices only: the default layout of this mode, or one's own (made by hand)
+const layDef=k=>{const n=k==='lay12'?12:k==='lay6'?6:3;return mlay(n)||({lay3:LAY3.pro.a,lay6:LAY6.pro.a,lay12:LAY12.pro.a})[k]};
+const layIsOwn=()=>['lay3','lay6','lay12'].some(k=>layGet(k).join()!==layDef(k).join());
+function layToDefault(){const o=cfg.layM||{};delete o[cfg.mode];cfg.layM=o;for(const k of ['lay3','lay6','lay12'])delete cfg[k];save();drawKeys();drawLays()}
 function drawLays(){
-  if($('laymode'))$('laymode').textContent='Κάθε ήχος κρατά τη δική του διάταξη. Τώρα αλλάζεις: '+modeName()+'.';
-  const eq=(a,b)=>a.join()===b.join();
-  $('lay3').innerHTML=Object.entries(LAY3).map(([k,v])=>`<button data-l3="${k}" aria-pressed="${eq(lay3(),v.a)}">${v.n}</button>`).join('')+(Object.values(LAY3).some(v=>eq(lay3(),v.a))?'':'<button aria-pressed="true" disabled>Δική μου</button>');
-  $('lay6').innerHTML=Object.entries(LAY6).map(([k,v])=>`<button data-l6="${k}" aria-pressed="${eq(lay6(),v.a)}">${v.n}</button>`).join('')+(Object.values(LAY6).some(v=>eq(lay6(),v.a))?'':'<button aria-pressed="true" disabled>Δική μου</button>');
-  $('lay12').innerHTML=Object.entries(LAY12).map(([k,v])=>`<button data-l12="${k}" aria-pressed="${eq(lay12(),v.a)}">${v.n}</button>`).join('')+(Object.values(LAY12).some(v=>eq(lay12(),v.a))?'':'<button aria-pressed="true" disabled>Δική μου</button>')}
-$('lay12').onclick=e=>{const k=e.target.dataset?.l12;if(!k)return;laySet('lay12',[...LAY12[k].a]);save();drawKeys();drawLays()};
-$('lay3').onclick=e=>{const k=e.target.dataset?.l3;if(!k)return;laySet('lay3',[...LAY3[k].a]);save();drawKeys();drawLays()};
-$('lay6').onclick=e=>{const k=e.target.dataset?.l6;if(!k)return;laySet('lay6',[...LAY6[k].a]);save();drawKeys();drawLays()};
+  if($('laymode'))$('laymode').textContent='Κάθε ήχος κρατά τη δική του διάταξη. Τώρα: '+modeName()+'.';
+  const own=layIsOwn();if($('laych'))$('laych').innerHTML=`<button data-lc="pro" aria-pressed="${!own}">Προεπιλογή</button><button data-lc="own" aria-pressed="${own}">Δικά μου</button>`}
+$('laych').onclick=e=>{const k=e.target.closest('[data-lc]')?.dataset.lc;if(k==='pro')layToDefault();else if(k==='own'){$('set').close();editMode(true)}};
 const modeName=()=>{const m=MODES[cfg.mode]||MODES[0];return m.n};
 function editMode(on){document.body.classList.toggle('edit',on);$('editbar').hidden=!on;edSel=null;drawKeys();if(on){for(const id in voices)stop(id);$('edtxt').textContent='Διάταξη για: '+modeName()+'. Πάτα δύο φθόγγους για να αλλάξουν θέση.'}}
-$('edgo').onclick=()=>{$('set').close();editMode(true)};
+
 $('eddone').onclick=()=>editMode(false);
-$('layexp').onclick=async()=>{const t='IsoTuner-διατάξεις '+JSON.stringify({w:innerWidth,h:innerHeight,mode:cfg.mode,krows:cfg.krows||'2',vside:cfg.vside||'side',lay3:cfg.lay3,lay6:cfg.lay6,lay12:cfg.lay12,layM:cfg.layM||{}});
-  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}const ta=$('layexpt');ta.value=t;ta.hidden=ok;if(!ok){ta.focus();ta.select()}
-  $('layexpm').textContent=ok?'Αντιγράφηκε. Επικόλλησέ το σε μήνυμα.':'Αντίγραψε το κείμενο από κάτω (πάτημα παρατεταμένο → Αντιγραφή).'};
 $('edreset').onclick=()=>{const k=layKey(),o=(cfg.layM||{})[cfg.mode];if(o)delete o[k];
   // a mode without its own default goes back to the built-in layout, even if an older shared layout exists
-  if(!mlay(3)&&ok12(cfg[k]))laySet(k,[...({lay3:LAY3.desc.a,lay6:LAY6.asc.a,lay12:LAY12.asc.a})[k]]);save();drawKeys();drawLays()};
+  if(!mlay(k==='lay12'?12:k==='lay6'?6:3)&&ok12(cfg[k]))delete cfg[k];save();drawKeys();drawLays()};
 $('slots').addEventListener('change',async e=>{
   const inp=e.target;if(!inp.files||!inp.files[0])return;const f=inp.files[0],id=inp.dataset.id;
   ac();
